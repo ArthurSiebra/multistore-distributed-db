@@ -1,0 +1,48 @@
+from dataclasses import dataclass, field
+from enum import StrEnum
+
+from gateway.adapters.types import Filters, Record
+
+
+class Operation(StrEnum):
+    FIND = "find"
+    INSERT = "insert"
+    UPDATE = "update"
+    DELETE = "delete"
+    COUNT = "count"
+
+
+class Reconstruction(StrEnum):
+    NONE = "none"
+    UNION = "union"
+    JOIN = "join"
+
+
+@dataclass
+class FragmentRoute:
+    entidade: str
+    fragmento: str
+    sgbd: str
+    filtros: Filters | None = None
+    dados: Record | None = None
+
+
+@dataclass
+class RoutingPlan:
+    entidade: str
+    operacao: Operation
+    rotas: list[FragmentRoute] = field(default_factory=list)
+    reconstrucao: Reconstruction = Reconstruction.NONE
+    chave_reconstrucao: str | None = None
+    atributos: list[str] | None = None
+    filtros_globais: Filters | None = None
+
+    @property
+    def total_fragmentos(self):
+        return len(self.rotas)
+
+    @property
+    def sgbds(self):
+        return sorted({
+            rota.sgbd for rota in self.rotas
+        })
