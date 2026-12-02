@@ -1,0 +1,230 @@
+test_adapter_incompleto (test_adapter_contract.TestAdapterContract.test_adapter_incompleto) ... ok
+test_conversao_de_excecao (test_adapter_contract.TestAdapterContract.test_conversao_de_excecao) ... ok
+test_count (test_adapter_contract.TestAdapterContract.test_count) ... ok
+test_count_com_filtro (test_adapter_contract.TestAdapterContract.test_count_com_filtro) ... ok
+test_delete (test_adapter_contract.TestAdapterContract.test_delete) ... ok
+test_find (test_adapter_contract.TestAdapterContract.test_find) ... ok
+test_find_sem_resultados (test_adapter_contract.TestAdapterContract.test_find_sem_resultados) ... ok
+test_insert (test_adapter_contract.TestAdapterContract.test_insert) ... ok
+test_interface_abstrata (test_adapter_contract.TestAdapterContract.test_interface_abstrata) ... ok
+test_resultado_de_erro (test_adapter_contract.TestAdapterContract.test_resultado_de_erro) ... ok
+test_update (test_adapter_contract.TestAdapterContract.test_update) ... ok
+test_campo_invalido (test_adapter_filters.TestAdapterFilters.test_campo_invalido) ... ok
+test_filtro_nulo_obrigatorio (test_adapter_filters.TestAdapterFilters.test_filtro_nulo_obrigatorio) ... ok
+test_filtro_opcional (test_adapter_filters.TestAdapterFilters.test_filtro_opcional) ... ok
+test_filtro_simples (test_adapter_filters.TestAdapterFilters.test_filtro_simples) ... ok
+test_filtro_vazio_obrigatorio (test_adapter_filters.TestAdapterFilters.test_filtro_vazio_obrigatorio) ... ok
+test_in_sem_lista (test_adapter_filters.TestAdapterFilters.test_in_sem_lista) ... ok
+test_multiplos_operadores (test_adapter_filters.TestAdapterFilters.test_multiplos_operadores) ... ok
+test_operador_in (test_adapter_filters.TestAdapterFilters.test_operador_in) ... ok
+test_operador_invalido (test_adapter_filters.TestAdapterFilters.test_operador_invalido) ... ok
+test_operadores_validos (test_adapter_filters.TestAdapterFilters.test_operadores_validos) ... ok
+test_operadores_vazios (test_adapter_filters.TestAdapterFilters.test_operadores_vazios) ... ok
+test_tipo_invalido (test_adapter_filters.TestAdapterFilters.test_tipo_invalido) ... ok
+test_carregar_catalogo (test_catalog.TestCatalog.test_carregar_catalogo) ... ok
+test_entidade_inexistente (test_catalog.TestCatalog.test_entidade_inexistente) ... ok
+test_entidade_nao_fragmentada (test_catalog.TestCatalog.test_entidade_nao_fragmentada) ... ok
+test_entidades_cadastradas (test_catalog.TestCatalog.test_entidades_cadastradas) ... ok
+test_fragmentacao_vertical (test_catalog.TestCatalog.test_fragmentacao_vertical) ... ok
+test_fragmento_derivado (test_catalog.TestCatalog.test_fragmento_derivado) ... ok
+test_fragmento_horizontal (test_catalog.TestCatalog.test_fragmento_horizontal) ... ok
+test_fragmento_inexistente (test_catalog.TestCatalog.test_fragmento_inexistente) ... ok
+test_protecao_dados_catalogo (test_catalog.TestCatalog.test_protecao_dados_catalogo) ... ok
+test_rejeitar_fragmento_pai_invalido (test_catalog.TestCatalog.test_rejeitar_fragmento_pai_invalido) ... ok
+test_rejeitar_horizontal_incompleta (test_catalog.TestCatalog.test_rejeitar_horizontal_incompleta) ... ok
+test_rejeitar_regiao_duplicada (test_catalog.TestCatalog.test_rejeitar_regiao_duplicada) ... ok
+test_rejeitar_sgbd_invalido (test_catalog.TestCatalog.test_rejeitar_sgbd_invalido) ... ok
+test_rejeitar_vertical_sem_chave (test_catalog.TestCatalog.test_rejeitar_vertical_sem_chave) ... ok
+test_sgbd_inexistente (test_catalog.TestCatalog.test_sgbd_inexistente) ... ok
+test_sgbds_cadastrados (test_catalog.TestCatalog.test_sgbds_cadastrados) ... ok
+test_total_fragmentos (test_catalog.TestCatalog.test_total_fragmentos) ... ok
+test_total_regioes (test_catalog.TestCatalog.test_total_regioes) ... ok
+test_crud_global (test_crud_http.TestCRUDGlobalHTTP.test_crud_global) ... ok
+test_compatibilidade_schemas (test_gerador_dados.TestGeradorDados.test_compatibilidade_schemas) ... ok
+test_datas_avaliacoes (test_gerador_dados.TestGeradorDados.test_datas_avaliacoes) ... ok
+test_distribuicao_regional (test_gerador_dados.TestGeradorDados.test_distribuicao_regional) ... ok
+test_emails_unicos (test_gerador_dados.TestGeradorDados.test_emails_unicos) ... ok
+test_exportacao_json (test_gerador_dados.TestGeradorDados.test_exportacao_json) ... ok
+test_ids_unicos (test_gerador_dados.TestGeradorDados.test_ids_unicos) ... ok
+test_integridade_avaliacoes (test_gerador_dados.TestGeradorDados.test_integridade_avaliacoes) ... ok
+test_integridade_itens (test_gerador_dados.TestGeradorDados.test_integridade_itens) ... ok
+test_integridade_pedidos (test_gerador_dados.TestGeradorDados.test_integridade_pedidos) ... ok
+test_mesma_seed (test_gerador_dados.TestGeradorDados.test_mesma_seed) ... ok
+test_parametros_invalidos (test_gerador_dados.TestGeradorDados.test_parametros_invalidos) ... ok
+test_quantidades (test_gerador_dados.TestGeradorDados.test_quantidades) ... ok
+test_quantidades_personalizadas (test_gerador_dados.TestGeradorDados.test_quantidades_personalizadas) ... ok
+test_seeds_diferentes (test_gerador_dados.TestGeradorDados.test_seeds_diferentes) ... ok
+test_totais_pedidos (test_gerador_dados.TestGeradorDados.test_totais_pedidos) ... ok
+test_total_registros (test_gerador_dados.TestGeradorDados.test_total_registros) ... ok
+test_campo_invalido (test_mongodb_adapter.TestMongoDBAdapter.test_campo_invalido) ... ok
+test_chave_duplicada (test_mongodb_adapter.TestMongoDBAdapter.test_chave_duplicada) ... ok
+test_conexao_fechada (test_mongodb_adapter.TestMongoDBAdapter.test_conexao_fechada) ... ok
+test_count (test_mongodb_adapter.TestMongoDBAdapter.test_count) ... ok
+test_delete (test_mongodb_adapter.TestMongoDBAdapter.test_delete) ... ok
+test_delete_sem_filtro (test_mongodb_adapter.TestMongoDBAdapter.test_delete_sem_filtro) ... ok
+test_find (test_mongodb_adapter.TestMongoDBAdapter.test_find) ... ok
+test_fragmento_inexistente (test_mongodb_adapter.TestMongoDBAdapter.test_fragmento_inexistente) ... ok
+test_fragmento_valido (test_mongodb_adapter.TestMongoDBAdapter.test_fragmento_valido) ... ok
+test_insert (test_mongodb_adapter.TestMongoDBAdapter.test_insert) ... ok
+test_insert_dados_invalidos (test_mongodb_adapter.TestMongoDBAdapter.test_insert_dados_invalidos) ... ok
+test_montar_filtros (test_mongodb_adapter.TestMongoDBAdapter.test_montar_filtros) ... ok
+test_operador_in (test_mongodb_adapter.TestMongoDBAdapter.test_operador_in) ... ok
+test_update (test_mongodb_adapter.TestMongoDBAdapter.test_update) ... ok
+test_update_sem_filtro (test_mongodb_adapter.TestMongoDBAdapter.test_update_sem_filtro) ... ok
+test_coluna_invalida (test_mysql_adapter.TestMySQLAdapter.test_coluna_invalida) ... ok
+test_count (test_mysql_adapter.TestMySQLAdapter.test_count) ... ok
+test_count_com_filtro (test_mysql_adapter.TestMySQLAdapter.test_count_com_filtro) ... ok
+test_delete (test_mysql_adapter.TestMySQLAdapter.test_delete) ... ok
+test_delete_sem_filtros (test_mysql_adapter.TestMySQLAdapter.test_delete_sem_filtros) ... ok
+test_filtro_com_operadores (test_mysql_adapter.TestMySQLAdapter.test_filtro_com_operadores) ... ok
+test_filtro_in (test_mysql_adapter.TestMySQLAdapter.test_filtro_in) ... ok
+test_find (test_mysql_adapter.TestMySQLAdapter.test_find) ... ok
+test_find_com_filtro (test_mysql_adapter.TestMySQLAdapter.test_find_com_filtro) ... ok
+test_fragmento_inexistente (test_mysql_adapter.TestMySQLAdapter.test_fragmento_inexistente) ... ok
+test_fragmento_mysql_valido (test_mysql_adapter.TestMySQLAdapter.test_fragmento_mysql_valido) ... ok
+test_insert (test_mysql_adapter.TestMySQLAdapter.test_insert) ... ok
+test_insert_sem_dados (test_mysql_adapter.TestMySQLAdapter.test_insert_sem_dados) ... ok
+test_update (test_mysql_adapter.TestMySQLAdapter.test_update) ... ok
+test_update_sem_filtros (test_mysql_adapter.TestMySQLAdapter.test_update_sem_filtros) ... ok
+test_chave_duplicada (test_postgresql_adapter.TestPostgreSQLAdapter.test_chave_duplicada) ... ok
+test_coluna_invalida (test_postgresql_adapter.TestPostgreSQLAdapter.test_coluna_invalida) ... ok
+test_count (test_postgresql_adapter.TestPostgreSQLAdapter.test_count) ... ok
+test_delete (test_postgresql_adapter.TestPostgreSQLAdapter.test_delete) ... ok
+test_delete_sem_filtro (test_postgresql_adapter.TestPostgreSQLAdapter.test_delete_sem_filtro) ... ok
+test_filtro_in (test_postgresql_adapter.TestPostgreSQLAdapter.test_filtro_in) ... ok
+test_filtros_comparacao (test_postgresql_adapter.TestPostgreSQLAdapter.test_filtros_comparacao) ... ok
+test_find (test_postgresql_adapter.TestPostgreSQLAdapter.test_find) ... ok
+test_fragmento_invalido (test_postgresql_adapter.TestPostgreSQLAdapter.test_fragmento_invalido) ... ok
+test_insert (test_postgresql_adapter.TestPostgreSQLAdapter.test_insert) ... ok
+test_rollback (test_postgresql_adapter.TestPostgreSQLAdapter.test_rollback) ... ok
+test_sql_injection (test_postgresql_adapter.TestPostgreSQLAdapter.test_sql_injection) ... ok
+test_update (test_postgresql_adapter.TestPostgreSQLAdapter.test_update) ... ok
+test_update_sem_filtro (test_postgresql_adapter.TestPostgreSQLAdapter.test_update_sem_filtro) ... ok
+test_adapter_invalido (test_registry.TestRegistry.test_adapter_invalido) ... ok
+test_adapter_mongodb (test_registry.TestRegistry.test_adapter_mongodb) ... ok
+test_adapter_mysql (test_registry.TestRegistry.test_adapter_mysql) ... ok
+test_adapter_postgresql (test_registry.TestRegistry.test_adapter_postgresql) ... ok
+test_executar_operacoes (test_registry.TestRegistry.test_executar_operacoes) ... 2026-12-02 20:55:13,396 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-02 20:55:13,396 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.04
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=count | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=count | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=insert | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=insert | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=update | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=update | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.02
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=delete | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-02 20:55:13,397 | INFO | entidade=Avaliacao | operacao=delete | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.02
+ok
+test_fragmento_mongodb (test_registry.TestRegistry.test_fragmento_mongodb) ... ok
+test_fragmento_mysql (test_registry.TestRegistry.test_fragmento_mysql) ... ok
+test_fragmento_postgresql (test_registry.TestRegistry.test_fragmento_postgresql) ... ok
+test_log_excecao (test_registry.TestRegistry.test_log_excecao) ... ok
+test_logs_acesso (test_registry.TestRegistry.test_logs_acesso) ... ok
+test_registro_sgbd_invalido (test_registry.TestRegistry.test_registro_sgbd_invalido) ... ok
+test_rota_inconsistente (test_registry.TestRegistry.test_rota_inconsistente) ... ok
+test_sgbd_inexistente (test_registry.TestRegistry.test_sgbd_inexistente) ... ok
+test_total_adapters (test_registry.TestRegistry.test_total_adapters) ... ok
+test_alteracao_chave_primaria (test_routing.TestRouting.test_alteracao_chave_primaria) ... ok
+test_alteracao_regiao_bloqueada (test_routing.TestRouting.test_alteracao_regiao_bloqueada) ... ok
+test_cliente_multiplas_regioes (test_routing.TestRouting.test_cliente_multiplas_regioes) ... ok
+test_cliente_nordeste (test_routing.TestRouting.test_cliente_nordeste) ... ok
+test_cliente_sul (test_routing.TestRouting.test_cliente_sul) ... ok
+test_cliente_todas_regioes (test_routing.TestRouting.test_cliente_todas_regioes) ... ok
+test_count_horizontal (test_routing.TestRouting.test_count_horizontal) ... ok
+test_count_vertical (test_routing.TestRouting.test_count_vertical) ... ok
+test_count_vertical_filtros_distribuidos (test_routing.TestRouting.test_count_vertical_filtros_distribuidos) ... ok
+test_delete_avaliacao (test_routing.TestRouting.test_delete_avaliacao) ... ok
+test_delete_cliente (test_routing.TestRouting.test_delete_cliente) ... ok
+test_delete_produto (test_routing.TestRouting.test_delete_produto) ... ok
+test_delete_sem_localizacao (test_routing.TestRouting.test_delete_sem_localizacao) ... ok
+test_insert_avaliacao (test_routing.TestRouting.test_insert_avaliacao) ... ok
+test_insert_cliente (test_routing.TestRouting.test_insert_cliente) ... ok
+test_insert_item (test_routing.TestRouting.test_insert_item) ... ok
+test_insert_item_sem_pai (test_routing.TestRouting.test_insert_item_sem_pai) ... ok
+test_insert_produto (test_routing.TestRouting.test_insert_produto) ... ok
+test_insert_produto_incompleto (test_routing.TestRouting.test_insert_produto_incompleto) ... ok
+test_insert_sem_regiao (test_routing.TestRouting.test_insert_sem_regiao) ... ok
+test_item_filtro_regiao_invalido (test_routing.TestRouting.test_item_filtro_regiao_invalido) ... ok
+test_item_fragmento_pai (test_routing.TestRouting.test_item_fragmento_pai) ... ok
+test_item_pai_invalido (test_routing.TestRouting.test_item_pai_invalido) ... ok
+test_item_sem_fragmento_pai (test_routing.TestRouting.test_item_sem_fragmento_pai) ... ok
+test_leitura_avaliacao (test_routing.TestRouting.test_leitura_avaliacao) ... ok
+test_pedido_sudeste (test_routing.TestRouting.test_pedido_sudeste) ... ok
+test_produto_atributo_invalido (test_routing.TestRouting.test_produto_atributo_invalido) ... ok
+test_produto_comercial (test_routing.TestRouting.test_produto_comercial) ... ok
+test_produto_completo (test_routing.TestRouting.test_produto_completo) ... ok
+test_produto_filtro_outro_fragmento (test_routing.TestRouting.test_produto_filtro_outro_fragmento) ... ok
+test_produto_operacional (test_routing.TestRouting.test_produto_operacional) ... ok
+test_regiao_invalida (test_routing.TestRouting.test_regiao_invalida) ... ok
+test_update_avaliacao (test_routing.TestRouting.test_update_avaliacao) ... ok
+test_update_cliente (test_routing.TestRouting.test_update_cliente) ... ok
+test_update_estoque (test_routing.TestRouting.test_update_estoque) ... ok
+test_update_preco (test_routing.TestRouting.test_update_preco) ... ok
+test_update_vertical_distribuido (test_routing.TestRouting.test_update_vertical_distribuido) ... ok
+
+----------------------------------------------------------------------
+Ran 153 tests in 4.282s
+
+OK
+[OK] GET /clientes/900002 -> 404
+[OK] GET /produtos/900002 -> 404
+[OK] GET /pedidos/900002 -> 404
+[OK] GET /itens-pedido/900002 -> 404
+[OK] GET /avaliacoes/900002 -> 404
+
+=== CREATE ===
+[OK] POST /clientes -> 201
+[OK] POST /produtos -> 201
+[OK] POST /pedidos -> 201
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 201
+
+=== READ ===
+[OK] GET /clientes -> 200
+[OK] GET /clientes/900002 -> 200
+[OK] GET /produtos -> 200
+[OK] GET /produtos/900002 -> 200
+[OK] GET /pedidos -> 200
+[OK] GET /pedidos/900002 -> 200
+[OK] GET /itens-pedido -> 200
+[OK] GET /itens-pedido/900002 -> 200
+[OK] GET /avaliacoes -> 200
+[OK] GET /avaliacoes/900002 -> 200
+
+=== UPDATE ===
+[OK] PUT /clientes/900002 -> 200
+[OK] PUT /produtos/900002 -> 200
+[OK] PUT /pedidos/900002 -> 200
+[OK] PUT /itens-pedido/900002 -> 200
+[OK] PUT /avaliacoes/900002 -> 200
+
+=== UPDATE SEM ALTERACOES ===
+[OK] PUT /clientes/900002 -> 200
+[OK] PUT /produtos/900002 -> 200
+[OK] PUT /pedidos/900002 -> 200
+[OK] PUT /itens-pedido/900002 -> 200
+[OK] PUT /avaliacoes/900002 -> 200
+
+=== VALIDACAO ===
+[OK] POST /clientes -> 409
+[OK] PUT /avaliacoes/900002 -> 422
+[OK] PUT /itens-pedido/900002 -> 422
+
+=== INTEGRIDADE REFERENCIAL ===
+[OK] DELETE /clientes/900002 -> 422
+[OK] DELETE /produtos/900002 -> 422
+[OK] DELETE /pedidos/900002 -> 422
+
+=== DELETE ===
+[OK] DELETE /avaliacoes/900002 -> 200
+[OK] GET /avaliacoes/900002 -> 404
+[OK] DELETE /itens-pedido/900002 -> 200
+[OK] GET /itens-pedido/900002 -> 404
+[OK] DELETE /pedidos/900002 -> 200
+[OK] GET /pedidos/900002 -> 404
+[OK] DELETE /produtos/900002 -> 200
+[OK] GET /produtos/900002 -> 404
+[OK] DELETE /clientes/900002 -> 200
+[OK] GET /clientes/900002 -> 404
+
+TODOS OS TESTES APROVADOS!
