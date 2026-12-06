@@ -1,0 +1,41 @@
+{
+    "issue": 21,
+    "data_execucao": "2026-12-02T20:07:38",
+    "base_url": "http://localhost:8000",
+    "arquivo_dataset": "C:\\Users\\lucas\\Documents\\multistore-distributed-db\\data\\gerados\\dataset.json",
+    "total_planejado": 11000,
+    "total_processado": 11000,
+    "total_sucessos": 11000,
+    "total_falhas": 0,
+    "duracao_total_segundos": 2361.1,
+    "resultados": {
+        "Cliente": {
+            "total": 2000,
+            "sucessos": 2000,
+            "falhas": 0,
+            "duracao_segundos": 312.15,
+            "erros": []
+        },
+        "Produto": {
+            "total": 1000,
+            "sucessos": 1000,
+            "falhas": 0,
+            "duracao_segundos": 102.05,
+            "erros": []
+        },
+        "Pedido": {
+            "total": 3000,
+            "sucessos": 3000,
+            "falhas": 0,
+            "duracao_segundos": 710.28,
+            "erros": []
+        },
+        "Item_Pedido": {
+            "total": 5000,
+            "sucessos": 5000,
+            "falhas": 0,
+            "duracao_segundos": 1236.63,
+            "erros": []
+        }
+    }
+}
