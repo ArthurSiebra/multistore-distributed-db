@@ -1,0 +1,100 @@
+{
+  "issue": 22,
+  "titulo": "Implementar GET /stats e evidencias de fragmentacao",
+  "endpoint": {
+    "metodo": "GET",
+    "rota": "/stats",
+    "status_http": 200,
+    "success": true,
+    "total_entidades": 5,
+    "total_fragmentos": 18,
+    "total_falhas": 0,
+    "completo": true
+  },
+  "contagens_por_sgbd": {
+    "postgresql": {
+      "fragmentos_consultados": 10,
+      "total_registros": 5400,
+      "fragmentos_com_falha": 0,
+      "fragmentos": {
+        "CLI_N": 162,
+        "CLI_NE": 555,
+        "CLI_CO": 159,
+        "PED_N": 244,
+        "PED_NE": 836,
+        "PED_CO": 248,
+        "ITEM_N": 399,
+        "ITEM_NE": 1375,
+        "ITEM_CO": 422,
+        "PROD_COMERCIAL": 1000
+      }
+    },
+    "mysql": {
+      "fragmentos_consultados": 7,
+      "total_registros": 6600,
+      "fragmentos_com_falha": 0,
+      "fragmentos": {
+        "CLI_SE": 863,
+        "CLI_S": 261,
+        "PED_SE": 1298,
+        "PED_S": 374,
+        "ITEM_SE": 2204,
+        "ITEM_S": 600,
+        "PROD_OPERACIONAL": 1000
+      }
+    },
+    "mongodb": {
+      "fragmentos_consultados": 1,
+      "total_registros": 0,
+      "fragmentos_com_falha": 0,
+      "fragmentos": {
+        "AVALIACAO": 0
+      }
+    }
+  },
+  "totais_logicos_por_entidade": {
+    "Cliente": {
+      "tipo_fragmentacao": "horizontal_primaria",
+      "total": 2000,
+      "consistente": true
+    },
+    "Pedido": {
+      "tipo_fragmentacao": "horizontal_primaria",
+      "total": 3000,
+      "consistente": true
+    },
+    "Item_Pedido": {
+      "tipo_fragmentacao": "horizontal_derivada",
+      "total": 5000,
+      "consistente": true
+    },
+    "Produto": {
+      "tipo_fragmentacao": "vertical",
+      "total": 1000,
+      "consistente": true
+    },
+    "Avaliacao": {
+      "tipo_fragmentacao": "nao_fragmentada",
+      "total": 0,
+      "consistente": true
+    }
+  },
+  "comparacao": {
+    "total_fisico": 12000,
+    "total_logico": 11000,
+    "divergencias": 0,
+    "observacao": "A diferenca de 1000 registros ocorre porque Produto possui fragmentacao vertical: os dois fragmentos armazenam os mesmos 1000 identificadores de produtos. O total logico considera os produtos uma unica vez."
+  },
+  "validacao": {
+    "consultas_diretas_aos_bancos": true,
+    "resultado_endpoint_compativel": true,
+    "testes_unitarios_stats": {
+      "quantidade": 7,
+      "resultado": "aprovado"
+    },
+    "teste_http_stats": {
+      "quantidade": 1,
+      "resultado": "aprovado"
+    }
+  }
+}
