@@ -21,6 +21,12 @@ RELATORIO_PADRAO = (
     / "issue-21-carga-gateway.json"
 )
 
+RELATORIO_AVALIACOES = (
+    RAIZ_PROJETO / "docs" / "evidencias"
+    / "issue-22-carga-avaliacoes.json"
+)
+
+
 # Ordem necessária por causa das dependências entre entidades.
 ENTIDADES = [
     {
@@ -46,7 +52,17 @@ ENTIDADES = [
 ]
 
 
-def carregar_dataset(caminho):
+# Avaliações são armazenadas separadamente no MongoDB.
+ENTIDADES_AVALIACAO = [
+    {
+        "nome": "Avaliacao",
+        "rota": "/avaliacoes",
+        "chave": "id_avaliacao"
+    }
+]
+
+
+def carregar_dataset(caminho, entidades=ENTIDADES):
     """Lê e valida a estrutura básica do dataset JSON."""
 
     caminho = Path(caminho)
@@ -64,7 +80,7 @@ def carregar_dataset(caminho):
             "O dataset precisa ser um objeto JSON."
         )
 
-    for entidade in ENTIDADES:
+    for entidade in entidades:
         nome = entidade["nome"]
 
         if nome not in dados:
@@ -85,11 +101,10 @@ def carregar_dataset(caminho):
     return dados
 
 
-def validar_dataset(dados):
+def validar_dataset(dados, entidades=ENTIDADES):
     """Valida a estrutura, os IDs e as referências do dataset."""
 
-    # Verificar se todas as entidades existem e são listas.
-    for entidade in ENTIDADES:
+    for entidade in entidades:
         nome = entidade["nome"]
 
         if nome not in dados:
@@ -106,11 +121,6 @@ def validar_dataset(dados):
             raise ValueError(
                 f"A entidade {nome} não possui registros."
             )
-
-    clientes = dados["Cliente"]
-    produtos = dados["Produto"]
-    pedidos = dados["Pedido"]
-    itens = dados["Item_Pedido"]
 
     def validar_ids(registros, chave, entidade):
         ids = [registro.get(chave) for registro in registros]
@@ -131,6 +141,70 @@ def validar_dataset(dados):
             )
 
         return set(ids)
+
+    # Validação específica da carga de avaliações.
+    if any(
+        entidade["nome"] == "Avaliacao"
+        for entidade in entidades
+    ):
+        for nome in ("Cliente", "Produto"):
+            if nome not in dados:
+                raise ValueError(
+                    f"Entidade necessária para validar avaliações: {nome}"
+                )
+
+            if not isinstance(dados[nome], list) or not dados[nome]:
+                raise ValueError(
+                    f"A entidade {nome} não possui registros válidos."
+                )
+
+        ids_clientes = validar_ids(
+            dados["Cliente"], "id_cliente", "Cliente"
+        )
+
+        ids_produtos = validar_ids(
+            dados["Produto"], "id_produto", "Produto"
+        )
+
+        validar_ids(
+            dados["Avaliacao"],
+            "id_avaliacao",
+            "Avaliacao"
+        )
+
+        for avaliacao in dados["Avaliacao"]:
+            id_cliente = avaliacao.get("id_cliente")
+            id_produto = avaliacao.get("id_produto")
+
+            if (
+                not isinstance(id_cliente, int)
+                or isinstance(id_cliente, bool)
+                or id_cliente <= 0
+                or id_cliente not in ids_clientes
+            ):
+                raise ValueError(
+                    f"Avaliação {avaliacao.get('id_avaliacao')} "
+                    "referencia um cliente inexistente ou inválido."
+                )
+
+            if (
+                not isinstance(id_produto, int)
+                or isinstance(id_produto, bool)
+                or id_produto <= 0
+                or id_produto not in ids_produtos
+            ):
+                raise ValueError(
+                    f"Avaliação {avaliacao.get('id_avaliacao')} "
+                    "referencia um produto inexistente ou inválido."
+                )
+
+        return True
+
+    # Validação original das quatro entidades.
+    clientes = dados["Cliente"]
+    produtos = dados["Produto"]
+    pedidos = dados["Pedido"]
+    itens = dados["Item_Pedido"]
 
     ids_clientes = validar_ids(
         clientes, "id_cliente", "Cliente"
@@ -307,19 +381,32 @@ def salvar_relatorio(relatorio, caminho):
 
 
 def executar_carga(args):
-    """Coordena a validação e a carga completa."""
+    """Coordena a validação e a carga dos registros."""
 
-    print("=== ISSUE 21: CARGA VIA GATEWAY ===")
+    somente_avaliacoes = getattr(
+        args, "somente_avaliacoes", False
+    )
 
-    dados = carregar_dataset(args.arquivo)
+    if somente_avaliacoes:
+        entidades = ENTIDADES_AVALIACAO
+        numero_issue = 22
+        relatorio_padrao = RELATORIO_AVALIACOES
+        print("=== ISSUE 22: CARGA DE AVALIACOES ===")
+    else:
+        entidades = ENTIDADES
+        numero_issue = 21
+        relatorio_padrao = RELATORIO_PADRAO
+        print("=== ISSUE 21: CARGA VIA GATEWAY ===")
 
-    validar_dataset(dados)
+    dados = carregar_dataset(args.arquivo, entidades)
+
+    validar_dataset(dados, entidades)
 
     print("\nDataset validado com sucesso!")
 
     quantidades = {
         entidade["nome"]: len(dados[entidade["nome"]])
-        for entidade in ENTIDADES
+        for entidade in entidades
     }
 
     total_registros = sum(quantidades.values())
@@ -335,7 +422,7 @@ def executar_carga(args):
         print("\nModo de validação: nenhuma requisição foi enviada.")
         return
 
-    if total_registros < 10000:
+    if not somente_avaliacoes and total_registros < 10000:
         raise ValueError(
             "O dataset possui menos de 10.000 registros."
         )
@@ -344,7 +431,7 @@ def executar_carga(args):
 
     resultados = {}
 
-    for entidade in ENTIDADES:
+    for entidade in entidades:
 
         nome = entidade["nome"]
 
@@ -356,8 +443,7 @@ def executar_carga(args):
             timeout=args.timeout
         )
 
-        # Se houver falhas, interrompe as próximas entidades
-        # para evitar propagar problemas de integridade.
+        # Se houver falhas, interrompe as próximas entidades.
         if resultados[nome]["falhas"] > 0:
             print(
                 f"\nCarga interrompida após falhas em {nome}."
@@ -377,7 +463,7 @@ def executar_carga(args):
     )
 
     relatorio = {
-        "issue": 21,
+        "issue": numero_issue,
         "data_execucao": datetime.now().isoformat(
             timespec="seconds"
         ),
@@ -398,9 +484,15 @@ def executar_carga(args):
     print(f"Falhas: {total_falhas}")
     print(f"Tempo total: {duracao_total:.2f}s")
 
+    caminho_relatorio = (
+        args.relatorio
+        if args.relatorio is not None
+        else relatorio_padrao
+    )
+
     salvar_relatorio(
         relatorio,
-        args.relatorio
+        caminho_relatorio
     )
 
 
@@ -419,7 +511,7 @@ def main():
     parser.add_argument(
         "--relatorio",
         type=Path,
-        default=RELATORIO_PADRAO,
+        default=None,
         help="Caminho do relatório JSON."
     )
 
@@ -447,6 +539,12 @@ def main():
         "--validar",
         action="store_true",
         help="Valida o dataset sem enviar registros."
+    )
+
+    parser.add_argument(
+        "--somente-avaliacoes",
+        action="store_true",
+        help="Carrega exclusivamente as avaliações."
     )
 
     args = parser.parse_args()
