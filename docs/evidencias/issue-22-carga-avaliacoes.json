@@ -1,0 +1,20 @@
+{
+    "issue": 22,
+    "data_execucao": "2026-12-07T21:15:46",
+    "base_url": "http://localhost:8000",
+    "arquivo_dataset": "C:\\Users\\lucas\\Documents\\multistore-distributed-db\\data\\gerados\\dataset.json",
+    "total_planejado": 1000,
+    "total_processado": 1000,
+    "total_sucessos": 1000,
+    "total_falhas": 0,
+    "duracao_total_segundos": 381.26,
+    "resultados": {
+        "Avaliacao": {
+            "total": 1000,
+            "sucessos": 1000,
+            "falhas": 0,
+            "duracao_segundos": 381.26,
+            "erros": []
+        }
+    }
+}
