@@ -12,6 +12,7 @@ from gateway.routers.avaliacoes import router as avaliacoes_router
 from gateway.routers.stats import router as stats_router
 from gateway.routers.reconstrucao import router as reconstrucao_router
 from gateway.routers.agregacao import router as agregacao_router
+from gateway.routers.ranking import router as ranking_router
 
 
 app = FastAPI(
@@ -38,3 +39,4 @@ app.include_router(avaliacoes_router)
 app.include_router(stats_router)
 app.include_router(reconstrucao_router)
 app.include_router(agregacao_router)
+app.include_router(ranking_router)

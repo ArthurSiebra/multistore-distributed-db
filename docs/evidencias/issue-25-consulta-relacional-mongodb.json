@@ -1,0 +1,111 @@
+{
+    "estado_inicial": {
+        "Cliente": 0,
+        "Produto": 0,
+        "Pedido": 0,
+        "Item_Pedido": 0,
+        "Avaliacao": 0
+    },
+    "registros_criados": 38,
+    "ranking": {
+        "total_produtos": 6,
+        "produtos_avaliados": 4,
+        "total_unidades_vendidas": 38,
+        "faturamento_total": "22950.00",
+        "ranking": [
+            {
+                "id_produto": 250001,
+                "nome": "Notebook",
+                "categoria": "Eletronicos",
+                "preco": "3000.00",
+                "estoque": 100,
+                "nota_media": "4.67",
+                "quantidade_avaliacoes": 3,
+                "unidades_vendidas": 5,
+                "quantidade_itens": 3,
+                "faturamento": "15000.00",
+                "posicao": 1
+            },
+            {
+                "id_produto": 250005,
+                "nome": "Headset",
+                "categoria": "Eletronicos",
+                "preco": "150.00",
+                "estoque": 100,
+                "nota_media": "4.50",
+                "quantidade_avaliacoes": 2,
+                "unidades_vendidas": 3,
+                "quantidade_itens": 2,
+                "faturamento": "450.00",
+                "posicao": 2
+            },
+            {
+                "id_produto": 250002,
+                "nome": "Mouse",
+                "categoria": "Eletronicos",
+                "preco": "100.00",
+                "estoque": 100,
+                "nota_media": "4.33",
+                "quantidade_avaliacoes": 3,
+                "unidades_vendidas": 15,
+                "quantidade_itens": 3,
+                "faturamento": "1500.00",
+                "posicao": 3
+            },
+            {
+                "id_produto": 250003,
+                "nome": "Teclado",
+                "categoria": "Eletronicos",
+                "preco": "200.00",
+                "estoque": 100,
+                "nota_media": "3.50",
+                "quantidade_avaliacoes": 2,
+                "unidades_vendidas": 10,
+                "quantidade_itens": 2,
+                "faturamento": "2000.00",
+                "posicao": 4
+            },
+            {
+                "id_produto": 250004,
+                "nome": "Monitor",
+                "categoria": "Eletronicos",
+                "preco": "800.00",
+                "estoque": 100,
+                "nota_media": null,
+                "quantidade_avaliacoes": 0,
+                "unidades_vendidas": 5,
+                "quantidade_itens": 2,
+                "faturamento": "4000.00",
+                "posicao": 5
+            },
+            {
+                "id_produto": 250006,
+                "nome": "Webcam",
+                "categoria": "Eletronicos",
+                "preco": "250.00",
+                "estoque": 100,
+                "nota_media": null,
+                "quantidade_avaliacoes": 0,
+                "unidades_vendidas": 0,
+                "quantidade_itens": 0,
+                "faturamento": "0.00",
+                "posicao": 6
+            }
+        ]
+    },
+    "estado_final": {
+        "Cliente": 0,
+        "Produto": 0,
+        "Pedido": 0,
+        "Item_Pedido": 0,
+        "Avaliacao": 0
+    },
+    "ranking_final": {
+        "total_produtos": 0,
+        "produtos_avaliados": 0,
+        "total_unidades_vendidas": 0,
+        "faturamento_total": "0.00",
+        "ranking": []
+    },
+    "resultado": "sucesso"
+}

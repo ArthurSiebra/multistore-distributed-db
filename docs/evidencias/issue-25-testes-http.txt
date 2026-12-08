@@ -1,0 +1,23 @@
+test_endpoint_disponivel (tests.test_ranking_http.TestRankingHTTP.test_endpoint_disponivel) ... ok
+test_juncao_e_agregacao_global (tests.test_ranking_http.TestRankingHTTP.test_juncao_e_agregacao_global) ... 2026-12-08 19:47:37,027 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,037 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=sucesso | duracao_ms=9.96
+2026-12-08 19:47:37,038 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,047 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=sucesso | duracao_ms=9.27
+2026-12-08 19:47:37,047 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,057 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=sucesso | duracao_ms=10.04
+2026-12-08 19:47:37,058 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,080 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=sucesso | duracao_ms=22.16
+2026-12-08 19:47:37,081 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,101 | INFO | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=sucesso | duracao_ms=20.74
+2026-12-08 19:47:37,102 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:37,128 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=25.98
+ok
+test_posicoes_ranking (tests.test_ranking_http.TestRankingHTTP.test_posicoes_ranking) ... ok
+test_total_produtos (tests.test_ranking_http.TestRankingHTTP.test_total_produtos) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.603s
+
+OK
+
+[OK] 0 produtos, zero divergencias

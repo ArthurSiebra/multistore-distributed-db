@@ -127,6 +127,18 @@ class AdapterRegistry:
                     rota.filtros
                 )
 
+            elif operacao == Operation.AGGREGATE_SALES:
+                resultado = adapter.aggregate_sales(
+                    rota.fragmento,
+                    rota.filtros
+                )
+
+            elif operacao == Operation.AGGREGATE_REVIEWS:
+                resultado = adapter.aggregate_reviews(
+                    rota.fragmento,
+                    rota.filtros
+                )
+
             elif operacao == Operation.INSERT:
                 resultado = adapter.insert(
                     rota.fragmento,

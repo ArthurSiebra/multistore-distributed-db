@@ -486,3 +486,63 @@ class PostgreSQLAdapter(DatabaseAdapter):
             )
 
         return self._resultado(operacao)
+
+    def aggregate_sales(
+        self,
+        fragmento: str,
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+
+        def operacao():
+
+            tabela = self._validate_fragment(fragmento)
+
+            self._validate_columns(
+                fragmento,
+                [
+                    "id_produto",
+                    "quantidade",
+                    "preco_unitario"
+                ]
+            )
+
+            where, parametros = self._build_where(
+                fragmento,
+                filtros
+            )
+
+            consulta = sql.SQL(
+                """
+                SELECT
+                    id_produto,
+                    SUM(quantidade) AS unidades_vendidas,
+                    COUNT(*) AS quantidade_itens,
+                    SUM(
+                        quantidade * preco_unitario
+                    ) AS faturamento
+                FROM {}
+                """
+            ).format(
+                sql.Identifier("public", tabela)
+            ) + where + sql.SQL(
+                " GROUP BY id_produto ORDER BY id_produto"
+            )
+
+            with self._cursor() as cursor:
+
+                cursor.execute(
+                    consulta,
+                    parametros
+                )
+
+                dados = [
+                    dict(registro)
+                    for registro in cursor.fetchall()
+                ]
+
+            return AdapterResult.success(
+                dados=dados,
+                total=len(dados)
+            )
+
+        return self._resultado(operacao)
