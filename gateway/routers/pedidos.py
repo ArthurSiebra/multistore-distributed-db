@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Path
+from fastapi import APIRouter, Path, Query
 
 from gateway.schemas.pedido import (
     PedidoCreate,
@@ -52,11 +52,25 @@ def criar_pedido(dados: PedidoCreate):
     response_model=SuccessResponse[list[dict]],
     summary="Listar pedidos"
 )
-def listar_pedidos():
+def listar_pedidos(
+    regiao: str | None = Query(default=None),
+    status: str | None = Query(default=None)
+):
 
     service = GlobalCRUDService()
 
-    pedidos = service.listar("Pedido")
+    filtros = {}
+
+    if regiao is not None:
+        filtros["regiao"] = regiao
+
+    if status is not None:
+        filtros["status"] = status
+
+    pedidos = service.listar(
+        "Pedido",
+        filtros=filtros or None
+    )
 
     return SuccessResponse(
         message="Pedidos consultados com sucesso",

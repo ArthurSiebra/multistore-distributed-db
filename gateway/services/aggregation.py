@@ -3,7 +3,10 @@ from decimal import Decimal
 from gateway.adapters.types import ErrorCode
 from gateway.distribution.catalog import Catalog
 from gateway.distribution.registry import AdapterRegistry
-from gateway.distribution.types import FragmentRoute, Operation
+from gateway.distribution.types import Operation, Reconstruction
+from gateway.distribution.logging import registrar_plano
+from gateway.distribution.routing import FragmentRouter, RoutingError
+from gateway.adapters.exceptions import ValidationException
 from gateway.services.crud import CRUDGlobalError
 
 
@@ -37,9 +40,26 @@ class AggregationService:
                 "Agrupamento invalido."
             )
 
-        fragmentos = self.catalogo.listar_fragmentos(
-            "Pedido"
-        )
+        router = FragmentRouter(self.catalogo)
+
+        try:
+
+            plano = router.planejar_leitura(
+                "Pedido",
+                filtros=filtros
+            )
+
+        except (RoutingError, ValidationException) as erro:
+
+            raise CRUDGlobalError(
+                ErrorCode.VALIDATION_ERROR,
+                str(erro)
+            ) from erro
+
+        plano.operacao = Operation.AGGREGATE
+        plano.reconstrucao = Reconstruction.NONE
+
+        registrar_plano(plano, self.catalogo)
 
         grupos = {}
         detalhes = []
@@ -47,15 +67,11 @@ class AggregationService:
         total_faturamento = Decimal("0.00")
         total_pedidos = 0
 
-        for identificador, configuracao in fragmentos.items():
+        for rota in plano.rotas:
 
-            rota = FragmentRoute(
-                entidade="Pedido",
-                fragmento=identificador,
-                sgbd=configuracao["sgbd"],
-                filtros=filtros,
-                agrupamento=agrupamento
-            )
+            identificador = rota.fragmento
+
+            rota.agrupamento = agrupamento
 
             resultado = self.registry.executar_rota(
                 rota,

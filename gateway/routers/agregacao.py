@@ -15,9 +15,18 @@ router = APIRouter(
     response_model=SuccessResponse[dict]
 )
 def faturamento_por_regiao(
-    status: str | None = Query(default=None)
+    status: str | None = Query(default=None),
+    regiao: str | None = Query(default=None)
 ):
-    filtros = {"status": status} if status else None
+    filtros = {}
+
+    if status is not None:
+        filtros["status"] = status
+
+    if regiao is not None:
+        filtros["regiao"] = regiao
+
+    filtros = filtros or None
 
     resultado = AggregationService().agregar_pedidos(
         agrupamento="regiao",
@@ -35,9 +44,18 @@ def faturamento_por_regiao(
     response_model=SuccessResponse[dict]
 )
 def faturamento_por_mes(
-    status: str | None = Query(default=None)
+    status: str | None = Query(default=None),
+    regiao: str | None = Query(default=None)
 ):
-    filtros = {"status": status} if status else None
+    filtros = {}
+
+    if status is not None:
+        filtros["status"] = status
+
+    if regiao is not None:
+        filtros["regiao"] = regiao
+
+    filtros = filtros or None
 
     resultado = AggregationService().agregar_pedidos(
         agrupamento="mes",
@@ -55,9 +73,18 @@ def faturamento_por_mes(
     response_model=SuccessResponse[dict]
 )
 def faturamento_total(
-    status: str | None = Query(default=None)
+    status: str | None = Query(default=None),
+    regiao: str | None = Query(default=None)
 ):
-    filtros = {"status": status} if status else None
+    filtros = {}
+
+    if status is not None:
+        filtros["status"] = status
+
+    if regiao is not None:
+        filtros["regiao"] = regiao
+
+    filtros = filtros or None
 
     resultado = AggregationService().agregar_pedidos(
         agrupamento="total",
