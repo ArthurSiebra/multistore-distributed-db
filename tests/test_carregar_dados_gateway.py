@@ -40,7 +40,8 @@ class TestCarregadorGateway(unittest.TestCase):
             "Pedido": [
                 {
                     "id_pedido": 1,
-                    "id_cliente": 1
+                    "id_cliente": 1,
+                    "status": "Entregue"
                 }
             ],
             "Item_Pedido": [
@@ -514,6 +515,100 @@ class TestCarregadorGateway(unittest.TestCase):
             ]
         )
 
+
+
+    def test_compra_status_validos(self):
+
+        for status in (
+            "pago", "Confirmado", "Enviado",
+            "Entregue", " PAGO "
+        ):
+            with self.subTest(status=status):
+
+                self.dados["Pedido"][0]["status"] = status
+
+                self.assertTrue(
+                    validar_dataset(
+                        self.dados_avaliacoes,
+                        ENTIDADES_AVALIACAO
+                    )
+                )
+
+    def test_compra_status_invalidos(self):
+
+        for status in (
+            "Pendente", "Cancelado",
+            "Desconhecido", "", None
+        ):
+            with self.subTest(status=status):
+
+                self.dados["Pedido"][0]["status"] = status
+
+                with self.assertRaisesRegex(
+                    ValueError, "compra verificada"
+                ):
+                    validar_dataset(
+                        self.dados_avaliacoes,
+                        ENTIDADES_AVALIACAO
+                    )
+
+    def test_compra_sem_status(self):
+
+        self.dados["Pedido"][0].pop("status")
+
+        with self.assertRaisesRegex(
+            ValueError, "compra verificada"
+        ):
+            validar_dataset(
+                self.dados_avaliacoes,
+                ENTIDADES_AVALIACAO
+            )
+
+    def test_avaliacao_produto_nao_comprado(self):
+
+        self.dados["Produto"].append({
+            "id_produto": 2
+        })
+
+        self.dados_avaliacoes["Avaliacao"][0][
+            "id_produto"
+        ] = 2
+
+        with self.assertRaisesRegex(
+            ValueError, "compra verificada"
+        ):
+            validar_dataset(
+                self.dados_avaliacoes,
+                ENTIDADES_AVALIACAO
+            )
+
+    def test_avaliacao_compra_de_outro_cliente(self):
+
+        self.dados["Cliente"].append({
+            "id_cliente": 2
+        })
+
+        self.dados_avaliacoes["Avaliacao"][0][
+            "id_cliente"
+        ] = 2
+
+        with self.assertRaisesRegex(
+            ValueError, "compra verificada"
+        ):
+            validar_dataset(
+                self.dados_avaliacoes,
+                ENTIDADES_AVALIACAO
+            )
+
+    def test_avaliacao_sem_entidade_pedido(self):
+
+        del self.dados_avaliacoes["Pedido"]
+
+        with self.assertRaises(ValueError):
+            validar_dataset(
+                self.dados_avaliacoes,
+                ENTIDADES_AVALIACAO
+            )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

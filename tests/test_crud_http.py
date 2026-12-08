@@ -88,7 +88,7 @@ class TestCRUDGlobalHTTP(unittest.TestCase):
                     "id_cliente": identificador,
                     "data_pedido": "2026-12-02T12:00:00",
                     "valor_total": "3500.00",
-                    "status": "Pendente",
+                    "status": "Pago",
                     "regiao": "Sudeste"
                 },
                 {"status": "Confirmado"}

@@ -1,0 +1,68 @@
+test_crud_global (tests.test_crud_http.TestCRUDGlobalHTTP.test_crud_global) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.173s
+
+OK
+[OK] GET /clientes/900002 -> 404
+[OK] GET /produtos/900002 -> 404
+[OK] GET /pedidos/900002 -> 404
+[OK] GET /itens-pedido/900002 -> 404
+[OK] GET /avaliacoes/900002 -> 404
+
+=== CREATE ===
+[OK] POST /clientes -> 201
+[OK] POST /produtos -> 201
+[OK] POST /pedidos -> 201
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 201
+
+=== READ ===
+[OK] GET /clientes -> 200
+[OK] GET /clientes/900002 -> 200
+[OK] GET /produtos -> 200
+[OK] GET /produtos/900002 -> 200
+[OK] GET /pedidos -> 200
+[OK] GET /pedidos/900002 -> 200
+[OK] GET /itens-pedido -> 200
+[OK] GET /itens-pedido/900002 -> 200
+[OK] GET /avaliacoes -> 200
+[OK] GET /avaliacoes/900002 -> 200
+
+=== UPDATE ===
+[OK] PUT /clientes/900002 -> 200
+[OK] PUT /produtos/900002 -> 200
+[OK] PUT /pedidos/900002 -> 200
+[OK] PUT /itens-pedido/900002 -> 200
+[OK] PUT /avaliacoes/900002 -> 200
+
+=== UPDATE SEM ALTERACOES ===
+[OK] PUT /clientes/900002 -> 200
+[OK] PUT /produtos/900002 -> 200
+[OK] PUT /pedidos/900002 -> 200
+[OK] PUT /itens-pedido/900002 -> 200
+[OK] PUT /avaliacoes/900002 -> 200
+
+=== VALIDACAO ===
+[OK] POST /clientes -> 409
+[OK] PUT /avaliacoes/900002 -> 422
+[OK] PUT /itens-pedido/900002 -> 422
+
+=== INTEGRIDADE REFERENCIAL ===
+[OK] DELETE /clientes/900002 -> 422
+[OK] DELETE /produtos/900002 -> 422
+[OK] DELETE /pedidos/900002 -> 422
+
+=== DELETE ===
+[OK] DELETE /avaliacoes/900002 -> 200
+[OK] GET /avaliacoes/900002 -> 404
+[OK] DELETE /itens-pedido/900002 -> 200
+[OK] GET /itens-pedido/900002 -> 404
+[OK] DELETE /pedidos/900002 -> 200
+[OK] GET /pedidos/900002 -> 404
+[OK] DELETE /produtos/900002 -> 200
+[OK] GET /produtos/900002 -> 404
+[OK] DELETE /clientes/900002 -> 200
+[OK] GET /clientes/900002 -> 404
+
+TODOS OS TESTES APROVADOS!

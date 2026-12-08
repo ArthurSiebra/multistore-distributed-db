@@ -1,0 +1,77 @@
+test_cliente_sem_pedidos (tests.test_compra_verificada.TestCompraVerificada.test_cliente_sem_pedidos) ... ok
+test_falha_consulta_itens (tests.test_compra_verificada.TestCompraVerificada.test_falha_consulta_itens) ... ok
+test_falha_consulta_pedidos (tests.test_compra_verificada.TestCompraVerificada.test_falha_consulta_pedidos) ... ok
+test_filtro_por_cliente (tests.test_compra_verificada.TestCompraVerificada.test_filtro_por_cliente) ... ok
+test_filtro_por_pedido_e_produto (tests.test_compra_verificada.TestCompraVerificada.test_filtro_por_pedido_e_produto) ... ok
+test_produto_nao_comprado (tests.test_compra_verificada.TestCompraVerificada.test_produto_nao_comprado) ... ok
+test_status_invalidos (tests.test_compra_verificada.TestCompraVerificada.test_status_invalidos) ... ok
+test_status_validos (tests.test_compra_verificada.TestCompraVerificada.test_status_validos) ... ok
+test_arquivo_inexistente (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_arquivo_inexistente) ... ok
+test_avaliacao_com_cliente_booleano (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_com_cliente_booleano) ... ok
+test_avaliacao_com_produto_booleano (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_com_produto_booleano) ... ok
+test_avaliacao_compra_de_outro_cliente (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_compra_de_outro_cliente) ... ok
+test_avaliacao_produto_nao_comprado (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_produto_nao_comprado) ... ok
+test_avaliacao_sem_cliente (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_sem_cliente) ... ok
+test_avaliacao_sem_entidade_pedido (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_sem_entidade_pedido) ... ok
+test_avaliacao_sem_produto (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_sem_produto) ... ok
+test_carregar_dataset (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_carregar_dataset) ... ok
+test_carregar_dataset_apenas_avaliacoes (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_carregar_dataset_apenas_avaliacoes) ... ok
+test_compra_sem_status (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_compra_sem_status) ... ok
+test_compra_status_invalidos (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_compra_status_invalidos) ... ok
+test_compra_status_validos (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_compra_status_validos) ... ok
+test_entidade_ausente (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_entidade_ausente) ... ok
+test_enviar_registro_http_error (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_enviar_registro_http_error) ... ok
+test_enviar_registro_sucesso (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_enviar_registro_sucesso) ... ok
+test_id_avaliacao_duplicado (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_id_avaliacao_duplicado) ... ok
+test_id_avaliacao_invalido (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_id_avaliacao_invalido) ... ok
+test_id_invalido (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_id_invalido) ... ok
+test_ids_duplicados (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_ids_duplicados) ... ok
+test_item_sem_pedido (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_item_sem_pedido) ... ok
+test_item_sem_produto (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_item_sem_produto) ... ok
+test_modo_avaliacoes_seleciona_apenas_avaliacoes (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_modo_avaliacoes_seleciona_apenas_avaliacoes) ... ok
+test_modo_original_preserva_quatro_entidades (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_modo_original_preserva_quatro_entidades) ... ok
+test_pedido_sem_cliente (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_pedido_sem_cliente) ... ok
+test_processar_avaliacoes_na_rota_correta (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_processar_avaliacoes_na_rota_correta) ... ok
+test_processar_entidade (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_processar_entidade) ... ok
+test_salvar_relatorio (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_salvar_relatorio) ... ok
+test_validar_avaliacoes (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_validar_avaliacoes) ... ok
+test_validar_dataset (tests.test_carregar_dados_gateway.TestCarregadorGateway.test_validar_dataset) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.029s
+
+OK
+=== ISSUE 22: CARGA DE AVALIACOES ===
+
+Dataset validado com sucesso!
+
+=== RESUMO DO DATASET ===
+Avaliacao: 1
+Total lógico: 1
+
+Modo de validação: nenhuma requisição foi enviada.
+=== ISSUE 21: CARGA VIA GATEWAY ===
+
+Dataset validado com sucesso!
+
+=== RESUMO DO DATASET ===
+Cliente: 1
+Produto: 1
+Pedido: 1
+Item_Pedido: 1
+Total lógico: 4
+
+Modo de validação: nenhuma requisição foi enviada.
+
+=== CARREGANDO AVALIACAO ===
+Total de registros: 1
+Avaliacao: 1/1 | Sucessos: 1 | Falhas: 0
+Finalizado: Avaliacao | Tempo: 0.00s
+
+=== CARREGANDO CLIENTE ===
+Total de registros: 3
+Cliente: 2/3 | Sucessos: 2 | Falhas: 0
+Cliente: 3/3 | Sucessos: 3 | Falhas: 0
+Finalizado: Cliente | Tempo: 0.00s
+
+Relatório salvo em: /tmp/tmpktm_lz2d/relatorio.json
