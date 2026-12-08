@@ -331,3 +331,67 @@ class MongoDBAdapter(DatabaseAdapter):
             )
 
         return self._resultado(operacao)
+
+    def aggregate_reviews(
+        self,
+        fragmento: str,
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+
+        def operacao():
+
+            info = self._fragmento(fragmento)
+
+            self._validar_campos(
+                info,
+                ["id_produto", "nota"]
+            )
+
+            consulta = self._montar_filtros(
+                filtros,
+                info
+            )
+
+            pipeline = [
+                {
+                    "$match": consulta
+                },
+                {
+                    "$group": {
+                        "_id": "$id_produto",
+                        "nota_media": {
+                            "$avg": "$nota"
+                        },
+                        "quantidade_avaliacoes": {
+                            "$sum": 1
+                        }
+                    }
+                },
+                {
+                    "$project": {
+                        "_id": 0,
+                        "id_produto": "$_id",
+                        "nota_media": 1,
+                        "quantidade_avaliacoes": 1
+                    }
+                },
+                {
+                    "$sort": {
+                        "id_produto": 1
+                    }
+                }
+            ]
+
+            dados = self._executar(
+                info,
+                lambda colecao: list(
+                    colecao.aggregate(pipeline)
+                )
+            )
+
+            return AdapterResult.success(
+                dados=self._normalizar_dados(dados),
+                total=len(dados)
+            )
+
+        return self._resultado(operacao)

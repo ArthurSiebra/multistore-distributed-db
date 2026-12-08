@@ -361,3 +361,52 @@ class MySQLAdapter(DatabaseAdapter):
             )
 
         return self._resultado(operacao)
+
+    def aggregate_sales(
+        self,
+        fragmento: str,
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+
+        def operacao():
+
+            info = self._fragmento(fragmento)
+
+            self._validar_colunas(
+                info,
+                [
+                    "id_produto",
+                    "quantidade",
+                    "preco_unitario"
+                ]
+            )
+
+            where, parametros = self._montar_filtros(
+                filtros,
+                info
+            )
+
+            consulta = (
+                "SELECT id_produto, "
+                "SUM(quantidade) AS unidades_vendidas, "
+                "COUNT(*) AS quantidade_itens, "
+                "SUM(quantidade * preco_unitario) "
+                "AS faturamento "
+                f"FROM `{info['tabela']}`"
+                f"{where} "
+                "GROUP BY id_produto "
+                "ORDER BY id_produto"
+            )
+
+            dados = self._executar(
+                consulta,
+                parametros,
+                buscar=True
+            )
+
+            return AdapterResult.success(
+                dados=dados,
+                total=len(dados)
+            )
+
+        return self._resultado(operacao)

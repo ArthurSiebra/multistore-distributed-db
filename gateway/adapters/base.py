@@ -64,3 +64,29 @@ class DatabaseAdapter(ABC):
             ErrorCode.VALIDATION_ERROR,
             "Agregacao de pedidos nao suportada pelo adapter."
         )
+
+    def aggregate_sales(
+        self,
+        fragmento: str,
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+        """Agregar vendas por produto."""
+        from .types import ErrorCode
+
+        return AdapterResult.failure(
+            ErrorCode.VALIDATION_ERROR,
+            "Agregacao de vendas nao suportada pelo adapter."
+        )
+
+    def aggregate_reviews(
+        self,
+        fragmento: str,
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+        """Agregar avaliacoes por produto."""
+        from .types import ErrorCode
+
+        return AdapterResult.failure(
+            ErrorCode.VALIDATION_ERROR,
+            "Agregacao de avaliacoes nao suportada pelo adapter."
+        )

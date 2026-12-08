@@ -1,0 +1,92 @@
+[OK] Base inicial vazia
+[OK] POST /clientes: 250001
+[OK] POST /clientes: 250002
+[OK] POST /clientes: 250003
+[OK] POST /clientes: 250004
+[OK] POST /clientes: 250005
+[OK] POST /produtos: 250001
+[OK] POST /produtos: 250002
+[OK] POST /produtos: 250003
+[OK] POST /produtos: 250004
+[OK] POST /produtos: 250005
+[OK] POST /produtos: 250006
+[OK] POST /pedidos: 250001
+[OK] POST /itens-pedido: 250001
+[OK] POST /itens-pedido: 250002
+[OK] POST /itens-pedido: 250003
+[OK] POST /pedidos: 250002
+[OK] POST /itens-pedido: 250004
+[OK] POST /itens-pedido: 250005
+[OK] POST /itens-pedido: 250006
+[OK] POST /pedidos: 250003
+[OK] POST /itens-pedido: 250007
+[OK] POST /itens-pedido: 250008
+[OK] POST /pedidos: 250004
+[OK] POST /itens-pedido: 250009
+[OK] POST /itens-pedido: 250010
+[OK] POST /pedidos: 250005
+[OK] POST /itens-pedido: 250011
+[OK] POST /itens-pedido: 250012
+[OK] POST /avaliacoes: 250001
+[OK] POST /avaliacoes: 250002
+[OK] POST /avaliacoes: 250003
+[OK] POST /avaliacoes: 250004
+[OK] POST /avaliacoes: 250005
+[OK] POST /avaliacoes: 250006
+[OK] POST /avaliacoes: 250007
+[OK] POST /avaliacoes: 250008
+[OK] POST /avaliacoes: 250009
+[OK] POST /avaliacoes: 250010
+[OK] 1 - Notebook | Nota: 4.67 | Unidades: 5 | Faturamento: R$ 15000
+[OK] 2 - Headset | Nota: 4.50 | Unidades: 3 | Faturamento: R$ 450
+[OK] 3 - Mouse | Nota: 4.33 | Unidades: 15 | Faturamento: R$ 1500
+[OK] 4 - Teclado | Nota: 3.50 | Unidades: 10 | Faturamento: R$ 2000
+[OK] 5 - Monitor | Nota: None | Unidades: 5 | Faturamento: R$ 4000
+[OK] 6 - Webcam | Nota: None | Unidades: 0 | Faturamento: R$ 0
+[OK] Ordem do ranking validada
+[OK] Medias das avaliacoes validadas
+[OK] Consolidacao das vendas validada
+[OK] Produtos sem vendas e avaliacoes validados
+[OK] Faturamento total: R$ 22950.00
+[OK] DELETE /avaliacoes/250010
+[OK] DELETE /avaliacoes/250009
+[OK] DELETE /avaliacoes/250008
+[OK] DELETE /avaliacoes/250007
+[OK] DELETE /avaliacoes/250006
+[OK] DELETE /avaliacoes/250005
+[OK] DELETE /avaliacoes/250004
+[OK] DELETE /avaliacoes/250003
+[OK] DELETE /avaliacoes/250002
+[OK] DELETE /avaliacoes/250001
+[OK] DELETE /itens-pedido/250012
+[OK] DELETE /itens-pedido/250011
+[OK] DELETE /pedidos/250005
+[OK] DELETE /itens-pedido/250010
+[OK] DELETE /itens-pedido/250009
+[OK] DELETE /pedidos/250004
+[OK] DELETE /itens-pedido/250008
+[OK] DELETE /itens-pedido/250007
+[OK] DELETE /pedidos/250003
+[OK] DELETE /itens-pedido/250006
+[OK] DELETE /itens-pedido/250005
+[OK] DELETE /itens-pedido/250004
+[OK] DELETE /pedidos/250002
+[OK] DELETE /itens-pedido/250003
+[OK] DELETE /itens-pedido/250002
+[OK] DELETE /itens-pedido/250001
+[OK] DELETE /pedidos/250001
+[OK] DELETE /produtos/250006
+[OK] DELETE /produtos/250005
+[OK] DELETE /produtos/250004
+[OK] DELETE /produtos/250003
+[OK] DELETE /produtos/250002
+[OK] DELETE /produtos/250001
+[OK] DELETE /clientes/250005
+[OK] DELETE /clientes/250004
+[OK] DELETE /clientes/250003
+[OK] DELETE /clientes/250002
+[OK] DELETE /clientes/250001
+
+[OK] Evidencias salvas em docs/evidencias/issue-25-consulta-relacional-mongodb.json
+[OK] Base restaurada ao estado inicial
+[OK] Todos os testes passaram

@@ -11,6 +11,8 @@ class Operation(StrEnum):
     DELETE = "delete"
     COUNT = "count"
     AGGREGATE = "aggregate"
+    AGGREGATE_SALES = "aggregate_sales"
+    AGGREGATE_REVIEWS = "aggregate_reviews"
 
 
 class Reconstruction(StrEnum):
