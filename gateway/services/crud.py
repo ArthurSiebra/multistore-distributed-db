@@ -380,6 +380,15 @@ class GlobalCRUDService:
                 dados["id_produto"]
             )
 
+            from gateway.services.integrity import IntegrityService
+
+            integrity = IntegrityService(self)
+
+            integrity.validar_compra_verificada(
+                dados["id_cliente"],
+                dados["id_produto"]
+            )
+
         plano = self.router.planejar_escrita(
             entidade,
             Operation.INSERT,

@@ -198,6 +198,47 @@ def validar_dataset(dados, entidades=ENTIDADES):
                     "referencia um produto inexistente ou inválido."
                 )
 
+        # Validar entidades relacionais e suas referencias.
+        validar_dataset(dados, ENTIDADES)
+
+        status_validos = {
+            "pago",
+            "confirmado",
+            "enviado",
+            "entregue"
+        }
+
+        pedidos_validos = {
+            pedido["id_pedido"]: pedido
+            for pedido in dados["Pedido"]
+            if isinstance(pedido.get("status"), str)
+            and pedido["status"].strip().casefold()
+            in status_validos
+        }
+
+        compras_validas = {
+            (
+                pedidos_validos[item["id_pedido"]]["id_cliente"],
+                item["id_produto"]
+            )
+            for item in dados["Item_Pedido"]
+            if item["id_pedido"] in pedidos_validos
+        }
+
+        for avaliacao in dados["Avaliacao"]:
+
+            chave = (
+                avaliacao["id_cliente"],
+                avaliacao["id_produto"]
+            )
+
+            if chave not in compras_validas:
+
+                raise ValueError(
+                    f"Avaliacao {avaliacao['id_avaliacao']} "
+                    "nao possui compra verificada."
+                )
+
         return True
 
     # Validação original das quatro entidades.

@@ -200,10 +200,36 @@ def gerar_dados(
             totais[pedido["id_pedido"]]
         )
 
-    # AVALIACOES
+    # AVALIACOES COM COMPRA VERIFICADA
+    status_validos = {
+        "pago",
+        "confirmado",
+        "enviado",
+        "entregue"
+    }
+
+    pedidos_validos = {
+        pedido["id_pedido"]
+        for pedido in dados["Pedido"]
+        if pedido["status"].strip().casefold()
+        in status_validos
+    }
+
+    itens_validos = [
+        item
+        for item in dados["Item_Pedido"]
+        if item["id_pedido"] in pedidos_validos
+    ]
+
+    if avaliacoes > 0 and not itens_validos:
+        raise ValueError(
+            "Nao existem compras verificadas "
+            "para gerar avaliacoes"
+        )
+
     for i in range(1, avaliacoes + 1):
 
-        item = rng.choice(dados["Item_Pedido"])
+        item = rng.choice(itens_validos)
         pedido = dados["Pedido"][item["id_pedido"] - 1]
 
         nota = rng.choices(
