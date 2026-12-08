@@ -296,3 +296,68 @@ class MySQLAdapter(DatabaseAdapter):
             )
 
         return self._resultado(operacao)
+
+    def aggregate_orders(
+        self,
+        fragmento: str,
+        agrupamento: str = "regiao",
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+
+        def operacao():
+            info = self._fragmento(fragmento)
+
+            self._validar_colunas(
+                info,
+                ["valor_total", "data_pedido", "regiao"]
+            )
+
+            where, parametros = self._montar_filtros(
+                filtros, info
+            )
+
+            agrupamentos = {
+                "regiao": "`regiao`",
+                "mes": "DATE_FORMAT(data_pedido, '%Y-%m')"
+            }
+
+            if agrupamento == "total":
+
+                consulta = (
+                    "SELECT "
+                    "COALESCE(SUM(valor_total), 0) AS faturamento, "
+                    "COUNT(*) AS quantidade_pedidos "
+                    f"FROM `{info['tabela']}`"
+                    f"{where}"
+                )
+
+            elif agrupamento in agrupamentos:
+
+                campo = agrupamentos[agrupamento]
+
+                consulta = (
+                    f"SELECT {campo} AS grupo, "
+                    "COALESCE(SUM(valor_total), 0) AS faturamento, "
+                    "COUNT(*) AS quantidade_pedidos "
+                    f"FROM `{info['tabela']}`"
+                    f"{where} "
+                    "GROUP BY 1 ORDER BY 1"
+                )
+
+            else:
+                raise ValidationException(
+                    "Agrupamento invalido."
+                )
+
+            dados = self._executar(
+                consulta,
+                parametros,
+                buscar=True
+            )
+
+            return AdapterResult.success(
+                dados=dados,
+                total=len(dados)
+            )
+
+        return self._resultado(operacao)

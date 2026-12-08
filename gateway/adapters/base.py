@@ -50,3 +50,17 @@ class DatabaseAdapter(ABC):
     ) -> AdapterResult[None]:
         """Contar registros de um fragmento."""
         raise NotImplementedError
+
+    def aggregate_orders(
+        self,
+        fragmento: str,
+        agrupamento: str = "regiao",
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+        """Agregar valores e quantidades de pedidos."""
+        from .types import ErrorCode
+
+        return AdapterResult.failure(
+            ErrorCode.VALIDATION_ERROR,
+            "Agregacao de pedidos nao suportada pelo adapter."
+        )
