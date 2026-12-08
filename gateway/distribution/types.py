@@ -10,6 +10,7 @@ class Operation(StrEnum):
     UPDATE = "update"
     DELETE = "delete"
     COUNT = "count"
+    AGGREGATE = "aggregate"
 
 
 class Reconstruction(StrEnum):
@@ -25,6 +26,7 @@ class FragmentRoute:
     sgbd: str
     filtros: Filters | None = None
     dados: Record | None = None
+    agrupamento: str | None = None
 
 
 @dataclass

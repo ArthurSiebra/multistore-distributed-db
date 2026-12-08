@@ -1,0 +1,388 @@
+{
+    "estado_inicial": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "0.00",
+        "quantidade_pedidos": 0,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ]
+    },
+    "faturamento_total": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "1500.00",
+        "quantidade_pedidos": 10,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "1500.00",
+                "quantidade_pedidos": 10
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "100.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "200.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "300.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "400.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "500.00",
+                "quantidade_pedidos": 2
+            }
+        ]
+    },
+    "faturamento_regiao": {
+        "agrupamento": "regiao",
+        "total_fragmentos": 5,
+        "faturamento_total": "1500.00",
+        "quantidade_pedidos": 10,
+        "grupos": [
+            {
+                "grupo": "Centro-Oeste",
+                "faturamento": "300.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "grupo": "Nordeste",
+                "faturamento": "200.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "grupo": "Norte",
+                "faturamento": "100.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "grupo": "Sudeste",
+                "faturamento": "400.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "grupo": "Sul",
+                "faturamento": "500.00",
+                "quantidade_pedidos": 2
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "100.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "200.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "300.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "400.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "500.00",
+                "quantidade_pedidos": 2
+            }
+        ]
+    },
+    "faturamento_mes": {
+        "agrupamento": "mes",
+        "total_fragmentos": 5,
+        "faturamento_total": "1500.00",
+        "quantidade_pedidos": 10,
+        "grupos": [
+            {
+                "grupo": "2026-11",
+                "faturamento": "600.00",
+                "quantidade_pedidos": 5
+            },
+            {
+                "grupo": "2026-12",
+                "faturamento": "900.00",
+                "quantidade_pedidos": 5
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "100.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "200.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "300.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "400.00",
+                "quantidade_pedidos": 2
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "500.00",
+                "quantidade_pedidos": 2
+            }
+        ]
+    },
+    "filtro_pago": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "600.00",
+        "quantidade_pedidos": 5,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "600.00",
+                "quantidade_pedidos": 5
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "40.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "80.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "120.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "160.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "200.00",
+                "quantidade_pedidos": 1
+            }
+        ]
+    },
+    "filtro_pendente": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "900.00",
+        "quantidade_pedidos": 5,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "900.00",
+                "quantidade_pedidos": 5
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "60.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "120.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "180.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "240.00",
+                "quantidade_pedidos": 1
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "300.00",
+                "quantidade_pedidos": 1
+            }
+        ]
+    },
+    "filtro_sem_resultados": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "0.00",
+        "quantidade_pedidos": 0,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ]
+    },
+    "estado_final": {
+        "agrupamento": "total",
+        "total_fragmentos": 5,
+        "faturamento_total": "0.00",
+        "quantidade_pedidos": 0,
+        "grupos": [
+            {
+                "grupo": "total",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ],
+        "fragmentos": [
+            {
+                "fragmento": "PED_N",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_NE",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_CO",
+                "sgbd": "postgresql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_SE",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            },
+            {
+                "fragmento": "PED_S",
+                "sgbd": "mysql",
+                "faturamento": "0.00",
+                "quantidade_pedidos": 0
+            }
+        ]
+    },
+    "resultado": "sucesso"
+}

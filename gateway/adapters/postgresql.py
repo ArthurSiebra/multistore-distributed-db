@@ -408,3 +408,81 @@ class PostgreSQLAdapter(DatabaseAdapter):
             )
 
         return self._resultado(operacao)
+
+    def aggregate_orders(
+        self,
+        fragmento: str,
+        agrupamento: str = "regiao",
+        filtros: Filters | None = None
+    ) -> AdapterResult[list[Record]]:
+
+        def operacao():
+            tabela = self._validate_fragment(fragmento)
+
+            self._validate_columns(
+                fragmento,
+                ["valor_total", "data_pedido", "regiao"]
+            )
+
+            where, parametros = self._build_where(
+                fragmento, filtros
+            )
+
+            agrupamentos = {
+                "regiao": sql.SQL("regiao"),
+                "mes": sql.SQL(
+                    "TO_CHAR(data_pedido, 'YYYY-MM')"
+                )
+            }
+
+            if agrupamento == "total":
+
+                consulta = sql.SQL(
+                    """
+                    SELECT
+                        COALESCE(SUM(valor_total), 0) AS faturamento,
+                        COUNT(*) AS quantidade_pedidos
+                    FROM {}
+                    """
+                ).format(
+                    sql.Identifier("public", tabela)
+                ) + where
+
+            elif agrupamento in agrupamentos:
+
+                campo = agrupamentos[agrupamento]
+
+                consulta = sql.SQL(
+                    """
+                    SELECT
+                        {} AS grupo,
+                        COALESCE(SUM(valor_total), 0) AS faturamento,
+                        COUNT(*) AS quantidade_pedidos
+                    FROM {}
+                    """
+                ).format(
+                    campo,
+                    sql.Identifier("public", tabela)
+                ) + where + sql.SQL(
+                    " GROUP BY 1 ORDER BY 1"
+                )
+
+            else:
+                raise ValidationException(
+                    "Agrupamento invalido."
+                )
+
+            with self._cursor() as cursor:
+                cursor.execute(consulta, parametros)
+
+                dados = [
+                    dict(registro)
+                    for registro in cursor.fetchall()
+                ]
+
+            return AdapterResult.success(
+                dados=dados,
+                total=len(dados)
+            )
+
+        return self._resultado(operacao)

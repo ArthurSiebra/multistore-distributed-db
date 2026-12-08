@@ -120,6 +120,13 @@ class AdapterRegistry:
                     rota.filtros
                 )
 
+            elif operacao == Operation.AGGREGATE:
+                resultado = adapter.aggregate_orders(
+                    rota.fragmento,
+                    rota.agrupamento or "regiao",
+                    rota.filtros
+                )
+
             elif operacao == Operation.INSERT:
                 resultado = adapter.insert(
                     rota.fragmento,
