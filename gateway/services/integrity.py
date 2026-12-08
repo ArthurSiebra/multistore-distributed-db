@@ -63,14 +63,44 @@ class IntegrityService:
     def validar_compra_verificada(
         self,
         id_cliente,
-        id_produto
+        id_produto,
+        regiao=None
     ):
 
         from gateway.services.crud import CRUDGlobalError
 
+        filtros_pedidos = {
+            "id_cliente": id_cliente
+        }
+
+        fragmento_pai = None
+
+        if regiao is not None:
+
+            filtros_pedidos["regiao"] = regiao
+
+            fragmentos = (
+                self.service.router.catalogo.listar_fragmentos(
+                    "Pedido"
+                )
+            )
+
+            for nome, configuracao in fragmentos.items():
+
+                if configuracao["predicado"]["regiao"] == regiao:
+                    fragmento_pai = nome
+                    break
+
+            if fragmento_pai is None:
+
+                raise CRUDGlobalError(
+                    ErrorCode.VALIDATION_ERROR,
+                    "Regiao do cliente invalida"
+                )
+
         plano_pedidos = self.service.router.planejar_leitura(
             "Pedido",
-            filtros={"id_cliente": id_cliente}
+            filtros=filtros_pedidos
         )
 
         resultados_pedidos = self.service._executar_leitura(
@@ -105,7 +135,8 @@ class IntegrityService:
             filtros={
                 "id_pedido": {"in": pedidos_validos},
                 "id_produto": id_produto
-            }
+            },
+            fragmento_pai=fragmento_pai
         )
 
         resultados_itens = self.service._executar_leitura(

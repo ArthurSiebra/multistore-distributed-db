@@ -61,7 +61,7 @@ class GlobalCRUDService:
 
     def _executar_leitura(self, plano):
 
-        registrar_plano(plano)
+        registrar_plano(plano, self.catalogo)
 
         resultados = []
 
@@ -148,11 +148,24 @@ class GlobalCRUDService:
 
         return registros
 
-    def listar(self, entidade):
+    def listar(self, entidade, filtros=None):
 
         from gateway.distribution.types import Reconstruction
+        from gateway.distribution.routing import RoutingError
+        from gateway.adapters.exceptions import ValidationException
 
-        plano = self.router.planejar_leitura(entidade)
+        try:
+            plano = self.router.planejar_leitura(
+                entidade,
+                filtros=filtros
+            )
+
+        except (RoutingError, ValidationException) as erro:
+
+            raise CRUDGlobalError(
+                ErrorCode.VALIDATION_ERROR,
+                str(erro)
+            ) from erro
 
         resultados = self._executar_leitura(plano)
 
@@ -252,7 +265,7 @@ class GlobalCRUDService:
 
     def _executar_escrita(self, plano):
 
-        registrar_plano(plano)
+        registrar_plano(plano, self.catalogo)
 
         resultados = []
 
@@ -370,7 +383,7 @@ class GlobalCRUDService:
 
         elif entidade == "Avaliacao":
 
-            self.buscar_por_id(
+            cliente = self.buscar_por_id(
                 "Cliente",
                 dados["id_cliente"]
             )
@@ -386,7 +399,8 @@ class GlobalCRUDService:
 
             integrity.validar_compra_verificada(
                 dados["id_cliente"],
-                dados["id_produto"]
+                dados["id_produto"],
+                regiao=cliente["regiao"]
             )
 
         plano = self.router.planejar_escrita(

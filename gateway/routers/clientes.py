@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Path
+from fastapi import APIRouter, Path, Query
 
 from gateway.schemas.cliente import (
     ClienteCreate,
@@ -52,11 +52,21 @@ def criar_cliente(dados: ClienteCreate):
     response_model=SuccessResponse[list[dict]],
     summary="Listar clientes"
 )
-def listar_clientes():
+def listar_clientes(
+    regiao: str | None = Query(default=None)
+):
 
     service = GlobalCRUDService()
 
-    clientes = service.listar("Cliente")
+    filtros = {}
+
+    if regiao is not None:
+        filtros["regiao"] = regiao
+
+    clientes = service.listar(
+        "Cliente",
+        filtros=filtros or None
+    )
 
     return SuccessResponse(
         message="Clientes consultados com sucesso",
