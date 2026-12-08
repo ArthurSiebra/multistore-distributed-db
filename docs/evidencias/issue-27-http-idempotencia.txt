@@ -1,0 +1,39 @@
+
+=== TESTE 1: REPETICAO IDEMPOTENTE ===
+[OK] Mesma Saga e mesmo pedido retornados
+[OK] Estoques preservados: notebook=8, mouse=17
+[OK] Apenas um pedido e dois itens persistidos
+
+=== TESTE 2: ORDEM DOS ITENS ALTERADA ===
+[OK] Normalizacao dos itens preservou a idempotencia
+[OK] Estoques preservados: notebook=8, mouse=17
+[OK] Apenas um pedido e dois itens persistidos
+
+=== TESTE 3: CONFLITO DE IDEMPOTENCIA ===
+[OK] Mesma chave com dados diferentes bloqueada
+[OK] Estoques preservados: notebook=8, mouse=17
+[OK] Apenas um pedido e dois itens persistidos
+
+=== TESTE 4: ESTOQUE INSUFICIENTE ===
+HTTP: 409
+{
+  "success": false,
+  "message": "Compra nao concluida. Operacoes compensadas.",
+  "details": {
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "estado": "COMPENSADA",
+    "erro": "Estoque insuficiente ou produto inexistente: 279002"
+  }
+}
+[OK] Estoques preservados: notebook=8, mouse=17
+[OK] Apenas um pedido e dois itens persistidos
+
+=== TESTE 5: HISTORICO DAS SAGAS ===
+2ab3f21a-5e27-48a7-b36f-74e549bb790b COMPENSADA issue-27-http-estoque-insuficiente-001
+abb5f264-ddc0-4121-96c5-ff684603154d CONCLUIDA issue-27-http-compra-001
+71a137c3-8a95-4562-a1a1-cdf33ac0616a REJEITADA issue-27-http-rejeitada-001
+[OK] Falha comercial registrada corretamente
+
+====================================
+RESULTADO: 5/5 TESTES APROVADOS
+====================================

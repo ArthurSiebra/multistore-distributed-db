@@ -1,0 +1,15 @@
+test_cliente_inexistente (tests.test_saga_service.TestSagaService.test_cliente_inexistente) ... ok
+test_consolidar_produtos (tests.test_saga_service.TestSagaService.test_consolidar_produtos) ... ok
+test_identificadores (tests.test_saga_service.TestSagaService.test_identificadores) ... ok
+test_preco_do_banco (tests.test_saga_service.TestSagaService.test_preco_do_banco) ... ok
+test_preparar_plano (tests.test_saga_service.TestSagaService.test_preparar_plano) ... ok
+test_produto_inexistente (tests.test_saga_service.TestSagaService.test_produto_inexistente) ... ok
+test_regiao_do_cliente (tests.test_saga_service.TestSagaService.test_regiao_do_cliente) ... ok
+test_rejeitar_preco_informado (tests.test_saga_service.TestSagaService.test_rejeitar_preco_informado) ... ok
+test_status_inicial (tests.test_saga_service.TestSagaService.test_status_inicial) ... ok
+test_valor_total_excedido (tests.test_saga_service.TestSagaService.test_valor_total_excedido) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

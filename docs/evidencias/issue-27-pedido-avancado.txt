@@ -1,0 +1,34 @@
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=63.85
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=73.34
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=64.98
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=63.32
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=64.96
+DEADLOCK | operacao=criar | tentativa=1 | espera_ms=59.17
+DEADLOCK | operacao=criar | tentativa=2 | espera_ms=110.64
+DEADLOCK | operacao=criar | tentativa=2 | espera_ms=132.83
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=66.27
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=51.84
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=62.39
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=54.74
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=51.14
+DEADLOCK | operacao=compensar | tentativa=1 | espera_ms=56.53
+
+=== Nordeste | postgresql ===
+[OK] Rollback integral apos falha no segundo item.
+[OK] 10 criacoes simultaneas: apenas um pedido.
+[OK] 10 compensacoes simultaneas sem duplicidade.
+[OK] Recriacao apos compensacao bloqueada.
+[SUCESSO] Nordeste: 4/4 testes.
+[OK] Dados temporarios removidos.
+
+=== Sudeste | mysql ===
+[OK] Rollback integral apos falha no segundo item.
+[OK] 10 criacoes simultaneas: apenas um pedido.
+[OK] 10 compensacoes simultaneas sem duplicidade.
+[OK] Recriacao apos compensacao bloqueada.
+[SUCESSO] Sudeste: 4/4 testes.
+[OK] Dados temporarios removidos.
+
+==================================================
+TOTAL: 8/8 TESTES AVANCADOS APROVADOS
+==================================================

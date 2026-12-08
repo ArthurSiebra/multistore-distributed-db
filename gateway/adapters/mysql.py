@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+
 
 import mysql.connector
 from mysql.connector import Error, IntegrityError
@@ -75,6 +77,55 @@ class MySQLAdapter(DatabaseAdapter):
             raise ConnectionException(
                 "Não foi possível conectar ao banco MySQL."
             ) from erro
+
+    @contextmanager
+    def _transacao(
+        self,
+        isolamento=None
+    ):
+
+        conexao = self._conectar()
+        cursor = None
+
+        try:
+
+            if isolamento is None:
+
+                conexao.start_transaction()
+
+            else:
+
+                conexao.start_transaction(
+                    isolation_level=isolamento
+                )
+
+            cursor = conexao.cursor(
+                dictionary=True
+            )
+
+            yield cursor
+
+            conexao.commit()
+
+        except BaseException:
+
+            try:
+                conexao.rollback()
+            except Exception:
+                pass
+
+            raise
+
+        finally:
+
+            try:
+
+                if cursor is not None:
+                    cursor.close()
+
+            finally:
+
+                conexao.close()
 
     def _fragmento(self, fragmento):
         if fragmento not in self.FRAGMENTOS:

@@ -1,0 +1,132 @@
+
+=== SAGA CONCLUIDA ===
+ID: abb5f264-ddc0-4121-96c5-ff684603154d
+Estado: CONCLUIDA
+Total de etapas: 4
+[
+  {
+    "id_etapa": 28,
+    "id_saga": "abb5f264-ddc0-4121-96c5-ff684603154d",
+    "operacao": "RESERVAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "INICIADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:16:59.848014Z"
+  },
+  {
+    "id_etapa": 29,
+    "id_saga": "abb5f264-ddc0-4121-96c5-ff684603154d",
+    "operacao": "RESERVAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "CONCLUIDA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:16:59.925443Z"
+  },
+  {
+    "id_etapa": 30,
+    "id_saga": "abb5f264-ddc0-4121-96c5-ff684603154d",
+    "operacao": "CRIAR_PEDIDO",
+    "fragmento": "PED_NE",
+    "sgbd": "postgresql",
+    "estado": "INICIADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:16:59.940653Z"
+  },
+  {
+    "id_etapa": 31,
+    "id_saga": "abb5f264-ddc0-4121-96c5-ff684603154d",
+    "operacao": "CRIAR_PEDIDO",
+    "fragmento": "PED_NE",
+    "sgbd": "postgresql",
+    "estado": "CONCLUIDA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:16:59.977527Z"
+  }
+]
+
+=== SAGA COMPENSADA ===
+ID: 2ab3f21a-5e27-48a7-b36f-74e549bb790b
+Estado: COMPENSADA
+Total de etapas: 6
+[
+  {
+    "id_etapa": 32,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "RESERVAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "INICIADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:18:05.064174Z"
+  },
+  {
+    "id_etapa": 33,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "RESERVAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "INDETERMINADA",
+    "dados": null,
+    "erro": "Estoque insuficiente ou produto inexistente: 279002",
+    "criado_em": "2026-12-08T23:18:05.102472Z"
+  },
+  {
+    "id_etapa": 34,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "COMPENSAR_PEDIDO",
+    "fragmento": "PED_NE",
+    "sgbd": "postgresql",
+    "estado": "INICIADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:18:05.127508Z"
+  },
+  {
+    "id_etapa": 35,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "COMPENSAR_PEDIDO",
+    "fragmento": "PED_NE",
+    "sgbd": "postgresql",
+    "estado": "COMPENSADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:18:05.145967Z"
+  },
+  {
+    "id_etapa": 36,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "COMPENSAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "INICIADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:18:05.155933Z"
+  },
+  {
+    "id_etapa": 37,
+    "id_saga": "2ab3f21a-5e27-48a7-b36f-74e549bb790b",
+    "operacao": "COMPENSAR_ESTOQUE",
+    "fragmento": "PROD_OPERACIONAL",
+    "sgbd": "mysql",
+    "estado": "COMPENSADA",
+    "dados": null,
+    "erro": null,
+    "criado_em": "2026-12-08T23:18:05.204452Z"
+  }
+]
+
+=== SAGA REJEITADA ===
+ID: 71a137c3-8a95-4562-a1a1-cdf33ac0616a
+Estado: REJEITADA
+Total de etapas: 0
+[]
+
+[OK] Historico das tres Sagas registrado.

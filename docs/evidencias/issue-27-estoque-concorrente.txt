@@ -1,0 +1,142 @@
+
+========== RODADA 1 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 2 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 3 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 4 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 5 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 6 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 7 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 8 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 9 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+========== RODADA 10 ==========
+[OK] Reservas aprovadas: 3
+[OK] Reservas rejeitadas: 7
+[OK] Estoque restante: 1
+[OK] Estoque restaurado: 10
+[OK] 10 repeticoes: apenas um desconto.
+[OK] Alteracao da reserva bloqueada.
+[OK] 10 compensacoes: apenas uma devolucao.
+[OK] Reserva apos compensacao bloqueada.
+[OK] Reserva tardia bloqueada.
+
+Todos os testes concorrentes passaram.
+[OK] Registros temporarios removidos.
+
+[OK] Todas as 10 rodadas passaram.

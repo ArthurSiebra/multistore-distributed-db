@@ -1,0 +1,15 @@
+[OK] Produtos temporarios criados.
+[OK] Teste 1: reserva simples (10 -> 7).
+[OK] Teste 2: reserva repetida (7 -> 7).
+[OK] Teste 3: estoque insuficiente rejeitado.
+[OK] Teste 4: reserva de multiplos produtos.
+[OK] Teste 5: rollback integral confirmado.
+[OK] Teste 6: estoque original restaurado.
+[OK] Teste 7: compensacao repetida.
+
+Estoque final:
+Produto A: 10
+Produto B: 5
+
+7/7 testes aprovados.
+[OK] Registros temporarios removidos.

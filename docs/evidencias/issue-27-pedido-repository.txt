@@ -1,0 +1,69 @@
+
+=== Norte | postgresql ===
+[OK] Criacao atomica.
+[OK] Repeticao sem duplicidade.
+[OK] Plano incompativel rejeitado.
+[OK] Diario regional persistido.
+[OK] Compensacao integral.
+[OK] Compensacao idempotente.
+[OK] Recriacao bloqueada.
+[OK] Criacao tardia bloqueada.
+[OK] Cliente inexistente e rollback.
+[SUCESSO] Norte: 9/9 testes.
+[OK] Limpeza dos dados temporarios.
+
+=== Nordeste | postgresql ===
+[OK] Criacao atomica.
+[OK] Repeticao sem duplicidade.
+[OK] Plano incompativel rejeitado.
+[OK] Diario regional persistido.
+[OK] Compensacao integral.
+[OK] Compensacao idempotente.
+[OK] Recriacao bloqueada.
+[OK] Criacao tardia bloqueada.
+[OK] Cliente inexistente e rollback.
+[SUCESSO] Nordeste: 9/9 testes.
+[OK] Limpeza dos dados temporarios.
+
+=== Centro-Oeste | postgresql ===
+[OK] Criacao atomica.
+[OK] Repeticao sem duplicidade.
+[OK] Plano incompativel rejeitado.
+[OK] Diario regional persistido.
+[OK] Compensacao integral.
+[OK] Compensacao idempotente.
+[OK] Recriacao bloqueada.
+[OK] Criacao tardia bloqueada.
+[OK] Cliente inexistente e rollback.
+[SUCESSO] Centro-Oeste: 9/9 testes.
+[OK] Limpeza dos dados temporarios.
+
+=== Sudeste | mysql ===
+[OK] Criacao atomica.
+[OK] Repeticao sem duplicidade.
+[OK] Plano incompativel rejeitado.
+[OK] Diario regional persistido.
+[OK] Compensacao integral.
+[OK] Compensacao idempotente.
+[OK] Recriacao bloqueada.
+[OK] Criacao tardia bloqueada.
+[OK] Cliente inexistente e rollback.
+[SUCESSO] Sudeste: 9/9 testes.
+[OK] Limpeza dos dados temporarios.
+
+=== Sul | mysql ===
+[OK] Criacao atomica.
+[OK] Repeticao sem duplicidade.
+[OK] Plano incompativel rejeitado.
+[OK] Diario regional persistido.
+[OK] Compensacao integral.
+[OK] Compensacao idempotente.
+[OK] Recriacao bloqueada.
+[OK] Criacao tardia bloqueada.
+[OK] Cliente inexistente e rollback.
+[SUCESSO] Sul: 9/9 testes.
+[OK] Limpeza dos dados temporarios.
+
+==================================================
+TOTAL: 45/45 TESTES APROVADOS
+==================================================

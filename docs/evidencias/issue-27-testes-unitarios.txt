@@ -1,0 +1,73 @@
+test_cliente_inexistente (tests.test_saga_execucao.TestSagaExecucao.test_cliente_inexistente) ... ok
+test_compra_concluida (tests.test_saga_execucao.TestSagaExecucao.test_compra_concluida) ... ok
+test_estoque_insuficiente (tests.test_saga_execucao.TestSagaExecucao.test_estoque_insuficiente) ... ok
+test_falha_compensacao_estoque (tests.test_saga_execucao.TestSagaExecucao.test_falha_compensacao_estoque) ... ok
+test_falha_compensacao_pedido (tests.test_saga_execucao.TestSagaExecucao.test_falha_compensacao_pedido) ... ok
+test_falha_criacao_pedido (tests.test_saga_execucao.TestSagaExecucao.test_falha_criacao_pedido) ... ok
+test_falha_registro_conclusao (tests.test_saga_execucao.TestSagaExecucao.test_falha_registro_conclusao) ... ok
+test_repetir_compra_compensada (tests.test_saga_execucao.TestSagaExecucao.test_repetir_compra_compensada) ... ok
+test_repetir_compra_concluida (tests.test_saga_execucao.TestSagaExecucao.test_repetir_compra_concluida) ... ok
+test_reservas_divergentes (tests.test_saga_execucao.TestSagaExecucao.test_reservas_divergentes) ... ok
+test_retomar_compensacao (tests.test_saga_execucao.TestSagaExecucao.test_retomar_compensacao) ... ok
+test_retomar_execucao (tests.test_saga_execucao.TestSagaExecucao.test_retomar_execucao) ... ok
+test_cliente_inexistente (tests.test_saga_service.TestSagaService.test_cliente_inexistente) ... ok
+test_consolidar_produtos (tests.test_saga_service.TestSagaService.test_consolidar_produtos) ... ok
+test_identificadores (tests.test_saga_service.TestSagaService.test_identificadores) ... ok
+test_preco_do_banco (tests.test_saga_service.TestSagaService.test_preco_do_banco) ... ok
+test_preparar_plano (tests.test_saga_service.TestSagaService.test_preparar_plano) ... ok
+test_produto_inexistente (tests.test_saga_service.TestSagaService.test_produto_inexistente) ... ok
+test_regiao_do_cliente (tests.test_saga_service.TestSagaService.test_regiao_do_cliente) ... ok
+test_rejeitar_preco_informado (tests.test_saga_service.TestSagaService.test_rejeitar_preco_informado) ... ok
+test_status_inicial (tests.test_saga_service.TestSagaService.test_status_inicial) ... ok
+test_valor_total_excedido (tests.test_saga_service.TestSagaService.test_valor_total_excedido) ... ok
+test_centro_oeste (tests.test_pedido_repository.TestPedidoRepository.test_centro_oeste) ... ok
+test_nordeste (tests.test_pedido_repository.TestPedidoRepository.test_nordeste) ... ok
+test_norte (tests.test_pedido_repository.TestPedidoRepository.test_norte) ... ok
+test_regiao_invalida (tests.test_pedido_repository.TestPedidoRepository.test_regiao_invalida) ... ok
+test_sudeste (tests.test_pedido_repository.TestPedidoRepository.test_sudeste) ... ok
+test_sul (tests.test_pedido_repository.TestPedidoRepository.test_sul) ... ok
+test_tabela_mysql (tests.test_pedido_repository.TestPedidoRepository.test_tabela_mysql) ... ok
+test_tabela_postgresql (tests.test_pedido_repository.TestPedidoRepository.test_tabela_postgresql) ... ok
+test_backoff_exponencial (tests.test_retry_deadlock.TestRetryDeadlock.test_backoff_exponencial) ... DEADLOCK | operacao=operacao | tentativa=1 | espera_ms=50.00
+DEADLOCK | operacao=operacao | tentativa=2 | espera_ms=100.00
+DEADLOCK | operacao=operacao | tentativa=3 | espera_ms=200.00
+DEADLOCK | operacao=operacao | tentativa=4 | espera_ms=400.00
+ok
+test_limite_de_tentativas (tests.test_retry_deadlock.TestRetryDeadlock.test_limite_de_tentativas) ... DEADLOCK | operacao=operacao | tentativa=1 | espera_ms=50.04
+DEADLOCK | operacao=operacao | tentativa=2 | espera_ms=115.81
+DEADLOCK | operacao=operacao | tentativa=3 | espera_ms=242.89
+DEADLOCK | operacao=operacao | tentativa=4 | espera_ms=450.59
+ok
+test_nao_repetir_erro_de_conexao (tests.test_retry_deadlock.TestRetryDeadlock.test_nao_repetir_erro_de_conexao) ... ok
+test_nao_repetir_erro_de_negocio (tests.test_retry_deadlock.TestRetryDeadlock.test_nao_repetir_erro_de_negocio) ... ok
+test_recuperar_quatro_deadlocks (tests.test_retry_deadlock.TestRetryDeadlock.test_recuperar_quatro_deadlocks) ... DEADLOCK | operacao=operacao | tentativa=1 | espera_ms=64.79
+DEADLOCK | operacao=operacao | tentativa=2 | espera_ms=116.91
+DEADLOCK | operacao=operacao | tentativa=3 | espera_ms=222.69
+DEADLOCK | operacao=operacao | tentativa=4 | espera_ms=537.27
+ok
+test_recuperar_um_deadlock (tests.test_retry_deadlock.TestRetryDeadlock.test_recuperar_um_deadlock) ... DEADLOCK | operacao=operacao | tentativa=1 | espera_ms=58.06
+ok
+test_sucesso_sem_retry (tests.test_retry_deadlock.TestRetryDeadlock.test_sucesso_sem_retry) ... ok
+test_cliente_invalido (tests.test_compra_schema.TestCompraSchema.test_cliente_invalido) ... ok
+test_compra_multiplos_produtos (tests.test_compra_schema.TestCompraSchema.test_compra_multiplos_produtos) ... ok
+test_compra_sem_itens (tests.test_compra_schema.TestCompraSchema.test_compra_sem_itens) ... ok
+test_compra_valida (tests.test_compra_schema.TestCompraSchema.test_compra_valida) ... ok
+test_consolidar_produtos_repetidos (tests.test_compra_schema.TestCompraSchema.test_consolidar_produtos_repetidos) ... ok
+test_exceder_limite_itens (tests.test_compra_schema.TestCompraSchema.test_exceder_limite_itens) ... ok
+test_ordenar_produtos (tests.test_compra_schema.TestCompraSchema.test_ordenar_produtos) ... ok
+test_overflow_quantidade_consolidada (tests.test_compra_schema.TestCompraSchema.test_overflow_quantidade_consolidada) ... ok
+test_produto_invalido (tests.test_compra_schema.TestCompraSchema.test_produto_invalido) ... ok
+test_quantidade_invalida (tests.test_compra_schema.TestCompraSchema.test_quantidade_invalida) ... ok
+test_rejeitar_campos_controlados_gateway (tests.test_compra_schema.TestCompraSchema.test_rejeitar_campos_controlados_gateway) ... ok
+test_rejeitar_preco_informado (tests.test_compra_schema.TestCompraSchema.test_rejeitar_preco_informado) ... ok
+test_crud_bloquear_id_item_comercial (tests.test_identificadores.TestIdentificadores.test_crud_bloquear_id_item_comercial) ... ok
+test_crud_bloquear_id_pedido_comercial (tests.test_identificadores.TestIdentificadores.test_crud_bloquear_id_pedido_comercial) ... ok
+test_entidade_invalida (tests.test_identificadores.TestIdentificadores.test_entidade_invalida) ... ok
+test_falha_banco (tests.test_identificadores.TestIdentificadores.test_falha_banco) ... ok
+test_gerar_id_item (tests.test_identificadores.TestIdentificadores.test_gerar_id_item) ... ok
+test_gerar_id_pedido (tests.test_identificadores.TestIdentificadores.test_gerar_id_pedido) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.189s
+
+OK

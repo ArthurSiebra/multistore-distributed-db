@@ -333,6 +333,20 @@ class GlobalCRUDService:
 
         identificador = dados[chave]
 
+        if entidade in {"Pedido", "Item_Pedido"}:
+
+            from gateway.services.identificadores import (
+                ID_MINIMO_SAGA
+            )
+
+            if identificador >= ID_MINIMO_SAGA:
+
+                raise CRUDGlobalError(
+                    ErrorCode.VALIDATION_ERROR,
+                    "Identificador reservado para "
+                    "operacoes comerciais da Saga"
+                )
+
         self._garantir_id_disponivel(
             entidade,
             identificador
