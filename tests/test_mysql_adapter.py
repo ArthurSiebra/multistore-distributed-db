@@ -59,7 +59,7 @@ class TestMySQLAdapter(unittest.TestCase):
 
         self.assertTrue(resultado.sucesso)
         self.cursor.execute.assert_called_once_with(
-            "SELECT * FROM `CLI_SE` WHERE `regiao` = %s",
+            "SELECT * FROM `CLI_SE` WHERE `regiao` = BINARY %s",
             ("Sudeste",)
         )
 
@@ -158,9 +158,23 @@ class TestMySQLAdapter(unittest.TestCase):
 
         self.assertEqual(
             where,
-            " WHERE `estado` IN (%s, %s)"
+            " WHERE `estado` IN (BINARY %s, BINARY %s)"
         )
         self.assertEqual(parametros, ("SP", "RJ"))
+
+    def test_filtro_texto_compara_como_postgresql(self):
+        info = self.adapter._fragmento("PED_S")
+
+        where, parametros = self.adapter._montar_filtros(
+            {"status": "pendente", "id_cliente": 7},
+            info
+        )
+
+        self.assertEqual(
+            where,
+            " WHERE `status` = BINARY %s AND `id_cliente` = %s"
+        )
+        self.assertEqual(parametros, ("pendente", 7))
 
     def test_coluna_invalida(self):
         resultado = self.adapter.find(

@@ -144,6 +144,13 @@ class MySQLAdapter(DatabaseAdapter):
                     f"Coluna inválida: {campo}"
                 )
 
+    @staticmethod
+    def _marcador(valor):
+        # A collation padrao do MySQL (utf8mb4_0900_ai_ci) ignora caixa e
+        # acentos; o PostgreSQL compara texto exatamente. BINARY deixa os
+        # fragmentos dos dois SGBDs com a mesma semantica de filtro.
+        return "BINARY %s" if isinstance(valor, str) else "%s"
+
     def _montar_filtros(self, filtros, fragmento):
         validate_filters(filtros)
 
@@ -167,7 +174,9 @@ class MySQLAdapter(DatabaseAdapter):
                                 "A lista do operador in não pode ser vazia."
                             )
 
-                        placeholders = ", ".join(["%s"] * len(argumento))
+                        placeholders = ", ".join(
+                            self._marcador(item) for item in argumento
+                        )
                         condicoes.append(
                             f"{coluna} IN ({placeholders})"
                         )
@@ -176,12 +185,13 @@ class MySQLAdapter(DatabaseAdapter):
                     else:
                         sql_operador = self.OPERADORES[operador]
                         condicoes.append(
-                            f"{coluna} {sql_operador} %s"
+                            f"{coluna} {sql_operador} "
+                            f"{self._marcador(argumento)}"
                         )
                         parametros.append(argumento)
 
             else:
-                condicoes.append(f"{coluna} = %s")
+                condicoes.append(f"{coluna} = {self._marcador(valor)}")
                 parametros.append(valor)
 
         if not condicoes:
