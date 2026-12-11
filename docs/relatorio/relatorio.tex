@@ -11,7 +11,6 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
 
 \sloppy
 
@@ -250,11 +249,20 @@ Os testes de ponta a ponta executam contra o ambiente Docker recriado
 do zero, dentro do contêiner do gateway: ciclo CRUD com verificação do
 fragmento físico correto em cada SGBD, fragmentação vertical,
 colocalização de itens, compra verificada, bloqueios de integridade e
-consistência do \texttt{/stats}. Foram \resEtoETotal{} testes aprovados
-em duas fases (base vazia e base carregada com \resRegistros{}
-registros). Esses testes revelaram que a unicidade de e-mail valia
-apenas dentro de cada fragmento; a regra global foi implementada no
-gateway.
+consistência do \texttt{/stats}. Na base carregada com
+\resRegistros{} registros, foram aprovados \resEtoETotal{} testes de
+integração (os nove de ponta a ponta e os demais testes HTTP e de
+adapter). Na execução completa a partir de um ambiente limpo, a fase
+com base vazia teve duas falhas intermitentes (uma conexão recusada e
+um tempo esgotado) com o host sobrecarregado, não reproduzidas depois.
+
+Os testes revelaram três defeitos, todos corrigidos com teste de
+regressão: a unicidade de e-mail valia apenas dentro de cada fragmento
+(passou a ser verificada globalmente no gateway); o MySQL comparava
+texto sem diferenciar maiúsculas e acentos, ao contrário do PostgreSQL,
+de modo que o mesmo filtro devolvia resultados incoerentes entre
+fragmentos (passou a usar comparação binária); e a Saga respondia 500 em
+vez de 503 quando o PostgreSQL estava parado.
 
 \section{Falhas e Recuperação}
 
