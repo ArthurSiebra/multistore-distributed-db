@@ -165,4 +165,8 @@ docs/                       requisitos, modelagem, evidências, relatório, slid
 
 ## Uso de IA
 
-Ver a declaração no relatório final.
+Ferramentas de IA generativa (ChatGPT e Claude) foram usadas como apoio no
+planejamento, na documentação, no esclarecimento de dúvidas técnicas e como
+auxílio em testes e scripts; as decisões e a revisão são da equipe. Declaração
+completa em `docs/relatorio/relatorio.tex` (seção "Declaração de Uso de
+Inteligência Artificial").
