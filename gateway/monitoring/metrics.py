@@ -41,9 +41,20 @@ SGBD_UP = Gauge(
 
 SAGAS = Counter(
     "multistore_saga_total",
-    "Compras processadas pela Saga por estado final.",
+    "Respostas de compra por estado da Saga (inclui repeticoes idempotentes).",
     ["estado"]
 )
+
+ESTADOS_SAGA = (
+    "CONCLUIDA",
+    "REJEITADA",
+    "COMPENSADA",
+    "FALHA_COMPENSACAO",
+    "RECUPERACAO_PENDENTE"
+)
+
+for _estado in ESTADOS_SAGA:
+    SAGAS.labels(_estado)
 
 
 def _rota(request):

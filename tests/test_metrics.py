@@ -199,6 +199,18 @@ class TestMetricasSaudeESaga(unittest.TestCase):
             amostra("multistore_sgbd_up", sgbd="postgresql"), 0
         )
 
+    def test_estados_da_saga_iniciam_em_zero(self):
+        for estado in (
+            "CONCLUIDA", "REJEITADA", "COMPENSADA",
+            "FALHA_COMPENSACAO", "RECUPERACAO_PENDENTE"
+        ):
+            self.assertIsNotNone(
+                REGISTRY.get_sample_value(
+                    "multistore_saga_total", {"estado": estado}
+                ),
+                estado
+            )
+
     def test_registrar_saga(self):
         antes = amostra("multistore_saga_total", estado="CONCLUIDA")
 

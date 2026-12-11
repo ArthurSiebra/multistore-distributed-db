@@ -1,0 +1,54 @@
+# GET http://localhost:8000/metrics (trecho, 2026-12-11T02:07:54Z)
+# HELP multistore_http_requests_total Requisicoes HTTP atendidas pelo gateway.
+# TYPE multistore_http_requests_total counter
+multistore_http_requests_total{metodo="GET",rota="/health",status="200"} 34.0
+multistore_http_requests_total{metodo="POST",rota="/compras",status="200"} 3.0
+multistore_http_requests_total{metodo="POST",rota="/compras",status="409"} 1.0
+multistore_http_requests_total{metodo="GET",rota="/clientes",status="200"} 60.0
+multistore_http_requests_total{metodo="GET",rota="/stats",status="200"} 30.0
+# HELP multistore_http_requests_created Requisicoes HTTP atendidas pelo gateway.
+# TYPE multistore_http_requests_created gauge
+# HELP multistore_http_request_duration_seconds Latencia das requisicoes HTTP do gateway.
+# TYPE multistore_http_request_duration_seconds histogram
+# HELP multistore_http_request_duration_seconds_created Latencia das requisicoes HTTP do gateway.
+# TYPE multistore_http_request_duration_seconds_created gauge
+# HELP multistore_fragment_access_total Acessos concluidos aos fragmentos distribuidos.
+# TYPE multistore_fragment_access_total counter
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_N",operacao="find",sgbd="postgresql",status="sucesso"} 34.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_NE",operacao="find",sgbd="postgresql",status="sucesso"} 34.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_CO",operacao="find",sgbd="postgresql",status="sucesso"} 34.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_SE",operacao="find",sgbd="mysql",status="sucesso"} 34.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_S",operacao="find",sgbd="mysql",status="sucesso"} 64.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_N",operacao="count",sgbd="postgresql",status="sucesso"} 30.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_NE",operacao="count",sgbd="postgresql",status="sucesso"} 30.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_CO",operacao="count",sgbd="postgresql",status="sucesso"} 30.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_SE",operacao="count",sgbd="mysql",status="sucesso"} 30.0
+multistore_fragment_access_total{entidade="Cliente",fragmento="CLI_S",operacao="count",sgbd="mysql",status="sucesso"} 30.0
+# HELP multistore_fragment_access_created Acessos concluidos aos fragmentos distribuidos.
+# TYPE multistore_fragment_access_created gauge
+# HELP multistore_fragment_access_duration_seconds Duracao dos acessos aos fragmentos por SGBD.
+# TYPE multistore_fragment_access_duration_seconds histogram
+# HELP multistore_fragment_access_duration_seconds_created Duracao dos acessos aos fragmentos por SGBD.
+# TYPE multistore_fragment_access_duration_seconds_created gauge
+# HELP multistore_sgbd_up Disponibilidade do SGBD na ultima verificacao (1 = up).
+# TYPE multistore_sgbd_up gauge
+multistore_sgbd_up{sgbd="postgresql"} 1.0
+multistore_sgbd_up{sgbd="mysql"} 1.0
+multistore_sgbd_up{sgbd="mongodb"} 1.0
+# HELP multistore_saga_total Respostas de compra por estado da Saga (inclui repeticoes idempotentes).
+# TYPE multistore_saga_total counter
+multistore_saga_total{estado="CONCLUIDA"} 3.0
+multistore_saga_total{estado="REJEITADA"} 0.0
+multistore_saga_total{estado="COMPENSADA"} 1.0
+multistore_saga_total{estado="FALHA_COMPENSACAO"} 0.0
+multistore_saga_total{estado="RECUPERACAO_PENDENTE"} 0.0
+# HELP multistore_saga_created Respostas de compra por estado da Saga (inclui repeticoes idempotentes).
+# TYPE multistore_saga_created gauge
+
+# Prometheus /api/v1/targets
+multistore-gateway http://gateway:8000/metrics up 0.005528729
+
+# Prometheus query: sum by (sgbd) (multistore_fragment_access_total)
+mysql 615
+postgresql 768
+mongodb 90
