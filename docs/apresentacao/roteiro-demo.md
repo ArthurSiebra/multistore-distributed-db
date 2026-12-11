@@ -2,7 +2,7 @@
 
 **Issue:** #35
 **Slides:** `docs/apresentacao/slides.pdf`
-**Apresentadores:** dupla (A = Arthur, B = Lucas; trocar se a dupla preferir)
+**Apresentadores:** trio (A = Arthur, B = Lucas, C = Joao Mateus; trocar se o grupo preferir)
 
 ## 0. Preparacao (antes da aula)
 
@@ -33,11 +33,11 @@ Conferir: `docker compose ps` com 6 servicos `healthy` e
 | 1:30-4:00 | A | Fragmentacao, alocacao e provas | 3-5 |
 | 4:00-5:30 | B | Arquitetura do gateway e catalogo | 6 |
 | 5:30-7:00 | B | Demo 1: Compose e `/stats` | terminal |
-| 7:00-9:00 | A | Demo 2: consultas diretas e distribuidas | terminal / Swagger |
-| 9:00-10:30 | B | Demo 3: Saga e idempotencia | terminal |
+| 7:00-9:00 | C | Demo 2: consultas diretas e distribuidas | terminal / Swagger |
+| 9:00-10:30 | C | Demo 3: Saga e idempotencia | terminal |
 | 10:30-12:30 | A | Demo 4: falha e recuperacao + Grafana | terminal / Grafana |
 | 12:30-14:00 | B | Resultados: testes e desempenho | 9-11 |
-| 14:00-15:00 | A | Limitacoes e conclusao | 12-13 |
+| 14:00-15:00 | C | Limitacoes e conclusao | 12-13 |
 
 ## 2. Comandos da demonstracao
 
@@ -143,8 +143,8 @@ Alternativa automatizada: `python3 scripts/simular_falha.py --sgbd mysql`.
 - Falha na demo ao vivo: mostrar `docs/evidencias/issue-30-falha-recuperacao.md`
   e o print do Grafana.
 
-## 5. Ensaio da dupla
+## 5. Ensaio do grupo
 
 - [ ] Ensaio 1 cronometrado (meta: 14 min).
-- [ ] Ensaio 2 com troca de quem opera o terminal.
+- [ ] Ensaio 2 com rodizio de quem opera o terminal (A, B e C).
 - [ ] Conferir comandos na maquina da apresentacao.
