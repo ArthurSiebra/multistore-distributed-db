@@ -111,7 +111,15 @@ else
     "$PYTHON" scripts/carregar_dados_gateway.py \
         --arquivo "$DATASET" \
         --base-url "$BASE_URL" \
-        --lote 1000 || FALHAS=$((FALHAS + 1))
+        --lote 1000 \
+        --relatorio /tmp/multistore-carga.json || FALHAS=$((FALHAS + 1))
+    "$PYTHON" scripts/carregar_dados_gateway.py \
+        --arquivo "$DATASET" \
+        --base-url "$BASE_URL" \
+        --lote 1000 \
+        --somente-avaliacoes \
+        --relatorio /tmp/multistore-carga-avaliacoes.json \
+        || FALHAS=$((FALHAS + 1))
     echo "Carga concluida em $((SECONDS - inicio)) s"
 
     etapa "Fase B - base carregada"
