@@ -4,7 +4,11 @@ import json
 from contextlib import contextmanager
 from uuid import uuid4
 
+import psycopg2
+
 from psycopg2.extras import Json
+
+from gateway.adapters.exceptions import ConnectionException
 
 from gateway.adapters.types import ErrorCode
 from gateway.distribution.registry import AdapterRegistry
@@ -59,6 +63,13 @@ class SagaRepository:
 
         except CRUDGlobalError:
             raise
+
+        except (ConnectionException, psycopg2.OperationalError) as erro:
+
+            raise CRUDGlobalError(
+                ErrorCode.CONNECTION_ERROR,
+                "PostgreSQL indisponivel para a Saga."
+            ) from erro
 
         except Exception as erro:
 
