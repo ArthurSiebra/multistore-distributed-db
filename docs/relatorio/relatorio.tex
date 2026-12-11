@@ -252,9 +252,10 @@ colocalização de itens, compra verificada, bloqueios de integridade e
 consistência do \texttt{/stats}. Na base carregada com
 \resRegistros{} registros, foram aprovados \resEtoETotal{} testes de
 integração (os nove de ponta a ponta e os demais testes HTTP e de
-adapter). Na execução completa a partir de um ambiente limpo, a fase
-com base vazia teve duas falhas intermitentes (uma conexão recusada e
-um tempo esgotado) com o host sobrecarregado, não reproduzidas depois.
+adapter). A execução completa a partir de um ambiente limpo
+(\texttt{scripts/executar\_e2e.sh}) foi aprovada: 36 testes com a base
+vazia, carga de 12.000 registros pelo gateway sem falhas e 20 testes
+com a base carregada.
 
 Os testes revelaram três defeitos, todos corrigidos com teste de
 regressão: a unicidade de e-mail valia apenas dentro de cada fragmento

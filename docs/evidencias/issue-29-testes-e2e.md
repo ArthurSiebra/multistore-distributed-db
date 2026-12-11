@@ -28,15 +28,17 @@ docker exec -e RUN_E2E_INTEGRATION=1 -e RUN_CRUD_INTEGRATION=1 \
 
 | Execucao | Base | Resultado | Arquivo |
 |---|---|---|---|
-| `executar_e2e.sh` completo (10/12) | vazia (fase A) | 36 testes, 1 falha + 1 erro intermitentes | `issue-29-e2e.txt` |
-| `executar_e2e.sh` completo (10/12) | carregada (fase B) | 20 testes, 1 falha (avaliacoes nao carregadas) | `issue-29-e2e.txt` |
-| Integracao no conteiner, codigo final (11/12) | carregada, 12.000 registros | **46 testes, OK** | `issue-29-integracao-base-carregada.txt` |
+| **`executar_e2e.sh` completo, ambiente limpo, codigo final (11/12)** | vazia (fase A) | **36 testes, OK** | `issue-29-e2e.txt` |
+| idem | carga via gateway | 11.000 registros + 1.000 avaliacoes, **0 falhas** (2.061 s + 146 s) | `issue-29-e2e.txt` |
+| idem | carregada (fase B) | **20 testes, OK**; `/stats` com 18 fragmentos, 0 falhas | `issue-29-e2e.txt` |
+| Integracao no conteiner, codigo final (11/12) | carregada | **46 testes, OK** | `issue-29-integracao-base-carregada.txt` |
 
-A falha da fase B foi corrigida em `fix/e2e-carga-avaliacoes` (o script
-passou a carregar as avaliacoes). As duas falhas da fase A (conexao
-PostgreSQL recusada apos 4,2 s e timeout de 30 s) ocorreram com o host
-sobrecarregado pela carga paralela; o log do PostgreSQL nao registrou
-erro e elas nao se repetiram nas execucoes seguintes.
+Veredito do script: **E2E APROVADO: todos os grupos passaram.**
+
+Historico: a primeira rodada completa (10/12) teve 1 falha na fase B
+(avaliacoes nao carregadas, corrigido em `fix/e2e-carga-avaliacoes`) e 2
+falhas intermitentes na fase A com o host sobrecarregado (conexao
+PostgreSQL recusada e timeout), que nao se repetiram.
 
 ## Defeitos encontrados pelos testes
 
@@ -55,9 +57,3 @@ erro e elas nao se repetiram nas execucoes seguintes.
    `DATABASE_ERROR`. Agora respondem `CONNECTION_ERROR` (503).
    Encontrado pela simulacao da Issue #30; teste em
    `tests/test_erros_conexao.py`.
-
-## Pendencia
-
-Reexecutar `scripts/executar_e2e.sh` completo em ambiente limpo (cerca de
-40 minutos, a maior parte na carga) para registrar uma execucao unica
-totalmente verde.
