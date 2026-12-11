@@ -1,0 +1,23 @@
+\begin{table}[ht]
+\centering
+\caption{Latência fim a fim e fragmentos acessados por cenário.}
+\label{tab:desempenho}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cenário & Frag./req. & Mediana (ms) & p95 (ms) \\
+\midrule
+cliente\_por\_id & 5,0 & 62,8 & 69,7 \\
+clientes\_regional & 1,0 & 21,4 & 25,6 \\
+clientes\_global & 5,0 & 84,8 & 118,5 \\
+pedidos\_regional & 1,0 & 16,7 & 18,1 \\
+pedidos\_global & 5,0 & 102,0 & 138,8 \\
+faturamento\_regional & 1,0 & 18,5 & 23,7 \\
+faturamento\_global & 5,0 & 62,0 & 66,3 \\
+faturamento\_por\_regiao & 5,0 & 65,2 & 69,7 \\
+reconstrucao\_produto & 2,0 & 42,7 & 66,4 \\
+ranking\_produtos\_mongodb & 8,0 & 158,3 & 185,7 \\
+compra\_saga & 7,0 & 269,8 & 306,6 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,347 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{url}
+
+\sloppy
+
+% Resultados medidos (Issues #28 a #31) - ver docs/evidencias/
+\input{resultados}
+
+\title{MultiStore: Banco de Dados Distribuído Heterogêneo para um
+E-commerce Multirregional Brasileiro}
+
+\author{Arthur Hugo de Castro Siebra\inst{1}, Lucas Nauã Maciel Rodrigues\inst{1}}
+
+\address{Banco de Dados II -- Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)
+  \email{arthur.castro.siebra@gmail.com, lucasnaua.rodrigues@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents MultiStore, a distributed database for a Brazilian
+multi-region e-commerce that integrates PostgreSQL, MySQL and MongoDB
+behind a FastAPI gateway. Customers and orders are horizontally
+fragmented by region, order items use derived fragmentation, products
+are vertically fragmented and reviews live in a document store. A
+global catalog drives query routing with fragment pruning, multi-node
+purchases are coordinated by an orchestrated Saga with compensations,
+and the system is observed through Prometheus and Grafana. We report
+unit and end-to-end tests, a database failure experiment and latency
+measurements over more than ten thousand records.
+\end{abstract}
+
+\begin{resumo}
+Este artigo apresenta o MultiStore, um banco de dados distribuído para
+um e-commerce multirregional brasileiro que integra PostgreSQL, MySQL e
+MongoDB por meio de um gateway FastAPI. Clientes e pedidos são
+fragmentados horizontalmente por região, itens de pedido usam
+fragmentação derivada, produtos são fragmentados verticalmente e
+avaliações ficam em um banco documental. Um catálogo global orienta o
+roteamento com eliminação de fragmentos, compras multinó são
+coordenadas por uma Saga orquestrada com compensações e o sistema é
+observado com Prometheus e Grafana. São relatados testes unitários e
+de ponta a ponta, um experimento de falha de SGBD e medições de
+latência sobre mais de dez mil registros.
+\end{resumo}
+
+\section{Introdução}
+
+Sistemas de comércio eletrônico de abrangência nacional concentram
+acessos por região e convivem com dados de naturezas distintas:
+cadastros e pedidos fortemente estruturados, estoque sujeito a
+concorrência e avaliações semiestruturadas. Bancos de dados
+distribuídos permitem alocar cada parte dos dados próxima de quem a
+usa, ao custo de exigir catálogo, roteamento, reconstrução e
+coordenação de transações~\cite{ozsu2020}.
+
+O MultiStore é um projeto acadêmico que demonstra esses conceitos em
+um cenário com as cinco regiões brasileiras. O sistema distribui cinco
+entidades entre três SGBDs heterogêneos e oferece uma interface REST
+única. As contribuições são: (i) um esquema de fragmentação horizontal,
+derivada e vertical com provas de completude, disjunção e reconstrução;
+(ii) um gateway com catálogo global, roteamento com eliminação de
+fragmentos e adapters intercambiáveis; (iii) uma Saga orquestrada para
+compras multinó; e (iv) uma avaliação com testes, simulação de falha,
+experimentos de desempenho e monitoramento.
+
+\section{Cenário e Requisitos}
+
+O sistema gerencia clientes, produtos, pedidos, itens de pedido e
+avaliações. Cada cliente pertence à região do estado em que reside e
+os pedidos herdam a região do cliente. Os requisitos funcionais
+incluem CRUD global das cinco entidades, consultas regionais,
+reconstrução de entidades fragmentadas, agregações entre nós, consultas
+que relacionam dados SQL a documentos do MongoDB, estatísticas de
+distribuição e registro dos nós acessados. Entre as regras de negócio
+estão a unicidade global de identificadores e de e-mail, notas de 1 a
+5, estoque nunca negativo e avaliações permitidas apenas para compras
+verificadas. Os requisitos não funcionais exigem execução reproduzível
+com Docker Compose, configuração por variáveis de ambiente, testes
+automatizados e ao menos 10.000 registros sintéticos.
+
+\section{Modelagem e Fragmentação}
+
+A Tabela~\ref{tab:fragmentos} resume a estratégia. Os dezoito
+fragmentos estão descritos no catálogo global
+(\texttt{config/catalogo.json}), que registra tipo de fragmentação,
+predicado ou atributos, chave primária e SGBD de cada fragmento.
+
+\begin{table}[ht]
+\centering
+\caption{Fragmentação e alocação das entidades.}
+\label{tab:fragmentos}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Entidade & Fragmentação & Fragmentos e alocação \\
+\midrule
+Cliente & Horizontal primária & \texttt{CLI\_N}, \texttt{CLI\_NE},
+  \texttt{CLI\_CO} (PostgreSQL); \texttt{CLI\_SE}, \texttt{CLI\_S} (MySQL) \\
+Pedido & Horizontal primária & \texttt{PED\_*} com a mesma alocação regional \\
+Item\_Pedido & Horizontal derivada & \texttt{ITEM\_*}, colocalizados com o pedido \\
+Produto & Vertical & \texttt{PROD\_COMERCIAL} (id, nome, categoria, preço; PostgreSQL);
+  \texttt{PROD\_OPERACIONAL} (id, descrição, estoque; MySQL) \\
+Avaliacao & Não fragmentada & \texttt{AVALIACAO} (MongoDB) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Propriedades formais}
+
+Seja $R = \{N, NE, CO, SE, S\}$ o domínio de regiões e
+$P_r = \sigma_{regiao=r}(P)$ os fragmentos de Pedido (o mesmo vale para
+Cliente).
+
+\textbf{Completude.} Toda tupla $p \in P$ satisfaz $p.regiao \in R$ por
+restrição de integridade; logo $p$ pertence a algum $P_r$.
+
+\textbf{Disjunção.} Para $r_1 \neq r_2$, nenhuma tupla satisfaz
+$regiao = r_1 \wedge regiao = r_2$; portanto
+$P_{r_1} \cap P_{r_2} = \emptyset$.
+
+\textbf{Reconstrução.} Pelas duas propriedades,
+$P = \bigcup_{r \in R} P_r$, sem tuplas extras.
+
+Para Item\_Pedido, $I_r = I \ltimes_{id\_pedido} P_r$. Como cada item
+referencia exatamente um pedido existente e os $P_r$ são disjuntos, os
+$I_r$ são completos e disjuntos, e $I = \bigcup_r I_r$.
+
+Para Produto, $PR_C = \pi_{id, nome, categoria, preco}(PR)$ e
+$PR_O = \pi_{id, descricao, estoque}(PR)$. A união dos atributos
+cobre o esquema, a interseção contém apenas a chave e, por ela ser
+chave, a junção é sem perdas: $PR = PR_C \bowtie_{id} PR_O$.
+
+\section{Arquitetura}
+
+A Figura~\ref{fig:arquitetura} mostra os componentes. O gateway
+FastAPI~\cite{fastapi} expõe endpoints REST, valida os dados com
+Pydantic e delega a um serviço CRUD global. O roteador consulta o
+catálogo e produz um plano com os fragmentos necessários e o tipo de
+reconstrução (união ou junção). O registry associa cada SGBD ao seu
+adapter, que implementa um contrato comum (\texttt{find}, \texttt{insert},
+\texttt{update}, \texttt{delete}, \texttt{count} e agregações) e converte
+erros nativos em códigos padronizados, mapeados para HTTP 404, 409, 422
+ou 503. Cada plano recebe um identificador e o log registra fragmentos
+disponíveis, selecionados, descartados e a duração de cada acesso.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, font=\footnotesize,
+              minimum height=7mm, inner sep=3pt},
+  db/.style={box, fill=gray!12},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (cli) {Cliente HTTP};
+\node[box, right=8mm of cli] (api) {Routers FastAPI\\(validação)};
+\node[box, right=8mm of api] (crud) {CRUD global /\\Saga / agregação};
+\node[box, below=6mm of crud] (rot) {Roteador +\\catálogo global};
+\node[box, left=8mm of rot] (reg) {Registry de\\adapters};
+\node[draw, dashed, fit=(api)(crud)(rot)(reg), inner sep=5pt,
+      label={[font=\footnotesize]above:Gateway}] (gw) {};
+\node[db, below=12mm of reg, xshift=-28mm] (pg) {PostgreSQL\\CLI/PED/ITEM N, NE, CO\\PROD\_COMERCIAL, Saga};
+\node[db, right=4mm of pg] (my) {MySQL\\CLI/PED/ITEM SE, S\\PROD\_OPERACIONAL, estoque};
+\node[db, right=4mm of my] (mo) {MongoDB\\AVALIACAO};
+\node[box, right=6mm of crud, yshift=-6mm] (prom) {Prometheus\\$\rightarrow$ Grafana};
+\draw[arr] (cli) -- (api);
+\draw[arr] (api) -- (crud);
+\draw[arr] (crud) -- (rot);
+\draw[arr] (rot) -- (reg);
+\draw[arr] (reg.south) -- (pg.north);
+\draw[arr] (reg.south) -- (my.north);
+\draw[arr] (reg.south) -- (mo.north);
+\draw[arr, dashed] (prom.west) -- ++(-3mm,0) |- (gw.east);
+\end{tikzpicture}
+\caption{Arquitetura do MultiStore.}
+\label{fig:arquitetura}
+\end{figure}
+
+A infraestrutura é descrita em um único \texttt{docker-compose.yml} com
+seis serviços (gateway, três SGBDs, Prometheus e Grafana), rede
+dedicada, volumes persistentes, healthchecks e scripts de inicialização
+de esquemas e índices. Nenhuma porta dos SGBDs é exposta ao host:
+todo acesso passa pelo gateway.
+
+\section{Consultas Distribuídas}
+
+\textbf{Reconstrução global.} \texttt{GET /reconstrucao/\{entidade\}}
+une os fragmentos horizontais, verificando unicidade global das chaves,
+e junta os fragmentos verticais de Produto, sinalizando falha parcial
+quando um identificador existe em apenas um deles.
+
+\textbf{Agregação distribuída.} O faturamento total, por região e por
+mês é calculado localmente em cada fragmento de Pedido (agregação
+parcial) e consolidado no gateway.
+
+\textbf{Consulta relacional com MongoDB.} O ranking de produtos combina
+notas agregadas no MongoDB com vendas agregadas nos fragmentos de itens
+e com o fragmento comercial de Produto. A criação de uma avaliação exige
+compra verificada: o gateway procura pedidos pagos do cliente apenas no
+fragmento de sua região e, nos itens derivados, o produto avaliado.
+
+\textbf{Otimização.} Quando a consulta traz predicado sobre o atributo
+de fragmentação, o roteador descarta os fragmentos cujo predicado é
+incompatível. Uma consulta regional acessa um dos cinco fragmentos
+(redução planejada de 80\%) e a verificação de compra cai de dez para
+dois acessos.
+
+\section{Consistência com Saga}
+
+A compra (\texttt{POST /compras}) altera estoque no MySQL e cria pedido
+e itens no fragmento regional, possivelmente em outro SGBD. Em vez de
+um protocolo de confirmação em duas fases, adotou-se uma Saga
+orquestrada~\cite{garcia1987,richardson2018}: (1) validar e registrar a
+chave de idempotência; (2) consultar cliente e preços no banco;
+(3) persistir o plano no PostgreSQL; (4) reservar estoque com
+\texttt{UPDATE} condicional (\texttt{estoque >= quantidade}), atômico
+no MySQL; (5) criar pedido e itens; (6) registrar a conclusão. Em caso
+de falha, as compensações executam em ordem inversa: remover pedido e
+itens da Saga e devolver as reservas. Estados e etapas ficam
+persistidos, o que permite retomar Sagas interrompidas; repetir a mesma
+chave devolve o resultado anterior e reutilizá-la com outro corpo é
+rejeitado. Deadlocks recebem novas tentativas. A garantia é de
+consistência eventual: durante a Saga, efeitos intermediários são
+visíveis.
+
+\section{Testes}
+
+A suíte unitária (pytest) executa sem bancos, com adapters e serviços
+simulados e um registry em memória que reproduz o roteamento real. Ela
+cobre roteamento, fragmentação, reconstrução, mapeamento de erros,
+adapters, Saga e métricas, com \resUnitTotal{} testes aprovados e
+cobertura de \resCobertura{} do pacote \texttt{gateway}. A eficácia dos
+novos testes foi verificada por mutação: dez alterações deliberadas no
+código foram todas detectadas.
+
+Os testes de ponta a ponta executam contra o ambiente Docker recriado
+do zero, dentro do contêiner do gateway: ciclo CRUD com verificação do
+fragmento físico correto em cada SGBD, fragmentação vertical,
+colocalização de itens, compra verificada, bloqueios de integridade e
+consistência do \texttt{/stats}. Na base carregada com
+\resRegistros{} registros, foram aprovados \resEtoETotal{} testes de
+integração (os nove de ponta a ponta e os demais testes HTTP e de
+adapter). A execução completa a partir de um ambiente limpo
+(\texttt{scripts/executar\_e2e.sh}) foi aprovada: 36 testes com a base
+vazia, carga de 12.000 registros pelo gateway sem falhas e 20 testes
+com a base carregada.
+
+Os testes revelaram três defeitos, todos corrigidos com teste de
+regressão: a unicidade de e-mail valia apenas dentro de cada fragmento
+(passou a ser verificada globalmente no gateway); o MySQL comparava
+texto sem diferenciar maiúsculas e acentos, ao contrário do PostgreSQL,
+de modo que o mesmo filtro devolvia resultados incoerentes entre
+fragmentos (passou a usar comparação binária); e a Saga respondia 500 em
+vez de 503 quando o PostgreSQL estava parado.
+
+\section{Falhas e Recuperação}
+
+Cada SGBD foi parado com \texttt{docker stop} enquanto treze endpoints
+eram consultados. A Tabela~\ref{tab:falhas} resume o resultado.
+
+\input{tabela-falhas}
+
+Endpoints que dependem apenas de SGBDs ativos continuaram respondendo,
+por exemplo clientes do Sul com o PostgreSQL parado. Os dependentes
+responderam \resFalhaStatus{} com mensagem controlada, sem expor
+detalhes internos, e o \texttt{/health} indicou exatamente o SGBD
+indisponível. \resFalhaCompra{} Após \texttt{docker start}, todos os
+endpoints voltaram a responder 200 sem reiniciar o gateway, pois as
+conexões são abertas por operação.
+
+\section{Experimentos de Desempenho}
+
+As medições usaram a base de \resRegistros{} registros, um cliente HTTP
+sequencial no próprio host, três requisições de aquecimento descartadas
+e \resAmostras{} amostras por cenário. Mediu-se a latência fim a fim e,
+pela métrica do Prometheus, o número de fragmentos acessados por
+requisição (Tabela~\ref{tab:desempenho}).
+
+\input{tabela-desempenho}
+
+\resDesempenhoTexto{}
+
+\section{Monitoramento}
+
+O gateway publica em \texttt{/metrics}~\cite{prometheus} contadores e
+histogramas de requisições por rota, acessos por fragmento e SGBD,
+disponibilidade dos SGBDs e Sagas por estado. O Grafana~\cite{grafana}
+é provisionado por arquivos, sem configuração manual, com painéis de
+saúde, latência p95, distribuição dos acessos e transações
+(Figura~\ref{fig:grafana}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.92\textwidth]{figuras/grafana.png}
+\caption{Dashboard provisionado no Grafana.}
+\label{fig:grafana}
+\end{figure}
+
+\section{Limitações}
+
+Não há replicação: a falha de um SGBD torna indisponíveis os
+fragmentos que ele hospeda. A Saga oferece consistência eventual e não
+isola leituras concorrentes de estados intermediários. A unicidade
+global de e-mail é verificada pelo gateway com uma leitura prévia e
+pode ser violada por inserções simultâneas em regiões diferentes. A
+alteração de região de um cliente não migra o registro entre
+fragmentos. As medições foram feitas em uma única máquina, com todos
+os serviços compartilhando CPU e disco, e não representam latência de
+rede entre regiões.
+
+\section{Conclusão}
+
+O MultiStore demonstra, de ponta a ponta, fragmentação horizontal,
+derivada e vertical sobre SGBDs heterogêneos, com catálogo global,
+reconstrução transparente, consultas otimizadas, transações
+compensáveis e observabilidade. Os experimentos confirmam que a
+eliminação de fragmentos reduz trabalho e latência em consultas
+regionais e que a indisponibilidade de um nó afeta somente os
+fragmentos que ele hospeda. Como trabalhos futuros destacam-se a
+replicação de fragmentos, a migração de clientes entre regiões e a
+execução paralela dos acessos aos fragmentos.
+
+\section*{Declaração de Uso de Inteligência Artificial}
+
+Ferramentas de IA generativa (Claude, da Anthropic) foram utilizadas
+como assistente de programação e redação na etapa final do projeto:
+planejamento das Issues \#28 a \#36, escrita de testes, scripts de
+experimento, configuração de monitoramento e rascunho deste relatório.
+Todo o conteúdo foi revisado pelos autores; os números apresentados
+provêm de execuções registradas em \texttt{docs/evidencias/}.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

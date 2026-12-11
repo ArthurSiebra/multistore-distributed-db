@@ -1,0 +1,92 @@
+test_agrupamento_invalido (tests.test_agregacao.TestAgregacaoDistribuida.test_agrupamento_invalido) ... ok
+test_consolidacao_mes_multiplos_bancos (tests.test_agregacao.TestAgregacaoDistribuida.test_consolidacao_mes_multiplos_bancos) ... ok
+test_encaminhamento_filtros (tests.test_agregacao.TestAgregacaoDistribuida.test_encaminhamento_filtros) ... ok
+test_falha_conexao (tests.test_agregacao.TestAgregacaoDistribuida.test_falha_conexao) ... ok
+test_falha_parcial_nao_retorna_total_incompleto (tests.test_agregacao.TestAgregacaoDistribuida.test_falha_parcial_nao_retorna_total_incompleto) ... ok
+test_faturamento_por_regiao (tests.test_agregacao.TestAgregacaoDistribuida.test_faturamento_por_regiao) ... ok
+test_faturamento_total (tests.test_agregacao.TestAgregacaoDistribuida.test_faturamento_total) ... ok
+test_fragmentos_vazios (tests.test_agregacao.TestAgregacaoDistribuida.test_fragmentos_vazios) ... ok
+test_precisao_decimal (tests.test_agregacao.TestAgregacaoDistribuida.test_precisao_decimal) ... ok
+test_faturamento_mes (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_mes) ... 2026-12-08 18:05:52,909 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:52,919 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=9.3
+2026-12-08 18:05:52,919 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:52,929 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=9.38
+2026-12-08 18:05:52,929 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:52,936 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=7.48
+2026-12-08 18:05:52,937 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:52,954 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=17.17
+2026-12-08 18:05:52,954 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:52,967 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=12.48
+ok
+test_faturamento_regiao (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_regiao) ... 2026-12-08 18:05:53,029 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,035 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=5.78
+2026-12-08 18:05:53,035 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,043 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=7.06
+2026-12-08 18:05:53,043 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,049 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=6.2
+2026-12-08 18:05:53,049 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,063 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=13.7
+2026-12-08 18:05:53,063 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,077 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=13.85
+ok
+test_faturamento_total (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_total) ... 2026-12-08 18:05:53,128 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,134 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=6.68
+2026-12-08 18:05:53,135 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,141 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=6.85
+2026-12-08 18:05:53,142 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,149 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=6.78
+2026-12-08 18:05:53,149 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,162 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=13.62
+2026-12-08 18:05:53,163 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,175 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=11.82
+ok
+test_filtro_pago (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_pago) ... 2026-12-08 18:05:53,226 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,233 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=6.23
+2026-12-08 18:05:53,233 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,240 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=7.04
+2026-12-08 18:05:53,240 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,247 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=6.97
+2026-12-08 18:05:53,247 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,260 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=12.63
+2026-12-08 18:05:53,260 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,273 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=12.69
+ok
+test_filtro_pendente (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_pendente) ... 2026-12-08 18:05:53,325 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,333 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=7.43
+2026-12-08 18:05:53,333 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,339 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=6.11
+2026-12-08 18:05:53,339 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,347 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=7.85
+2026-12-08 18:05:53,347 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,359 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=11.59
+2026-12-08 18:05:53,360 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,373 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=12.63
+ok
+test_filtro_sem_resultados (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_sem_resultados) ... 2026-12-08 18:05:53,442 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,455 | INFO | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=13.02
+2026-12-08 18:05:53,455 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,465 | INFO | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=9.36
+2026-12-08 18:05:53,465 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,473 | INFO | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=7.74
+2026-12-08 18:05:53,473 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,487 | INFO | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=13.79
+2026-12-08 18:05:53,487 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-08 18:05:53,500 | INFO | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=12.37
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.651s
+
+OK
+
+[OK] mes: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] regiao: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias

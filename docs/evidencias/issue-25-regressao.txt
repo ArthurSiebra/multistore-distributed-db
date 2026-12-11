@@ -1,0 +1,302 @@
+test_adapter_incompleto (test_adapter_contract.TestAdapterContract.test_adapter_incompleto) ... ok
+test_conversao_de_excecao (test_adapter_contract.TestAdapterContract.test_conversao_de_excecao) ... ok
+test_count (test_adapter_contract.TestAdapterContract.test_count) ... ok
+test_count_com_filtro (test_adapter_contract.TestAdapterContract.test_count_com_filtro) ... ok
+test_delete (test_adapter_contract.TestAdapterContract.test_delete) ... ok
+test_find (test_adapter_contract.TestAdapterContract.test_find) ... ok
+test_find_sem_resultados (test_adapter_contract.TestAdapterContract.test_find_sem_resultados) ... ok
+test_insert (test_adapter_contract.TestAdapterContract.test_insert) ... ok
+test_interface_abstrata (test_adapter_contract.TestAdapterContract.test_interface_abstrata) ... ok
+test_resultado_de_erro (test_adapter_contract.TestAdapterContract.test_resultado_de_erro) ... ok
+test_update (test_adapter_contract.TestAdapterContract.test_update) ... ok
+test_campo_invalido (test_adapter_filters.TestAdapterFilters.test_campo_invalido) ... ok
+test_filtro_nulo_obrigatorio (test_adapter_filters.TestAdapterFilters.test_filtro_nulo_obrigatorio) ... ok
+test_filtro_opcional (test_adapter_filters.TestAdapterFilters.test_filtro_opcional) ... ok
+test_filtro_simples (test_adapter_filters.TestAdapterFilters.test_filtro_simples) ... ok
+test_filtro_vazio_obrigatorio (test_adapter_filters.TestAdapterFilters.test_filtro_vazio_obrigatorio) ... ok
+test_in_sem_lista (test_adapter_filters.TestAdapterFilters.test_in_sem_lista) ... ok
+test_multiplos_operadores (test_adapter_filters.TestAdapterFilters.test_multiplos_operadores) ... ok
+test_operador_in (test_adapter_filters.TestAdapterFilters.test_operador_in) ... ok
+test_operador_invalido (test_adapter_filters.TestAdapterFilters.test_operador_invalido) ... ok
+test_operadores_validos (test_adapter_filters.TestAdapterFilters.test_operadores_validos) ... ok
+test_operadores_vazios (test_adapter_filters.TestAdapterFilters.test_operadores_vazios) ... ok
+test_tipo_invalido (test_adapter_filters.TestAdapterFilters.test_tipo_invalido) ... ok
+test_agrupamento_invalido (test_agregacao.TestAgregacaoDistribuida.test_agrupamento_invalido) ... ok
+test_consolidacao_mes_multiplos_bancos (test_agregacao.TestAgregacaoDistribuida.test_consolidacao_mes_multiplos_bancos) ... ok
+test_encaminhamento_filtros (test_agregacao.TestAgregacaoDistribuida.test_encaminhamento_filtros) ... ok
+test_falha_conexao (test_agregacao.TestAgregacaoDistribuida.test_falha_conexao) ... ok
+test_falha_parcial_nao_retorna_total_incompleto (test_agregacao.TestAgregacaoDistribuida.test_falha_parcial_nao_retorna_total_incompleto) ... ok
+test_faturamento_por_regiao (test_agregacao.TestAgregacaoDistribuida.test_faturamento_por_regiao) ... ok
+test_faturamento_total (test_agregacao.TestAgregacaoDistribuida.test_faturamento_total) ... ok
+test_fragmentos_vazios (test_agregacao.TestAgregacaoDistribuida.test_fragmentos_vazios) ... ok
+test_precisao_decimal (test_agregacao.TestAgregacaoDistribuida.test_precisao_decimal) ... ok
+test_faturamento_mes (test_agregacao_http.TestAgregacaoHTTP.test_faturamento_mes) ... skipped 'Teste de integracao desabilitado'
+test_faturamento_regiao (test_agregacao_http.TestAgregacaoHTTP.test_faturamento_regiao) ... skipped 'Teste de integracao desabilitado'
+test_faturamento_total (test_agregacao_http.TestAgregacaoHTTP.test_faturamento_total) ... skipped 'Teste de integracao desabilitado'
+test_filtro_pago (test_agregacao_http.TestAgregacaoHTTP.test_filtro_pago) ... skipped 'Teste de integracao desabilitado'
+test_filtro_pendente (test_agregacao_http.TestAgregacaoHTTP.test_filtro_pendente) ... skipped 'Teste de integracao desabilitado'
+test_filtro_sem_resultados (test_agregacao_http.TestAgregacaoHTTP.test_filtro_sem_resultados) ... skipped 'Teste de integracao desabilitado'
+test_arquivo_inexistente (test_carregar_dados_gateway.TestCarregadorGateway.test_arquivo_inexistente) ... ok
+test_avaliacao_com_cliente_booleano (test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_com_cliente_booleano) ... ok
+test_avaliacao_com_produto_booleano (test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_com_produto_booleano) ... ok
+test_avaliacao_sem_cliente (test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_sem_cliente) ... ok
+test_avaliacao_sem_produto (test_carregar_dados_gateway.TestCarregadorGateway.test_avaliacao_sem_produto) ... ok
+test_carregar_dataset (test_carregar_dados_gateway.TestCarregadorGateway.test_carregar_dataset) ... ok
+test_carregar_dataset_apenas_avaliacoes (test_carregar_dados_gateway.TestCarregadorGateway.test_carregar_dataset_apenas_avaliacoes) ... ok
+test_entidade_ausente (test_carregar_dados_gateway.TestCarregadorGateway.test_entidade_ausente) ... ok
+test_enviar_registro_http_error (test_carregar_dados_gateway.TestCarregadorGateway.test_enviar_registro_http_error) ... ok
+test_enviar_registro_sucesso (test_carregar_dados_gateway.TestCarregadorGateway.test_enviar_registro_sucesso) ... ok
+test_id_avaliacao_duplicado (test_carregar_dados_gateway.TestCarregadorGateway.test_id_avaliacao_duplicado) ... ok
+test_id_avaliacao_invalido (test_carregar_dados_gateway.TestCarregadorGateway.test_id_avaliacao_invalido) ... ok
+test_id_invalido (test_carregar_dados_gateway.TestCarregadorGateway.test_id_invalido) ... ok
+test_ids_duplicados (test_carregar_dados_gateway.TestCarregadorGateway.test_ids_duplicados) ... ok
+test_item_sem_pedido (test_carregar_dados_gateway.TestCarregadorGateway.test_item_sem_pedido) ... ok
+test_item_sem_produto (test_carregar_dados_gateway.TestCarregadorGateway.test_item_sem_produto) ... ok
+test_modo_avaliacoes_seleciona_apenas_avaliacoes (test_carregar_dados_gateway.TestCarregadorGateway.test_modo_avaliacoes_seleciona_apenas_avaliacoes) ... ok
+test_modo_original_preserva_quatro_entidades (test_carregar_dados_gateway.TestCarregadorGateway.test_modo_original_preserva_quatro_entidades) ... ok
+test_pedido_sem_cliente (test_carregar_dados_gateway.TestCarregadorGateway.test_pedido_sem_cliente) ... ok
+test_processar_avaliacoes_na_rota_correta (test_carregar_dados_gateway.TestCarregadorGateway.test_processar_avaliacoes_na_rota_correta) ... ok
+test_processar_entidade (test_carregar_dados_gateway.TestCarregadorGateway.test_processar_entidade) ... ok
+test_salvar_relatorio (test_carregar_dados_gateway.TestCarregadorGateway.test_salvar_relatorio) ... ok
+test_validar_avaliacoes (test_carregar_dados_gateway.TestCarregadorGateway.test_validar_avaliacoes) ... ok
+test_validar_dataset (test_carregar_dados_gateway.TestCarregadorGateway.test_validar_dataset) ... ok
+test_carregar_catalogo (test_catalog.TestCatalog.test_carregar_catalogo) ... ok
+test_entidade_inexistente (test_catalog.TestCatalog.test_entidade_inexistente) ... ok
+test_entidade_nao_fragmentada (test_catalog.TestCatalog.test_entidade_nao_fragmentada) ... ok
+test_entidades_cadastradas (test_catalog.TestCatalog.test_entidades_cadastradas) ... ok
+test_fragmentacao_vertical (test_catalog.TestCatalog.test_fragmentacao_vertical) ... ok
+test_fragmento_derivado (test_catalog.TestCatalog.test_fragmento_derivado) ... ok
+test_fragmento_horizontal (test_catalog.TestCatalog.test_fragmento_horizontal) ... ok
+test_fragmento_inexistente (test_catalog.TestCatalog.test_fragmento_inexistente) ... ok
+test_protecao_dados_catalogo (test_catalog.TestCatalog.test_protecao_dados_catalogo) ... ok
+test_rejeitar_fragmento_pai_invalido (test_catalog.TestCatalog.test_rejeitar_fragmento_pai_invalido) ... ok
+test_rejeitar_horizontal_incompleta (test_catalog.TestCatalog.test_rejeitar_horizontal_incompleta) ... ok
+test_rejeitar_regiao_duplicada (test_catalog.TestCatalog.test_rejeitar_regiao_duplicada) ... ok
+test_rejeitar_sgbd_invalido (test_catalog.TestCatalog.test_rejeitar_sgbd_invalido) ... ok
+test_rejeitar_vertical_sem_chave (test_catalog.TestCatalog.test_rejeitar_vertical_sem_chave) ... ok
+test_sgbd_inexistente (test_catalog.TestCatalog.test_sgbd_inexistente) ... ok
+test_sgbds_cadastrados (test_catalog.TestCatalog.test_sgbds_cadastrados) ... ok
+test_total_fragmentos (test_catalog.TestCatalog.test_total_fragmentos) ... ok
+test_total_regioes (test_catalog.TestCatalog.test_total_regioes) ... ok
+test_crud_global (test_crud_http.TestCRUDGlobalHTTP.test_crud_global) ... skipped 'Teste de integracao HTTP desabilitado'
+test_compatibilidade_schemas (test_gerador_dados.TestGeradorDados.test_compatibilidade_schemas) ... ok
+test_datas_avaliacoes (test_gerador_dados.TestGeradorDados.test_datas_avaliacoes) ... ok
+test_distribuicao_regional (test_gerador_dados.TestGeradorDados.test_distribuicao_regional) ... ok
+test_emails_unicos (test_gerador_dados.TestGeradorDados.test_emails_unicos) ... ok
+test_exportacao_json (test_gerador_dados.TestGeradorDados.test_exportacao_json) ... ok
+test_ids_unicos (test_gerador_dados.TestGeradorDados.test_ids_unicos) ... ok
+test_integridade_avaliacoes (test_gerador_dados.TestGeradorDados.test_integridade_avaliacoes) ... ok
+test_integridade_itens (test_gerador_dados.TestGeradorDados.test_integridade_itens) ... ok
+test_integridade_pedidos (test_gerador_dados.TestGeradorDados.test_integridade_pedidos) ... ok
+test_mesma_seed (test_gerador_dados.TestGeradorDados.test_mesma_seed) ... ok
+test_parametros_invalidos (test_gerador_dados.TestGeradorDados.test_parametros_invalidos) ... ok
+test_quantidades (test_gerador_dados.TestGeradorDados.test_quantidades) ... ok
+test_quantidades_personalizadas (test_gerador_dados.TestGeradorDados.test_quantidades_personalizadas) ... ok
+test_seeds_diferentes (test_gerador_dados.TestGeradorDados.test_seeds_diferentes) ... ok
+test_totais_pedidos (test_gerador_dados.TestGeradorDados.test_totais_pedidos) ... ok
+test_total_registros (test_gerador_dados.TestGeradorDados.test_total_registros) ... ok
+test_campo_invalido (test_mongodb_adapter.TestMongoDBAdapter.test_campo_invalido) ... ok
+test_chave_duplicada (test_mongodb_adapter.TestMongoDBAdapter.test_chave_duplicada) ... ok
+test_conexao_fechada (test_mongodb_adapter.TestMongoDBAdapter.test_conexao_fechada) ... ok
+test_count (test_mongodb_adapter.TestMongoDBAdapter.test_count) ... ok
+test_delete (test_mongodb_adapter.TestMongoDBAdapter.test_delete) ... ok
+test_delete_sem_filtro (test_mongodb_adapter.TestMongoDBAdapter.test_delete_sem_filtro) ... ok
+test_find (test_mongodb_adapter.TestMongoDBAdapter.test_find) ... ok
+test_fragmento_inexistente (test_mongodb_adapter.TestMongoDBAdapter.test_fragmento_inexistente) ... ok
+test_fragmento_valido (test_mongodb_adapter.TestMongoDBAdapter.test_fragmento_valido) ... ok
+test_insert (test_mongodb_adapter.TestMongoDBAdapter.test_insert) ... ok
+test_insert_dados_invalidos (test_mongodb_adapter.TestMongoDBAdapter.test_insert_dados_invalidos) ... ok
+test_montar_filtros (test_mongodb_adapter.TestMongoDBAdapter.test_montar_filtros) ... ok
+test_operador_in (test_mongodb_adapter.TestMongoDBAdapter.test_operador_in) ... ok
+test_update (test_mongodb_adapter.TestMongoDBAdapter.test_update) ... ok
+test_update_sem_filtro (test_mongodb_adapter.TestMongoDBAdapter.test_update_sem_filtro) ... ok
+test_coluna_invalida (test_mysql_adapter.TestMySQLAdapter.test_coluna_invalida) ... ok
+test_count (test_mysql_adapter.TestMySQLAdapter.test_count) ... ok
+test_count_com_filtro (test_mysql_adapter.TestMySQLAdapter.test_count_com_filtro) ... ok
+test_delete (test_mysql_adapter.TestMySQLAdapter.test_delete) ... ok
+test_delete_sem_filtros (test_mysql_adapter.TestMySQLAdapter.test_delete_sem_filtros) ... ok
+test_filtro_com_operadores (test_mysql_adapter.TestMySQLAdapter.test_filtro_com_operadores) ... ok
+test_filtro_in (test_mysql_adapter.TestMySQLAdapter.test_filtro_in) ... ok
+test_find (test_mysql_adapter.TestMySQLAdapter.test_find) ... ok
+test_find_com_filtro (test_mysql_adapter.TestMySQLAdapter.test_find_com_filtro) ... ok
+test_fragmento_inexistente (test_mysql_adapter.TestMySQLAdapter.test_fragmento_inexistente) ... ok
+test_fragmento_mysql_valido (test_mysql_adapter.TestMySQLAdapter.test_fragmento_mysql_valido) ... ok
+test_insert (test_mysql_adapter.TestMySQLAdapter.test_insert) ... ok
+test_insert_sem_dados (test_mysql_adapter.TestMySQLAdapter.test_insert_sem_dados) ... ok
+test_update (test_mysql_adapter.TestMySQLAdapter.test_update) ... ok
+test_update_sem_filtros (test_mysql_adapter.TestMySQLAdapter.test_update_sem_filtros) ... ok
+test_chave_duplicada (test_postgresql_adapter.TestPostgreSQLAdapter.test_chave_duplicada) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_coluna_invalida (test_postgresql_adapter.TestPostgreSQLAdapter.test_coluna_invalida) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_count (test_postgresql_adapter.TestPostgreSQLAdapter.test_count) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_delete (test_postgresql_adapter.TestPostgreSQLAdapter.test_delete) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_delete_sem_filtro (test_postgresql_adapter.TestPostgreSQLAdapter.test_delete_sem_filtro) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_filtro_in (test_postgresql_adapter.TestPostgreSQLAdapter.test_filtro_in) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_filtros_comparacao (test_postgresql_adapter.TestPostgreSQLAdapter.test_filtros_comparacao) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_find (test_postgresql_adapter.TestPostgreSQLAdapter.test_find) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_fragmento_invalido (test_postgresql_adapter.TestPostgreSQLAdapter.test_fragmento_invalido) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_insert (test_postgresql_adapter.TestPostgreSQLAdapter.test_insert) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_rollback (test_postgresql_adapter.TestPostgreSQLAdapter.test_rollback) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_sql_injection (test_postgresql_adapter.TestPostgreSQLAdapter.test_sql_injection) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_update (test_postgresql_adapter.TestPostgreSQLAdapter.test_update) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_update_sem_filtro (test_postgresql_adapter.TestPostgreSQLAdapter.test_update_sem_filtro) ... skipped 'Testes de integracao PostgreSQL desabilitados.'
+test_base_vazia (test_ranking.TestRankingProdutos.test_base_vazia) ... ok
+test_consolidacao_vendas_multiplos_bancos (test_ranking.TestRankingProdutos.test_consolidacao_vendas_multiplos_bancos) ... ok
+test_consulta_todos_fragmentos (test_ranking.TestRankingProdutos.test_consulta_todos_fragmentos) ... ok
+test_desempate_id (test_ranking.TestRankingProdutos.test_desempate_id) ... ok
+test_desempate_quantidade_avaliacoes (test_ranking.TestRankingProdutos.test_desempate_quantidade_avaliacoes) ... ok
+test_desempate_unidades_vendidas (test_ranking.TestRankingProdutos.test_desempate_unidades_vendidas) ... ok
+test_falha_mongodb (test_ranking.TestRankingProdutos.test_falha_mongodb) ... ok
+test_falha_mysql (test_ranking.TestRankingProdutos.test_falha_mysql) ... ok
+test_falha_postgresql (test_ranking.TestRankingProdutos.test_falha_postgresql) ... ok
+test_juncao_por_id (test_ranking.TestRankingProdutos.test_juncao_por_id) ... ok
+test_nota_media (test_ranking.TestRankingProdutos.test_nota_media) ... ok
+test_ordenacao_nota_media (test_ranking.TestRankingProdutos.test_ordenacao_nota_media) ... ok
+test_posicoes_ranking (test_ranking.TestRankingProdutos.test_posicoes_ranking) ... ok
+test_precisao_decimal (test_ranking.TestRankingProdutos.test_precisao_decimal) ... ok
+test_produto_sem_avaliacoes (test_ranking.TestRankingProdutos.test_produto_sem_avaliacoes) ... ok
+test_produto_sem_vendas (test_ranking.TestRankingProdutos.test_produto_sem_vendas) ... ok
+test_endpoint_disponivel (test_ranking_http.TestRankingHTTP.test_endpoint_disponivel) ... skipped 'Teste de integracao desabilitado'
+test_juncao_e_agregacao_global (test_ranking_http.TestRankingHTTP.test_juncao_e_agregacao_global) ... skipped 'Teste de integracao desabilitado'
+test_posicoes_ranking (test_ranking_http.TestRankingHTTP.test_posicoes_ranking) ... skipped 'Teste de integracao desabilitado'
+test_total_produtos (test_ranking_http.TestRankingHTTP.test_total_produtos) ... skipped 'Teste de integracao desabilitado'
+test_avaliacao_nao_fragmentada (test_reconstrucao.TestReconstrucaoGlobal.test_avaliacao_nao_fragmentada) ... 2026-12-08 19:47:46,612 | INFO | PLANO | entidade=Avaliacao | operacao=find | fragmentos=['AVALIACAO'] | sgbds=['mongodb'] | reconstrucao=none
+ok
+test_falha_conexao (test_reconstrucao.TestReconstrucaoGlobal.test_falha_conexao) ... 2026-12-08 19:47:46,613 | INFO | PLANO | entidade=Cliente | operacao=find | fragmentos=['CLI_N', 'CLI_NE', 'CLI_CO', 'CLI_SE', 'CLI_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_join_fragmento_ausente (test_reconstrucao.TestReconstrucaoGlobal.test_join_fragmento_ausente) ... 2026-12-08 19:47:46,614 | INFO | PLANO | entidade=Produto | operacao=find | fragmentos=['PROD_COMERCIAL', 'PROD_OPERACIONAL'] | sgbds=['mysql', 'postgresql'] | reconstrucao=join
+ok
+test_join_fragmentos_inconsistentes (test_reconstrucao.TestReconstrucaoGlobal.test_join_fragmentos_inconsistentes) ... 2026-12-08 19:47:46,615 | INFO | PLANO | entidade=Produto | operacao=find | fragmentos=['PROD_COMERCIAL', 'PROD_OPERACIONAL'] | sgbds=['mysql', 'postgresql'] | reconstrucao=join
+ok
+test_join_identificador_duplicado (test_reconstrucao.TestReconstrucaoGlobal.test_join_identificador_duplicado) ... 2026-12-08 19:47:46,616 | INFO | PLANO | entidade=Produto | operacao=find | fragmentos=['PROD_COMERCIAL', 'PROD_OPERACIONAL'] | sgbds=['mysql', 'postgresql'] | reconstrucao=join
+ok
+test_join_vazio (test_reconstrucao.TestReconstrucaoGlobal.test_join_vazio) ... 2026-12-08 19:47:46,617 | INFO | PLANO | entidade=Produto | operacao=find | fragmentos=['PROD_COMERCIAL', 'PROD_OPERACIONAL'] | sgbds=['mysql', 'postgresql'] | reconstrucao=join
+ok
+test_join_vertical_por_id (test_reconstrucao.TestReconstrucaoGlobal.test_join_vertical_por_id) ... 2026-12-08 19:47:46,618 | INFO | PLANO | entidade=Produto | operacao=find | fragmentos=['PROD_COMERCIAL', 'PROD_OPERACIONAL'] | sgbds=['mysql', 'postgresql'] | reconstrucao=join
+ok
+test_union_horizontal_cliente (test_reconstrucao.TestReconstrucaoGlobal.test_union_horizontal_cliente) ... 2026-12-08 19:47:46,619 | INFO | PLANO | entidade=Cliente | operacao=find | fragmentos=['CLI_N', 'CLI_NE', 'CLI_CO', 'CLI_SE', 'CLI_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_union_horizontal_derivada (test_reconstrucao.TestReconstrucaoGlobal.test_union_horizontal_derivada) ... 2026-12-08 19:47:46,620 | INFO | PLANO | entidade=Item_Pedido | operacao=find | fragmentos=['ITEM_N', 'ITEM_NE', 'ITEM_CO', 'ITEM_SE', 'ITEM_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_union_horizontal_pedido (test_reconstrucao.TestReconstrucaoGlobal.test_union_horizontal_pedido) ... 2026-12-08 19:47:46,621 | INFO | PLANO | entidade=Pedido | operacao=find | fragmentos=['PED_N', 'PED_NE', 'PED_CO', 'PED_SE', 'PED_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_union_identificador_duplicado (test_reconstrucao.TestReconstrucaoGlobal.test_union_identificador_duplicado) ... 2026-12-08 19:47:46,622 | INFO | PLANO | entidade=Cliente | operacao=find | fragmentos=['CLI_N', 'CLI_NE', 'CLI_CO', 'CLI_SE', 'CLI_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_union_vazio (test_reconstrucao.TestReconstrucaoGlobal.test_union_vazio) ... 2026-12-08 19:47:46,623 | INFO | PLANO | entidade=Cliente | operacao=find | fragmentos=['CLI_N', 'CLI_NE', 'CLI_CO', 'CLI_SE', 'CLI_S'] | sgbds=['mysql', 'postgresql'] | reconstrucao=union
+ok
+test_avaliacao_mongodb (test_reconstrucao_http.TestReconstrucaoHTTP.test_avaliacao_mongodb) ... skipped 'Teste de integracao desabilitado'
+test_cliente_union (test_reconstrucao_http.TestReconstrucaoHTTP.test_cliente_union) ... skipped 'Teste de integracao desabilitado'
+test_entidade_invalida (test_reconstrucao_http.TestReconstrucaoHTTP.test_entidade_invalida) ... skipped 'Teste de integracao desabilitado'
+test_item_pedido_union (test_reconstrucao_http.TestReconstrucaoHTTP.test_item_pedido_union) ... skipped 'Teste de integracao desabilitado'
+test_pedido_union (test_reconstrucao_http.TestReconstrucaoHTTP.test_pedido_union) ... skipped 'Teste de integracao desabilitado'
+test_produto_join (test_reconstrucao_http.TestReconstrucaoHTTP.test_produto_join) ... skipped 'Teste de integracao desabilitado'
+test_adapter_invalido (test_registry.TestRegistry.test_adapter_invalido) ... ok
+test_adapter_mongodb (test_registry.TestRegistry.test_adapter_mongodb) ... ok
+test_adapter_mysql (test_registry.TestRegistry.test_adapter_mysql) ... ok
+test_adapter_postgresql (test_registry.TestRegistry.test_adapter_postgresql) ... ok
+test_executar_operacoes (test_registry.TestRegistry.test_executar_operacoes) ... 2026-12-08 19:47:46,626 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:46,626 | INFO | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.04
+2026-12-08 19:47:46,626 | INFO | entidade=Avaliacao | operacao=count | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:46,626 | INFO | entidade=Avaliacao | operacao=count | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=insert | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=insert | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=update | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=update | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=delete | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-08 19:47:46,627 | INFO | entidade=Avaliacao | operacao=delete | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=0.03
+ok
+test_fragmento_mongodb (test_registry.TestRegistry.test_fragmento_mongodb) ... ok
+test_fragmento_mysql (test_registry.TestRegistry.test_fragmento_mysql) ... ok
+test_fragmento_postgresql (test_registry.TestRegistry.test_fragmento_postgresql) ... ok
+test_log_excecao (test_registry.TestRegistry.test_log_excecao) ... ok
+test_logs_acesso (test_registry.TestRegistry.test_logs_acesso) ... ok
+test_registro_sgbd_invalido (test_registry.TestRegistry.test_registro_sgbd_invalido) ... ok
+test_rota_inconsistente (test_registry.TestRegistry.test_rota_inconsistente) ... ok
+test_sgbd_inexistente (test_registry.TestRegistry.test_sgbd_inexistente) ... ok
+test_total_adapters (test_registry.TestRegistry.test_total_adapters) ... ok
+test_alteracao_chave_primaria (test_routing.TestRouting.test_alteracao_chave_primaria) ... ok
+test_alteracao_regiao_bloqueada (test_routing.TestRouting.test_alteracao_regiao_bloqueada) ... ok
+test_cliente_multiplas_regioes (test_routing.TestRouting.test_cliente_multiplas_regioes) ... ok
+test_cliente_nordeste (test_routing.TestRouting.test_cliente_nordeste) ... ok
+test_cliente_sul (test_routing.TestRouting.test_cliente_sul) ... ok
+test_cliente_todas_regioes (test_routing.TestRouting.test_cliente_todas_regioes) ... ok
+test_count_horizontal (test_routing.TestRouting.test_count_horizontal) ... ok
+test_count_vertical (test_routing.TestRouting.test_count_vertical) ... ok
+test_count_vertical_filtros_distribuidos (test_routing.TestRouting.test_count_vertical_filtros_distribuidos) ... ok
+test_delete_avaliacao (test_routing.TestRouting.test_delete_avaliacao) ... ok
+test_delete_cliente (test_routing.TestRouting.test_delete_cliente) ... ok
+test_delete_produto (test_routing.TestRouting.test_delete_produto) ... ok
+test_delete_sem_localizacao (test_routing.TestRouting.test_delete_sem_localizacao) ... ok
+test_insert_avaliacao (test_routing.TestRouting.test_insert_avaliacao) ... ok
+test_insert_cliente (test_routing.TestRouting.test_insert_cliente) ... ok
+test_insert_item (test_routing.TestRouting.test_insert_item) ... ok
+test_insert_item_sem_pai (test_routing.TestRouting.test_insert_item_sem_pai) ... ok
+test_insert_produto (test_routing.TestRouting.test_insert_produto) ... ok
+test_insert_produto_incompleto (test_routing.TestRouting.test_insert_produto_incompleto) ... ok
+test_insert_sem_regiao (test_routing.TestRouting.test_insert_sem_regiao) ... ok
+test_item_filtro_regiao_invalido (test_routing.TestRouting.test_item_filtro_regiao_invalido) ... ok
+test_item_fragmento_pai (test_routing.TestRouting.test_item_fragmento_pai) ... ok
+test_item_pai_invalido (test_routing.TestRouting.test_item_pai_invalido) ... ok
+test_item_sem_fragmento_pai (test_routing.TestRouting.test_item_sem_fragmento_pai) ... ok
+test_leitura_avaliacao (test_routing.TestRouting.test_leitura_avaliacao) ... ok
+test_pedido_sudeste (test_routing.TestRouting.test_pedido_sudeste) ... ok
+test_produto_atributo_invalido (test_routing.TestRouting.test_produto_atributo_invalido) ... ok
+test_produto_comercial (test_routing.TestRouting.test_produto_comercial) ... ok
+test_produto_completo (test_routing.TestRouting.test_produto_completo) ... ok
+test_produto_filtro_outro_fragmento (test_routing.TestRouting.test_produto_filtro_outro_fragmento) ... ok
+test_produto_operacional (test_routing.TestRouting.test_produto_operacional) ... ok
+test_regiao_invalida (test_routing.TestRouting.test_regiao_invalida) ... ok
+test_update_avaliacao (test_routing.TestRouting.test_update_avaliacao) ... ok
+test_update_cliente (test_routing.TestRouting.test_update_cliente) ... ok
+test_update_estoque (test_routing.TestRouting.test_update_estoque) ... ok
+test_update_preco (test_routing.TestRouting.test_update_preco) ... ok
+test_update_vertical_distribuido (test_routing.TestRouting.test_update_vertical_distribuido) ... ok
+test_consulta_todos_os_fragmentos (test_stats.TestStatsService.test_consulta_todos_os_fragmentos) ... ok
+test_falha_em_fragmento (test_stats.TestStatsService.test_falha_em_fragmento) ... ok
+test_fragmentacao_derivada (test_stats.TestStatsService.test_fragmentacao_derivada) ... ok
+test_fragmentacao_vertical_inconsistente (test_stats.TestStatsService.test_fragmentacao_vertical_inconsistente) ... ok
+test_fragmentacao_vertical_sem_duplicar_total (test_stats.TestStatsService.test_fragmentacao_vertical_sem_duplicar_total) ... ok
+test_soma_fragmentos_horizontais (test_stats.TestStatsService.test_soma_fragmentos_horizontais) ... ok
+test_totais_fisicos_por_sgbd (test_stats.TestStatsService.test_totais_fisicos_por_sgbd) ... ok
+test_consultar_estatisticas (test_stats_http.TestStatsHTTP.test_consultar_estatisticas) ... ok
+
+----------------------------------------------------------------------
+Ran 238 tests in 0.609s
+
+OK (skipped=31)
+=== ISSUE 22: CARGA DE AVALIACOES ===
+
+Dataset validado com sucesso!
+
+=== RESUMO DO DATASET ===
+Avaliacao: 1
+Total lógico: 1
+
+Modo de validação: nenhuma requisição foi enviada.
+=== ISSUE 21: CARGA VIA GATEWAY ===
+
+Dataset validado com sucesso!
+
+=== RESUMO DO DATASET ===
+Cliente: 1
+Produto: 1
+Pedido: 1
+Item_Pedido: 1
+Total lógico: 4
+
+Modo de validação: nenhuma requisição foi enviada.
+
+=== CARREGANDO AVALIACAO ===
+Total de registros: 1
+Avaliacao: 1/1 | Sucessos: 1 | Falhas: 0
+Finalizado: Avaliacao | Tempo: 0.00s
+
+=== CARREGANDO CLIENTE ===
+Total de registros: 3
+Cliente: 2/3 | Sucessos: 2 | Falhas: 0
+Cliente: 3/3 | Sucessos: 3 | Falhas: 0
+Finalizado: Cliente | Tempo: 0.00s
+
+Relatório salvo em: /tmp/tmpv5h29pya/relatorio.json
+
+[OK] GET /stats -> 200
+Fragmentos consultados: 18

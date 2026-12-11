@@ -8,6 +8,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from gateway.core.config import settings
+from gateway.monitoring.metrics import registrar_saude
 from gateway.schemas.response import SuccessResponse, ErrorResponse
 
 
@@ -96,6 +97,8 @@ def health():
         "mysql": "up" if check_mysql() else "down",
         "mongodb": "up" if check_mongodb() else "down"
     }
+
+    registrar_saude(databases)
 
     if all(status == "up" for status in databases.values()):
         return SuccessResponse(

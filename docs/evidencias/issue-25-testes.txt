@@ -1,0 +1,21 @@
+test_base_vazia (tests.test_ranking.TestRankingProdutos.test_base_vazia) ... ok
+test_consolidacao_vendas_multiplos_bancos (tests.test_ranking.TestRankingProdutos.test_consolidacao_vendas_multiplos_bancos) ... ok
+test_consulta_todos_fragmentos (tests.test_ranking.TestRankingProdutos.test_consulta_todos_fragmentos) ... ok
+test_desempate_id (tests.test_ranking.TestRankingProdutos.test_desempate_id) ... ok
+test_desempate_quantidade_avaliacoes (tests.test_ranking.TestRankingProdutos.test_desempate_quantidade_avaliacoes) ... ok
+test_desempate_unidades_vendidas (tests.test_ranking.TestRankingProdutos.test_desempate_unidades_vendidas) ... ok
+test_falha_mongodb (tests.test_ranking.TestRankingProdutos.test_falha_mongodb) ... ok
+test_falha_mysql (tests.test_ranking.TestRankingProdutos.test_falha_mysql) ... ok
+test_falha_postgresql (tests.test_ranking.TestRankingProdutos.test_falha_postgresql) ... ok
+test_juncao_por_id (tests.test_ranking.TestRankingProdutos.test_juncao_por_id) ... ok
+test_nota_media (tests.test_ranking.TestRankingProdutos.test_nota_media) ... ok
+test_ordenacao_nota_media (tests.test_ranking.TestRankingProdutos.test_ordenacao_nota_media) ... ok
+test_posicoes_ranking (tests.test_ranking.TestRankingProdutos.test_posicoes_ranking) ... ok
+test_precisao_decimal (tests.test_ranking.TestRankingProdutos.test_precisao_decimal) ... ok
+test_produto_sem_avaliacoes (tests.test_ranking.TestRankingProdutos.test_produto_sem_avaliacoes) ... ok
+test_produto_sem_vendas (tests.test_ranking.TestRankingProdutos.test_produto_sem_vendas) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.017s
+
+OK

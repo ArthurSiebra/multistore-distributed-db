@@ -1,0 +1,91 @@
+[OK] Base inicial sem pedidos
+[OK] Cliente 240001: Norte
+[OK] Pedido 240021: Norte - R$ 40
+[OK] Pedido 240022: Norte - R$ 60
+[OK] Cliente 240002: Nordeste
+[OK] Pedido 240031: Nordeste - R$ 80
+[OK] Pedido 240032: Nordeste - R$ 120
+[OK] Cliente 240003: Centro-Oeste
+[OK] Pedido 240041: Centro-Oeste - R$ 120
+[OK] Pedido 240042: Centro-Oeste - R$ 180
+[OK] Cliente 240004: Sudeste
+[OK] Pedido 240051: Sudeste - R$ 160
+[OK] Pedido 240052: Sudeste - R$ 240
+[OK] Cliente 240005: Sul
+[OK] Pedido 240061: Sul - R$ 200
+[OK] Pedido 240062: Sul - R$ 300
+[OK] Total: R$ 1500,00 - 10 pedidos
+[OK] Agregacao por regiao
+[OK] Agregacao por mes
+[OK] Filtro pago: R$ 600,00 - 5 pedidos
+[OK] Filtro pendente: R$ 900,00 - 5 pedidos
+[OK] Filtro sem resultados
+[OK] Valores dos cinco fragmentos conferidos
+\n=== PRUNING: Norte ===
+[OK] Clientes regionais corretos
+[OK] Pedidos regionais corretos
+[OK] Filtro combinado de regiao e status
+[OK] Faturamento: R$ 100
+[OK] Fragmento: PED_N
+[OK] Agregacao mensal correta
+[OK] Agregacao regional correta
+[OK] Agregacao de pedidos pagos correta
+[OK] Reducao de fragmentos: 80%
+\n=== PRUNING: Nordeste ===
+[OK] Clientes regionais corretos
+[OK] Pedidos regionais corretos
+[OK] Filtro combinado de regiao e status
+[OK] Faturamento: R$ 200
+[OK] Fragmento: PED_NE
+[OK] Agregacao mensal correta
+[OK] Agregacao regional correta
+[OK] Agregacao de pedidos pagos correta
+[OK] Reducao de fragmentos: 80%
+\n=== PRUNING: Centro-Oeste ===
+[OK] Clientes regionais corretos
+[OK] Pedidos regionais corretos
+[OK] Filtro combinado de regiao e status
+[OK] Faturamento: R$ 300
+[OK] Fragmento: PED_CO
+[OK] Agregacao mensal correta
+[OK] Agregacao regional correta
+[OK] Agregacao de pedidos pagos correta
+[OK] Reducao de fragmentos: 80%
+\n=== PRUNING: Sudeste ===
+[OK] Clientes regionais corretos
+[OK] Pedidos regionais corretos
+[OK] Filtro combinado de regiao e status
+[OK] Faturamento: R$ 400
+[OK] Fragmento: PED_SE
+[OK] Agregacao mensal correta
+[OK] Agregacao regional correta
+[OK] Agregacao de pedidos pagos correta
+[OK] Reducao de fragmentos: 80%
+\n=== PRUNING: Sul ===
+[OK] Clientes regionais corretos
+[OK] Pedidos regionais corretos
+[OK] Filtro combinado de regiao e status
+[OK] Faturamento: R$ 500
+[OK] Fragmento: PED_S
+[OK] Agregacao mensal correta
+[OK] Agregacao regional correta
+[OK] Agregacao de pedidos pagos correta
+[OK] Reducao de fragmentos: 80%
+[OK] Pedido 240062 removido
+[OK] Pedido 240061 removido
+[OK] Pedido 240052 removido
+[OK] Pedido 240051 removido
+[OK] Pedido 240042 removido
+[OK] Pedido 240041 removido
+[OK] Pedido 240032 removido
+[OK] Pedido 240031 removido
+[OK] Pedido 240022 removido
+[OK] Pedido 240021 removido
+[OK] Cliente 240005 removido
+[OK] Cliente 240004 removido
+[OK] Cliente 240003 removido
+[OK] Cliente 240002 removido
+[OK] Cliente 240001 removido
+
+[OK] Evidencias salvas em docs/evidencias/issue-26-pruning.json
+[OK] Todos os testes passaram

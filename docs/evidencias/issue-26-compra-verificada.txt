@@ -1,0 +1,210 @@
+test_centro_oeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_centro_oeste) ... ok
+test_nordeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_nordeste) ... ok
+test_norte (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_norte) ... ok
+test_sudeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_sudeste) ... ok
+test_sul (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_sul) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.767s
+
+OK
+
+=== REGIAO: Centro-Oeste ===
+[OK] GET /clientes/925200 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925200 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925201 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925200 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925200 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925200 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925200 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925200 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925200 -> 404
+[OK] GET /avaliacoes/925200 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925200 -> 200
+[OK] Compra verificada: Centro-Oeste
+[OK] DELETE /avaliacoes/925200 -> 200
+[OK] GET /avaliacoes/925200 -> 404
+[OK] DELETE /itens-pedido/925200 -> 200
+[OK] GET /itens-pedido/925200 -> 404
+[OK] DELETE /pedidos/925200 -> 200
+[OK] GET /pedidos/925200 -> 404
+[OK] DELETE /produtos/925201 -> 200
+[OK] GET /produtos/925201 -> 404
+[OK] DELETE /produtos/925200 -> 200
+[OK] GET /produtos/925200 -> 404
+[OK] DELETE /clientes/925200 -> 200
+[OK] GET /clientes/925200 -> 404
+
+=== REGIAO: Nordeste ===
+[OK] GET /clientes/925100 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925100 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925101 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925100 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925100 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925100 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925100 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925100 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925100 -> 404
+[OK] GET /avaliacoes/925100 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925100 -> 200
+[OK] Compra verificada: Nordeste
+[OK] DELETE /avaliacoes/925100 -> 200
+[OK] GET /avaliacoes/925100 -> 404
+[OK] DELETE /itens-pedido/925100 -> 200
+[OK] GET /itens-pedido/925100 -> 404
+[OK] DELETE /pedidos/925100 -> 200
+[OK] GET /pedidos/925100 -> 404
+[OK] DELETE /produtos/925101 -> 200
+[OK] GET /produtos/925101 -> 404
+[OK] DELETE /produtos/925100 -> 200
+[OK] GET /produtos/925100 -> 404
+[OK] DELETE /clientes/925100 -> 200
+[OK] GET /clientes/925100 -> 404
+
+=== REGIAO: Norte ===
+[OK] GET /clientes/925000 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925000 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925001 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925000 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925000 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925000 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925000 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925000 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925000 -> 404
+[OK] GET /avaliacoes/925000 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925000 -> 200
+[OK] Compra verificada: Norte
+[OK] DELETE /avaliacoes/925000 -> 200
+[OK] GET /avaliacoes/925000 -> 404
+[OK] DELETE /itens-pedido/925000 -> 200
+[OK] GET /itens-pedido/925000 -> 404
+[OK] DELETE /pedidos/925000 -> 200
+[OK] GET /pedidos/925000 -> 404
+[OK] DELETE /produtos/925001 -> 200
+[OK] GET /produtos/925001 -> 404
+[OK] DELETE /produtos/925000 -> 200
+[OK] GET /produtos/925000 -> 404
+[OK] DELETE /clientes/925000 -> 200
+[OK] GET /clientes/925000 -> 404
+
+=== REGIAO: Sudeste ===
+[OK] GET /clientes/925300 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925300 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925301 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925300 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925300 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925300 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925300 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925300 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925300 -> 404
+[OK] GET /avaliacoes/925300 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925300 -> 200
+[OK] Compra verificada: Sudeste
+[OK] DELETE /avaliacoes/925300 -> 200
+[OK] GET /avaliacoes/925300 -> 404
+[OK] DELETE /itens-pedido/925300 -> 200
+[OK] GET /itens-pedido/925300 -> 404
+[OK] DELETE /pedidos/925300 -> 200
+[OK] GET /pedidos/925300 -> 404
+[OK] DELETE /produtos/925301 -> 200
+[OK] GET /produtos/925301 -> 404
+[OK] DELETE /produtos/925300 -> 200
+[OK] GET /produtos/925300 -> 404
+[OK] DELETE /clientes/925300 -> 200
+[OK] GET /clientes/925300 -> 404
+
+=== REGIAO: Sul ===
+[OK] GET /clientes/925400 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925400 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925401 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925400 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925400 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925400 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925400 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925400 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925400 -> 404
+[OK] GET /avaliacoes/925400 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925400 -> 200
+[OK] Compra verificada: Sul
+[OK] DELETE /avaliacoes/925400 -> 200
+[OK] GET /avaliacoes/925400 -> 404
+[OK] DELETE /itens-pedido/925400 -> 200
+[OK] GET /itens-pedido/925400 -> 404
+[OK] DELETE /pedidos/925400 -> 200
+[OK] GET /pedidos/925400 -> 404
+[OK] DELETE /produtos/925401 -> 200
+[OK] GET /produtos/925401 -> 404
+[OK] DELETE /produtos/925400 -> 200
+[OK] GET /produtos/925400 -> 404
+[OK] DELETE /clientes/925400 -> 200
+[OK] GET /clientes/925400 -> 404

@@ -1,0 +1,17 @@
+test_cliente_inexistente (tests.test_saga_execucao.TestSagaExecucao.test_cliente_inexistente) ... ok
+test_compra_concluida (tests.test_saga_execucao.TestSagaExecucao.test_compra_concluida) ... ok
+test_estoque_insuficiente (tests.test_saga_execucao.TestSagaExecucao.test_estoque_insuficiente) ... ok
+test_falha_compensacao_estoque (tests.test_saga_execucao.TestSagaExecucao.test_falha_compensacao_estoque) ... ok
+test_falha_compensacao_pedido (tests.test_saga_execucao.TestSagaExecucao.test_falha_compensacao_pedido) ... ok
+test_falha_criacao_pedido (tests.test_saga_execucao.TestSagaExecucao.test_falha_criacao_pedido) ... ok
+test_falha_registro_conclusao (tests.test_saga_execucao.TestSagaExecucao.test_falha_registro_conclusao) ... ok
+test_repetir_compra_compensada (tests.test_saga_execucao.TestSagaExecucao.test_repetir_compra_compensada) ... ok
+test_repetir_compra_concluida (tests.test_saga_execucao.TestSagaExecucao.test_repetir_compra_concluida) ... ok
+test_reservas_divergentes (tests.test_saga_execucao.TestSagaExecucao.test_reservas_divergentes) ... ok
+test_retomar_compensacao (tests.test_saga_execucao.TestSagaExecucao.test_retomar_compensacao) ... ok
+test_retomar_execucao (tests.test_saga_execucao.TestSagaExecucao.test_retomar_execucao) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.018s
+
+OK
