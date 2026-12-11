@@ -1,0 +1,432 @@
+{
+  "issue": 30,
+  "data_execucao": "2026-12-11T00:15:51",
+  "compra": {
+    "id_cliente": 2,
+    "itens": [
+      {
+        "id_produto": 285,
+        "quantidade": 1
+      }
+    ]
+  },
+  "endpoints": {
+    "/health": [
+      "mongodb",
+      "mysql",
+      "postgresql"
+    ],
+    "/clientes?regiao=Norte": [
+      "postgresql"
+    ],
+    "/clientes?regiao=Sul": [
+      "mysql"
+    ],
+    "/clientes": [
+      "mysql",
+      "postgresql"
+    ],
+    "/pedidos?regiao=Nordeste": [
+      "postgresql"
+    ],
+    "/pedidos?regiao=Sudeste": [
+      "mysql"
+    ],
+    "/produtos": [
+      "mysql",
+      "postgresql"
+    ],
+    "/reconstrucao/Produto": [
+      "mysql",
+      "postgresql"
+    ],
+    "/avaliacoes": [
+      "mongodb"
+    ],
+    "/agregacao/faturamento/total?regiao=Norte": [
+      "postgresql"
+    ],
+    "/agregacao/faturamento/total": [
+      "mysql",
+      "postgresql"
+    ],
+    "/ranking/produtos": [
+      "mongodb",
+      "mysql",
+      "postgresql"
+    ],
+    "/stats": [
+      "mongodb",
+      "mysql",
+      "postgresql"
+    ]
+  },
+  "resultados": [
+    {
+      "sgbd": "postgresql",
+      "conteiner": "multistore-postgres",
+      "antes": {
+        "/health": {
+          "status": 200,
+          "duracao_ms": 39.5,
+          "mensagem": "Gateway operacional",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Norte": {
+          "status": 200,
+          "duracao_ms": 15.1,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Sul": {
+          "status": 200,
+          "duracao_ms": 22.7,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes": {
+          "status": 200,
+          "duracao_ms": 88.6,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Nordeste": {
+          "status": 200,
+          "duracao_ms": 25.0,
+          "mensagem": "Pedidos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Sudeste": {
+          "status": 200,
+          "duracao_ms": 35.8,
+          "mensagem": "Pedidos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/produtos": {
+          "status": 200,
+          "duracao_ms": 43.6,
+          "mensagem": "Produtos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/reconstrucao/Produto": {
+          "status": 200,
+          "duracao_ms": 45.7,
+          "mensagem": "Reconstrucao realizada com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/avaliacoes": {
+          "status": 200,
+          "duracao_ms": 29.3,
+          "mensagem": "Avaliacoes consultadas com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total?regiao=Norte": {
+          "status": 200,
+          "duracao_ms": 17.2,
+          "mensagem": "Faturamento total consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total": {
+          "status": 200,
+          "duracao_ms": 64.5,
+          "mensagem": "Faturamento total consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/ranking/produtos": {
+          "status": 200,
+          "duracao_ms": 155.8,
+          "mensagem": "Ranking de produtos consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/stats": {
+          "status": 200,
+          "duracao_ms": 229.1,
+          "mensagem": "Estatisticas consultadas com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": 0
+        }
+      },
+      "parado_em": "2026-12-11T00:15:48",
+      "durante": {
+        "/health": {
+          "status": 503,
+          "duracao_ms": 39.3,
+          "mensagem": "Infraestrutura parcialmente indisponivel",
+          "detalhes": {
+            "postgresql": "down",
+            "mysql": "up",
+            "mongodb": "up"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Norte": {
+          "status": 503,
+          "duracao_ms": 11.8,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Sul": {
+          "status": 200,
+          "duracao_ms": 21.4,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes": {
+          "status": 503,
+          "duracao_ms": 21.1,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Nordeste": {
+          "status": 503,
+          "duracao_ms": 18.0,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Sudeste": {
+          "status": 200,
+          "duracao_ms": 35.9,
+          "mensagem": "Pedidos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/produtos": {
+          "status": 503,
+          "duracao_ms": 13.2,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/reconstrucao/Produto": {
+          "status": 503,
+          "duracao_ms": 8.9,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/avaliacoes": {
+          "status": 200,
+          "duracao_ms": 31.5,
+          "mensagem": "Avaliacoes consultadas com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total?regiao=Norte": {
+          "status": 503,
+          "duracao_ms": 9.4,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total": {
+          "status": 503,
+          "duracao_ms": 10.1,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/ranking/produtos": {
+          "status": 503,
+          "duracao_ms": 8.9,
+          "mensagem": "Banco de dados indisponivel",
+          "detalhes": {
+            "code": "CONNECTION_ERROR"
+          },
+          "estado": null,
+          "total_falhas": null
+        },
+        "/stats": {
+          "status": 200,
+          "duracao_ms": 231.0,
+          "mensagem": "Estatisticas consultadas com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": 10
+        }
+      },
+      "compra_durante": {
+        "status": 503,
+        "duracao_ms": 8.8,
+        "mensagem": "Banco de dados indisponivel",
+        "detalhes": {
+          "code": "CONNECTION_ERROR"
+        },
+        "estado": null,
+        "total_falhas": null
+      },
+      "religado_em": "2026-12-11T00:15:48",
+      "tempo_recuperacao_s": 1.1,
+      "depois": {
+        "/health": {
+          "status": 200,
+          "duracao_ms": 42.5,
+          "mensagem": "Gateway operacional",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Norte": {
+          "status": 200,
+          "duracao_ms": 43.4,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes?regiao=Sul": {
+          "status": 200,
+          "duracao_ms": 22.9,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/clientes": {
+          "status": 200,
+          "duracao_ms": 91.1,
+          "mensagem": "Clientes consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Nordeste": {
+          "status": 200,
+          "duracao_ms": 32.1,
+          "mensagem": "Pedidos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/pedidos?regiao=Sudeste": {
+          "status": 200,
+          "duracao_ms": 35.0,
+          "mensagem": "Pedidos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/produtos": {
+          "status": 200,
+          "duracao_ms": 57.1,
+          "mensagem": "Produtos consultados com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/reconstrucao/Produto": {
+          "status": 200,
+          "duracao_ms": 54.1,
+          "mensagem": "Reconstrucao realizada com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/avaliacoes": {
+          "status": 200,
+          "duracao_ms": 38.8,
+          "mensagem": "Avaliacoes consultadas com sucesso",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total?regiao=Norte": {
+          "status": 200,
+          "duracao_ms": 23.6,
+          "mensagem": "Faturamento total consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/agregacao/faturamento/total": {
+          "status": 200,
+          "duracao_ms": 135.6,
+          "mensagem": "Faturamento total consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/ranking/produtos": {
+          "status": 200,
+          "duracao_ms": 362.3,
+          "mensagem": "Ranking de produtos consultado com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": null
+        },
+        "/stats": {
+          "status": 200,
+          "duracao_ms": 213.8,
+          "mensagem": "Estatisticas consultadas com sucesso.",
+          "detalhes": null,
+          "estado": null,
+          "total_falhas": 0
+        }
+      },
+      "compra_repetida": {
+        "status": 200,
+        "duracao_ms": 313.9,
+        "mensagem": "Compra concluida com sucesso.",
+        "detalhes": null,
+        "estado": "CONCLUIDA",
+        "total_falhas": null
+      },
+      "chave_compra": "falha-postgresql-b2f075d6",
+      "divergencias": 0
+    }
+  ],
+  "total_divergencias": 0
+}

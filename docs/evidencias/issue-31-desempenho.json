@@ -1,0 +1,232 @@
+{
+  "issue": 31,
+  "data_execucao": "2026-12-11T00:15:37",
+  "ambiente": {
+    "python_cliente": "3.14.4",
+    "sistema": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "processador": "x86_64"
+  },
+  "metodo": {
+    "amostras": 30,
+    "aquecimento": 3,
+    "execucao": "sequencial, um cliente HTTP no host",
+    "medida": "latencia fim a fim da requisicao HTTP"
+  },
+  "base": {
+    "Cliente": 2000,
+    "Pedido": 3039,
+    "Item_Pedido": 5039,
+    "Produto": 1000,
+    "Avaliacao": 1000
+  },
+  "resultados": [
+    {
+      "cenario": "cliente_por_id",
+      "metodo": "GET",
+      "rota": "/clientes/30",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 63.27,
+      "mediana_ms": 62.8,
+      "p95_ms": 69.68,
+      "desvio_ms": 3.03,
+      "min_ms": 58.58,
+      "max_ms": 69.89,
+      "fragmentos_por_requisicao": 5.0
+    },
+    {
+      "cenario": "clientes_regional",
+      "metodo": "GET",
+      "rota": "/clientes?regiao=Sul",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 21.77,
+      "mediana_ms": 21.42,
+      "p95_ms": 25.65,
+      "desvio_ms": 2.14,
+      "min_ms": 18.85,
+      "max_ms": 27.33,
+      "fragmentos_por_requisicao": 1.0
+    },
+    {
+      "cenario": "clientes_global",
+      "metodo": "GET",
+      "rota": "/clientes",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 90.59,
+      "mediana_ms": 84.78,
+      "p95_ms": 118.47,
+      "desvio_ms": 11.93,
+      "min_ms": 79.77,
+      "max_ms": 120.41,
+      "fragmentos_por_requisicao": 5.0
+    },
+    {
+      "cenario": "pedidos_regional",
+      "metodo": "GET",
+      "rota": "/pedidos?regiao=Norte",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 16.76,
+      "mediana_ms": 16.67,
+      "p95_ms": 18.06,
+      "desvio_ms": 0.7,
+      "min_ms": 15.76,
+      "max_ms": 18.69,
+      "fragmentos_por_requisicao": 1.0
+    },
+    {
+      "cenario": "pedidos_global",
+      "metodo": "GET",
+      "rota": "/pedidos",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 107.85,
+      "mediana_ms": 102.04,
+      "p95_ms": 138.84,
+      "desvio_ms": 14.42,
+      "min_ms": 94.21,
+      "max_ms": 166.06,
+      "fragmentos_por_requisicao": 5.0
+    },
+    {
+      "cenario": "faturamento_regional",
+      "metodo": "GET",
+      "rota": "/agregacao/faturamento/total?regiao=Sul",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 19.46,
+      "mediana_ms": 18.54,
+      "p95_ms": 23.69,
+      "desvio_ms": 2.06,
+      "min_ms": 16.89,
+      "max_ms": 25.39,
+      "fragmentos_por_requisicao": 1.0
+    },
+    {
+      "cenario": "faturamento_global",
+      "metodo": "GET",
+      "rota": "/agregacao/faturamento/total",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 62.41,
+      "mediana_ms": 61.98,
+      "p95_ms": 66.28,
+      "desvio_ms": 2.33,
+      "min_ms": 58.96,
+      "max_ms": 69.32,
+      "fragmentos_por_requisicao": 5.0
+    },
+    {
+      "cenario": "faturamento_por_regiao",
+      "metodo": "GET",
+      "rota": "/agregacao/faturamento/regiao",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 65.71,
+      "mediana_ms": 65.23,
+      "p95_ms": 69.73,
+      "desvio_ms": 2.94,
+      "min_ms": 61.93,
+      "max_ms": 75.66,
+      "fragmentos_por_requisicao": 5.0
+    },
+    {
+      "cenario": "reconstrucao_produto",
+      "metodo": "GET",
+      "rota": "/reconstrucao/Produto",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 45.68,
+      "mediana_ms": 42.66,
+      "p95_ms": 66.37,
+      "desvio_ms": 7.35,
+      "min_ms": 38.54,
+      "max_ms": 68.48,
+      "fragmentos_por_requisicao": 2.0
+    },
+    {
+      "cenario": "ranking_produtos_mongodb",
+      "metodo": "GET",
+      "rota": "/ranking/produtos",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 160.69,
+      "mediana_ms": 158.34,
+      "p95_ms": 185.72,
+      "desvio_ms": 10.12,
+      "min_ms": 149.22,
+      "max_ms": 188.36,
+      "fragmentos_por_requisicao": 8.0
+    },
+    {
+      "cenario": "compra_saga",
+      "metodo": "POST",
+      "rota": "/compras",
+      "amostras": 30,
+      "status_http": {
+        "200": 30
+      },
+      "media_ms": 272.94,
+      "mediana_ms": 269.84,
+      "p95_ms": 306.58,
+      "desvio_ms": 13.22,
+      "min_ms": 262.09,
+      "max_ms": 325.08,
+      "fragmentos_por_requisicao": 7.0
+    }
+  ],
+  "comparacoes": [
+    {
+      "regional": "clientes_regional",
+      "global": "clientes_global",
+      "fragmentos_regional": 1.0,
+      "fragmentos_global": 5.0,
+      "mediana_regional_ms": 21.42,
+      "mediana_global_ms": 84.78,
+      "reducao_mediana_pct": 74.7,
+      "aceleracao": 3.96
+    },
+    {
+      "regional": "pedidos_regional",
+      "global": "pedidos_global",
+      "fragmentos_regional": 1.0,
+      "fragmentos_global": 5.0,
+      "mediana_regional_ms": 16.67,
+      "mediana_global_ms": 102.04,
+      "reducao_mediana_pct": 83.7,
+      "aceleracao": 6.12
+    },
+    {
+      "regional": "faturamento_regional",
+      "global": "faturamento_global",
+      "fragmentos_regional": 1.0,
+      "fragmentos_global": 5.0,
+      "mediana_regional_ms": 18.54,
+      "mediana_global_ms": 61.98,
+      "reducao_mediana_pct": 70.1,
+      "aceleracao": 3.34
+    }
+  ]
+}

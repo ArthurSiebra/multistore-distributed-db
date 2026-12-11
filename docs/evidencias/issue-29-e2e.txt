@@ -1,0 +1,744 @@
+
+==================================================
+2026-12-10 23:11:11 | Versoes
+==================================================
+Docker version 29.3.1, build c2be9cc
+Docker Compose version v2.40.3-desktop.1
+commit d3a2ebd Merge branch 'fix/email-cliente-unico-global' into dev
+
+==================================================
+2026-12-10 23:11:11 | Ambiente limpo: docker compose down -v
+==================================================
+ Container multistore-grafana  Stopping
+ Container multistore-grafana  Stopped
+ Container multistore-grafana  Removing
+ Container multistore-grafana  Removed
+ Container multistore-prometheus  Stopping
+ Container multistore-prometheus  Stopped
+ Container multistore-prometheus  Removing
+ Container multistore-prometheus  Removed
+ Container multistore-gateway  Stopping
+ Container multistore-gateway  Stopped
+ Container multistore-gateway  Removing
+ Container multistore-gateway  Removed
+ Container multistore-mongodb  Stopping
+ Container multistore-postgres  Stopping
+ Container multistore-mysql  Stopping
+ Container multistore-postgres  Stopped
+ Container multistore-postgres  Removing
+ Container multistore-postgres  Removed
+ Container multistore-mongodb  Stopped
+ Container multistore-mongodb  Removing
+ Container multistore-mongodb  Removed
+ Container multistore-mysql  Stopped
+ Container multistore-mysql  Removing
+ Container multistore-mysql  Removed
+ Volume multistore-distributed-db_mongodb_data  Removing
+ Volume multistore-distributed-db_grafana_data  Removing
+ Volume multistore-distributed-db_mysql_data  Removing
+ Volume multistore-distributed-db_prometheus_data  Removing
+ Volume multistore-distributed-db_postgres_data  Removing
+ Network multistore-distributed-db_multistore-network  Removing
+ Volume multistore-distributed-db_grafana_data  Removed
+ Volume multistore-distributed-db_mongodb_data  Removed
+ Volume multistore-distributed-db_mysql_data  Removed
+ Volume multistore-distributed-db_prometheus_data  Removed
+ Network multistore-distributed-db_multistore-network  Removed
+ Volume multistore-distributed-db_postgres_data  Removed
+
+==================================================
+2026-12-10 23:11:17 | docker compose up -d --build
+==================================================
+#1 [internal] load local bake definitions
+#1 reading from stdin 835B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 251B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 217B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 479.36kB 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:cb5b02ee6cd36e9ccbfd2a4164da7c7707749a0d3af27dcae81e9f899bce8dc4 0.0s done
+#11 exporting config sha256:0601aaf3be0cc61eb77b6e186eb5fde5b6266241c7d6e8a2c283eb330e5bdfbc done
+#11 exporting attestation manifest sha256:1706e1e0d728b519fca9fb91d5147c69424773f889e6ebe74ecff6f9fbc95317 0.0s done
+#11 exporting manifest list sha256:ce9020e3bfba00cb110871e8cd3d90e9a3cd2b22ba0374a91ad15a9a39adda09 done
+#11 naming to docker.io/library/multistore-distributed-db-gateway:latest done
+#11 unpacking to docker.io/library/multistore-distributed-db-gateway:latest 0.1s done
+#11 DONE 0.4s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ multistore-distributed-db-gateway  Built
+ Network multistore-distributed-db_multistore-network  Creating
+ Network multistore-distributed-db_multistore-network  Created
+ Volume multistore-distributed-db_grafana_data  Creating
+ Volume multistore-distributed-db_grafana_data  Created
+ Volume multistore-distributed-db_postgres_data  Creating
+ Volume multistore-distributed-db_postgres_data  Created
+ Volume multistore-distributed-db_mysql_data  Creating
+ Volume multistore-distributed-db_mysql_data  Created
+ Volume multistore-distributed-db_mongodb_data  Creating
+ Volume multistore-distributed-db_mongodb_data  Created
+ Volume multistore-distributed-db_prometheus_data  Creating
+ Volume multistore-distributed-db_prometheus_data  Created
+ Container multistore-postgres  Creating
+ Container multistore-mongodb  Creating
+ Container multistore-mysql  Creating
+ Container multistore-postgres  Created
+ Container multistore-mysql  Created
+ Container multistore-mongodb  Created
+ Container multistore-gateway  Creating
+ Container multistore-gateway  Created
+ Container multistore-prometheus  Creating
+ Container multistore-prometheus  Created
+ Container multistore-grafana  Creating
+ Container multistore-grafana  Created
+ Container multistore-mysql  Starting
+ Container multistore-mongodb  Starting
+ Container multistore-postgres  Starting
+ Container multistore-mongodb  Started
+ Container multistore-postgres  Started
+ Container multistore-mysql  Started
+ Container multistore-mongodb  Waiting
+ Container multistore-postgres  Waiting
+ Container multistore-mysql  Waiting
+ Container multistore-postgres  Healthy
+ Container multistore-mongodb  Healthy
+ Container multistore-mysql  Healthy
+ Container multistore-gateway  Starting
+ Container multistore-gateway  Started
+ Container multistore-prometheus  Starting
+ Container multistore-prometheus  Started
+ Container multistore-prometheus  Waiting
+ Container multistore-prometheus  Healthy
+ Container multistore-grafana  Starting
+ Container multistore-grafana  Started
+
+==================================================
+2026-12-10 23:11:45 | Aguardando /health
+==================================================
+{"success":true,"message":"Gateway operacional","data":{"postgresql":"up","mysql":"up","mongodb":"up"}}
+Gateway saudavel em 0 s
+NAME                    STATUS
+multistore-gateway      Up 13 seconds (healthy)
+multistore-grafana      Up Less than a second (health: starting)
+multistore-mongodb      Up 24 seconds (healthy)
+multistore-mysql        Up 24 seconds (healthy)
+multistore-postgres     Up 24 seconds (healthy)
+multistore-prometheus   Up 11 seconds (healthy)
+
+==================================================
+2026-12-10 23:11:45 | Fase A - base vazia
+==================================================
+test_cliente_nordeste_ciclo_crud_no_postgresql (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_cliente_nordeste_ciclo_crud_no_postgresql) ... ok
+test_cliente_sul_somente_no_mysql (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_cliente_sul_somente_no_mysql) ... ok
+test_consulta_regional_retorna_somente_a_regiao (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_consulta_regional_retorna_somente_a_regiao) ... ok
+test_email_duplicado_entre_regioes_rejeitado (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_email_duplicado_entre_regioes_rejeitado) ... ok
+test_health_com_tres_sgbds (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_health_com_tres_sgbds) ... ok
+test_pedido_item_e_avaliacao_com_integridade (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_pedido_item_e_avaliacao_com_integridade) ... ok
+test_produto_fragmentado_verticalmente (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_produto_fragmentado_verticalmente) ... ok
+test_stats_acompanha_insercao_e_exclusao (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_stats_acompanha_insercao_e_exclusao) ... ok
+test_stats_completo_e_consistente (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_stats_completo_e_consistente) ... ok
+test_crud_global (tests.test_crud_http.TestCRUDGlobalHTTP.test_crud_global) ... FAIL
+test_faturamento_mes (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_mes) ... 2026-12-11 02:13:18,401 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:18,413 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=11.6
+2026-12-11 02:13:18,413 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:18,421 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=7.97
+2026-12-11 02:13:18,421 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:18,430 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=8.43
+2026-12-11 02:13:18,430 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:18,445 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=15.19
+2026-12-11 02:13:18,446 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:18,461 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=14.73
+ok
+test_faturamento_regiao (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_regiao) ... 2026-12-11 02:13:29,207 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,220 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=12.72
+2026-12-11 02:13:29,220 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,229 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=8.47
+2026-12-11 02:13:29,229 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,239 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=10.3
+2026-12-11 02:13:29,240 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,256 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=16.6
+2026-12-11 02:13:29,257 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,271 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=14.1
+ok
+test_faturamento_total (tests.test_agregacao_http.TestAgregacaoHTTP.test_faturamento_total) ... 2026-12-11 02:13:29,726 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,734 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=8.58
+2026-12-11 02:13:29,735 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,743 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=8.44
+2026-12-11 02:13:29,743 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,753 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=9.19
+2026-12-11 02:13:29,753 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,773 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=20.17
+2026-12-11 02:13:29,774 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:29,792 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=18.38
+ok
+test_filtro_pago (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_pago) ... 2026-12-11 02:13:30,362 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,373 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=10.76
+2026-12-11 02:13:30,373 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,384 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=10.64
+2026-12-11 02:13:30,384 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,392 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=7.78
+2026-12-11 02:13:30,392 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,407 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=14.58
+2026-12-11 02:13:30,407 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,423 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=15.06
+ok
+test_filtro_pendente (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_pendente) ... 2026-12-11 02:13:30,688 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,697 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=8.85
+2026-12-11 02:13:30,698 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,707 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=8.51
+2026-12-11 02:13:30,707 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,717 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=10.28
+2026-12-11 02:13:30,717 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,732 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=14.23
+2026-12-11 02:13:30,733 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,747 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=14.54
+ok
+test_filtro_sem_resultados (tests.test_agregacao_http.TestAgregacaoHTTP.test_filtro_sem_resultados) ... 2026-12-11 02:13:30,812 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,822 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=10.04
+2026-12-11 02:13:30,823 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,832 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=8.72
+2026-12-11 02:13:30,832 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,841 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=8.62
+2026-12-11 02:13:30,841 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,858 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=15.98
+2026-12-11 02:13:30,858 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:13:30,873 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=15.45
+ok
+test_centro_oeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_centro_oeste) ... ok
+test_nordeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_nordeste) ... ok
+test_norte (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_norte) ... ok
+test_sudeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_sudeste) ... ERROR
+test_sul (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_sul) ... ok
+test_consultar_estatisticas (tests.test_stats_http.TestStatsHTTP.test_consultar_estatisticas) ... ok
+test_chave_duplicada (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_chave_duplicada) ... ok
+test_coluna_invalida (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_coluna_invalida) ... ok
+test_count (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_count) ... ok
+test_delete (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_delete) ... ok
+test_delete_sem_filtro (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_delete_sem_filtro) ... ok
+test_filtro_in (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_filtro_in) ... ok
+test_filtros_comparacao (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_filtros_comparacao) ... ok
+test_find (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_find) ... ok
+test_fragmento_invalido (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_fragmento_invalido) ... ok
+test_insert (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_insert) ... ok
+test_rollback (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_rollback) ... ok
+test_sql_injection (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_sql_injection) ... ok
+test_update (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_update) ... ok
+test_update_sem_filtro (tests.test_postgresql_adapter.TestPostgreSQLAdapter.test_update_sem_filtro) ... ok
+
+======================================================================
+ERROR: test_sudeste (tests.test_compra_verificada_http.TestCompraVerificadaHTTP.test_sudeste)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_compra_verificada_http.py", line 275, in test_sudeste
+    self._validar_regiao(3)
+  File "/app/tests/test_compra_verificada_http.py", line 189, in _validar_regiao
+    self.requisicao(
+  File "/app/tests/test_compra_verificada_http.py", line 45, in requisicao
+    with urlopen(req, timeout=30) as resposta:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1386, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1361, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/usr/local/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+======================================================================
+FAIL: test_crud_global (tests.test_crud_http.TestCRUDGlobalHTTP.test_crud_global)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_crud_http.py", line 167, in test_crud_global
+    resposta = self.requisicao(
+               ^^^^^^^^^^^^^^^^
+  File "/app/tests/test_crud_http.py", line 41, in requisicao
+    self.assertEqual(
+AssertionError: 503 != 200 : PUT /pedidos/900002: {'success': False, 'message': 'Banco de dados indisponivel', 'details': {'code': 'CONNECTION_ERROR'}}
+
+----------------------------------------------------------------------
+Ran 36 tests in 182.062s
+
+FAILED (failures=1, errors=1)
+[OK] GET /clientes/900002 -> 404
+[OK] GET /produtos/900002 -> 404
+[OK] GET /pedidos/900002 -> 404
+[OK] GET /itens-pedido/900002 -> 404
+[OK] GET /avaliacoes/900002 -> 404
+
+=== CREATE ===
+[OK] POST /clientes -> 201
+[OK] POST /produtos -> 201
+[OK] POST /pedidos -> 201
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 201
+
+=== READ ===
+[OK] GET /clientes -> 200
+[OK] GET /clientes/900002 -> 200
+[OK] GET /produtos -> 200
+[OK] GET /produtos/900002 -> 200
+[OK] GET /pedidos -> 200
+[OK] GET /pedidos/900002 -> 200
+[OK] GET /itens-pedido -> 200
+[OK] GET /itens-pedido/900002 -> 200
+[OK] GET /avaliacoes -> 200
+[OK] GET /avaliacoes/900002 -> 200
+
+=== UPDATE ===
+[OK] PUT /clientes/900002 -> 200
+[OK] PUT /produtos/900002 -> 200
+[OK] DELETE /avaliacoes/900002 -> 200
+[OK] DELETE /itens-pedido/900002 -> 200
+[OK] DELETE /pedidos/900002 -> 200
+[OK] DELETE /produtos/900002 -> 200
+[OK] DELETE /clientes/900002 -> 200
+
+[OK] mes: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] regiao: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+[OK] total: 0 pedidos, R$ 0.00, zero divergencias
+
+=== REGIAO: Centro-Oeste ===
+[OK] GET /clientes/925200 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925200 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925201 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925200 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925200 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925200 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925200 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925200 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925200 -> 404
+[OK] GET /avaliacoes/925200 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925200 -> 200
+[OK] Compra verificada: Centro-Oeste
+[OK] DELETE /avaliacoes/925200 -> 200
+[OK] GET /avaliacoes/925200 -> 404
+[OK] DELETE /itens-pedido/925200 -> 200
+[OK] GET /itens-pedido/925200 -> 404
+[OK] DELETE /pedidos/925200 -> 200
+[OK] GET /pedidos/925200 -> 404
+[OK] DELETE /produtos/925201 -> 200
+[OK] GET /produtos/925201 -> 404
+[OK] DELETE /produtos/925200 -> 200
+[OK] GET /produtos/925200 -> 404
+[OK] DELETE /clientes/925200 -> 200
+[OK] GET /clientes/925200 -> 404
+
+=== REGIAO: Nordeste ===
+[OK] GET /clientes/925100 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925100 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925101 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925100 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925100 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925100 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925100 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925100 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925100 -> 404
+[OK] GET /avaliacoes/925100 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925100 -> 200
+[OK] Compra verificada: Nordeste
+[OK] DELETE /avaliacoes/925100 -> 200
+[OK] GET /avaliacoes/925100 -> 404
+[OK] DELETE /itens-pedido/925100 -> 200
+[OK] GET /itens-pedido/925100 -> 404
+[OK] DELETE /pedidos/925100 -> 200
+[OK] GET /pedidos/925100 -> 404
+[OK] DELETE /produtos/925101 -> 200
+[OK] GET /produtos/925101 -> 404
+[OK] DELETE /produtos/925100 -> 200
+[OK] GET /produtos/925100 -> 404
+[OK] DELETE /clientes/925100 -> 200
+[OK] GET /clientes/925100 -> 404
+
+=== REGIAO: Norte ===
+[OK] GET /clientes/925000 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925000 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925001 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925000 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925000 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925000 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925000 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925000 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925000 -> 404
+[OK] GET /avaliacoes/925000 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925000 -> 200
+[OK] Compra verificada: Norte
+[OK] DELETE /avaliacoes/925000 -> 200
+[OK] GET /avaliacoes/925000 -> 404
+[OK] DELETE /itens-pedido/925000 -> 200
+[OK] GET /itens-pedido/925000 -> 404
+[OK] DELETE /pedidos/925000 -> 200
+[OK] GET /pedidos/925000 -> 404
+[OK] DELETE /produtos/925001 -> 200
+[OK] GET /produtos/925001 -> 404
+[OK] DELETE /produtos/925000 -> 200
+[OK] GET /produtos/925000 -> 404
+[OK] DELETE /clientes/925000 -> 200
+[OK] GET /clientes/925000 -> 404
+
+=== REGIAO: Sudeste ===
+[OK] GET /clientes/925300 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925300 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925301 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925300 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925300 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925300 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] DELETE /itens-pedido/925300 -> 200
+[OK] GET /itens-pedido/925300 -> 404
+[OK] DELETE /pedidos/925300 -> 200
+[OK] GET /pedidos/925300 -> 404
+[OK] DELETE /produtos/925301 -> 200
+[OK] GET /produtos/925301 -> 404
+[OK] DELETE /produtos/925300 -> 200
+[OK] GET /produtos/925300 -> 404
+[OK] DELETE /clientes/925300 -> 200
+[OK] GET /clientes/925300 -> 404
+
+=== REGIAO: Sul ===
+[OK] GET /clientes/925400 -> 404
+[OK] POST /clientes -> 201
+[OK] GET /produtos/925400 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /produtos/925401 -> 404
+[OK] POST /produtos -> 201
+[OK] GET /avaliacoes/925400 -> 404
+[OK] POST /avaliacoes -> 422
+[OK] Cliente sem pedidos bloqueado
+[OK] GET /pedidos/925400 -> 404
+[OK] POST /pedidos -> 201
+[OK] GET /itens-pedido/925400 -> 404
+[OK] POST /itens-pedido -> 201
+[OK] POST /avaliacoes -> 422
+[OK] Pedido pendente bloqueado
+[OK] PUT /pedidos/925400 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Pedido cancelado bloqueado
+[OK] PUT /pedidos/925400 -> 200
+[OK] POST /avaliacoes -> 422
+[OK] Produto nao comprado bloqueado
+[OK] GET /avaliacoes/925400 -> 404
+[OK] GET /avaliacoes/925400 -> 404
+[OK] POST /avaliacoes -> 201
+[OK] GET /avaliacoes/925400 -> 200
+[OK] Compra verificada: Sul
+[OK] DELETE /avaliacoes/925400 -> 200
+[OK] GET /avaliacoes/925400 -> 404
+[OK] DELETE /itens-pedido/925400 -> 200
+[OK] GET /itens-pedido/925400 -> 404
+[OK] DELETE /pedidos/925400 -> 200
+[OK] GET /pedidos/925400 -> 404
+[OK] DELETE /produtos/925401 -> 200
+[OK] GET /produtos/925401 -> 404
+[OK] DELETE /produtos/925400 -> 200
+[OK] GET /produtos/925400 -> 404
+[OK] DELETE /clientes/925400 -> 200
+[OK] GET /clientes/925400 -> 404
+
+[OK] GET /stats -> 200
+Fragmentos consultados: 18
+>>> FALHA no grupo: tests.test_e2e_fluxo tests.test_crud_http tests.test_agregacao_http tests.test_compra_verificada_http tests.test_stats_http tests.test_postgresql_adapter
+
+==================================================
+2026-12-10 23:15:04 | Geracao do dataset (seed 42)
+==================================================
+Seed: 42
+
+=== REGISTROS GERADOS ===
+Cliente: 2000
+Produto: 1000
+Pedido: 3000
+Item_Pedido: 5000
+Avaliacao: 1000
+
+Total: 12000
+
+=== REGIOES: Cliente ===
+Norte: 162
+Nordeste: 555
+Centro-Oeste: 159
+Sudeste: 863
+Sul: 261
+
+=== REGIOES: Pedido ===
+Norte: 244
+Nordeste: 836
+Centro-Oeste: 248
+Sudeste: 1298
+Sul: 374
+
+Arquivo gerado: data/gerados/dataset.json
+
+==================================================
+2026-12-10 23:15:04 | Carga pelo gateway
+==================================================
+=== ISSUE 21: CARGA VIA GATEWAY ===
+
+Dataset validado com sucesso!
+
+=== RESUMO DO DATASET ===
+Cliente: 2000
+Produto: 1000
+Pedido: 3000
+Item_Pedido: 5000
+Total lógico: 11000
+
+=== CARREGANDO CLIENTE ===
+Total de registros: 2000
+Cliente: 1000/2000 | Sucessos: 1000 | Falhas: 0
+Cliente: 2000/2000 | Sucessos: 2000 | Falhas: 0
+Finalizado: Cliente | Tempo: 415.38s
+
+=== CARREGANDO PRODUTO ===
+Total de registros: 1000
+Produto: 1000/1000 | Sucessos: 1000 | Falhas: 0
+Finalizado: Produto | Tempo: 85.81s
+
+=== CARREGANDO PEDIDO ===
+Total de registros: 3000
+Pedido: 1000/3000 | Sucessos: 1000 | Falhas: 0
+Pedido: 2000/3000 | Sucessos: 2000 | Falhas: 0
+Pedido: 3000/3000 | Sucessos: 3000 | Falhas: 0
+Finalizado: Pedido | Tempo: 616.36s
+
+=== CARREGANDO ITEM_PEDIDO ===
+Total de registros: 5000
+Item_Pedido: 1000/5000 | Sucessos: 1000 | Falhas: 0
+Item_Pedido: 2000/5000 | Sucessos: 2000 | Falhas: 0
+Item_Pedido: 3000/5000 | Sucessos: 3000 | Falhas: 0
+Item_Pedido: 4000/5000 | Sucessos: 4000 | Falhas: 0
+Item_Pedido: 5000/5000 | Sucessos: 5000 | Falhas: 0
+Finalizado: Item_Pedido | Tempo: 1157.81s
+
+=== RESULTADO FINAL ===
+Registros enviados com sucesso: 11000
+Falhas: 0
+Tempo total: 2275.38s
+
+Relatório salvo em: /home/jotam/.config/Claude/scratch-workspaces/3980cc82-bc77-481b-8c36-7a16cbd0bf8f/112dddae-ef90-4aec-91e0-9f3bec42894c/scratch-2026-12-11-9a580c/multistore-distributed-db/docs/evidencias/issue-21-carga-gateway.json
+Carga concluida em 2277 s
+
+==================================================
+2026-12-10 23:53:01 | Fase B - base carregada
+==================================================
+test_avaliacao_mongodb (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_avaliacao_mongodb) ... 2026-12-11 02:53:02,420 | INFO | ACESSO | consulta_id=None | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,518 | INFO | ACESSO | consulta_id=None | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=97.68
+FAIL
+test_cliente_union (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_cliente_union) ... 2026-12-11 02:53:02,519 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,542 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_N | sgbd=postgresql | status=sucesso | duracao_ms=22.63
+2026-12-11 02:53:02,542 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,565 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_NE | sgbd=postgresql | status=sucesso | duracao_ms=22.9
+2026-12-11 02:53:02,566 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,578 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_CO | sgbd=postgresql | status=sucesso | duracao_ms=12.6
+2026-12-11 02:53:02,579 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,628 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_SE | sgbd=mysql | status=sucesso | duracao_ms=49.45
+2026-12-11 02:53:02,629 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,654 | INFO | ACESSO | consulta_id=None | entidade=Cliente | operacao=find | fragmento=CLI_S | sgbd=mysql | status=sucesso | duracao_ms=24.83
+ok
+test_entidade_invalida (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_entidade_invalida) ... ok
+test_item_pedido_union (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_item_pedido_union) ... 2026-12-11 02:53:02,914 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,926 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=sucesso | duracao_ms=11.62
+2026-12-11 02:53:02,926 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,949 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=sucesso | duracao_ms=22.57
+2026-12-11 02:53:02,949 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:02,963 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=sucesso | duracao_ms=13.49
+2026-12-11 02:53:02,963 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,010 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=sucesso | duracao_ms=47.15
+2026-12-11 02:53:03,011 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,035 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=sucesso | duracao_ms=24.12
+ok
+test_pedido_union (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_pedido_union) ... 2026-12-11 02:53:03,190 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,204 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_N | sgbd=postgresql | status=sucesso | duracao_ms=13.69
+2026-12-11 02:53:03,204 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,225 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_NE | sgbd=postgresql | status=sucesso | duracao_ms=20.71
+2026-12-11 02:53:03,225 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,240 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_CO | sgbd=postgresql | status=sucesso | duracao_ms=14.46
+2026-12-11 02:53:03,240 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,268 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_SE | sgbd=mysql | status=sucesso | duracao_ms=27.49
+2026-12-11 02:53:03,268 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,288 | INFO | ACESSO | consulta_id=None | entidade=Pedido | operacao=find | fragmento=PED_S | sgbd=mysql | status=sucesso | duracao_ms=19.68
+ok
+test_produto_join (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_produto_join) ... 2026-12-11 02:53:03,407 | INFO | ACESSO | consulta_id=None | entidade=Produto | operacao=find | fragmento=PROD_COMERCIAL | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,422 | INFO | ACESSO | consulta_id=None | entidade=Produto | operacao=find | fragmento=PROD_COMERCIAL | sgbd=postgresql | status=sucesso | duracao_ms=14.21
+2026-12-11 02:53:03,422 | INFO | ACESSO | consulta_id=None | entidade=Produto | operacao=find | fragmento=PROD_OPERACIONAL | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:03,440 | INFO | ACESSO | consulta_id=None | entidade=Produto | operacao=find | fragmento=PROD_OPERACIONAL | sgbd=mysql | status=sucesso | duracao_ms=17.82
+ok
+test_endpoint_disponivel (tests.test_ranking_http.TestRankingHTTP.test_endpoint_disponivel) ... ok
+test_juncao_e_agregacao_global (tests.test_ranking_http.TestRankingHTTP.test_juncao_e_agregacao_global) ... 2026-12-11 02:53:04,075 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,087 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_N | sgbd=postgresql | status=sucesso | duracao_ms=11.3
+2026-12-11 02:53:04,087 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,112 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_NE | sgbd=postgresql | status=sucesso | duracao_ms=24.61
+2026-12-11 02:53:04,112 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,127 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_CO | sgbd=postgresql | status=sucesso | duracao_ms=15.11
+2026-12-11 02:53:04,127 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,152 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_SE | sgbd=mysql | status=sucesso | duracao_ms=24.75
+2026-12-11 02:53:04,153 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,170 | INFO | ACESSO | consulta_id=None | entidade=Item_Pedido | operacao=find | fragmento=ITEM_S | sgbd=mysql | status=sucesso | duracao_ms=16.79
+2026-12-11 02:53:04,170 | INFO | ACESSO | consulta_id=None | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=iniciado | duracao_ms=None
+2026-12-11 02:53:04,188 | INFO | ACESSO | consulta_id=None | entidade=Avaliacao | operacao=find | fragmento=AVALIACAO | sgbd=mongodb | status=sucesso | duracao_ms=17.97
+ok
+test_posicoes_ranking (tests.test_ranking_http.TestRankingHTTP.test_posicoes_ranking) ... ok
+test_total_produtos (tests.test_ranking_http.TestRankingHTTP.test_total_produtos) ... ok
+test_cliente_nordeste_ciclo_crud_no_postgresql (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_cliente_nordeste_ciclo_crud_no_postgresql) ... ok
+test_cliente_sul_somente_no_mysql (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_cliente_sul_somente_no_mysql) ... ok
+test_consulta_regional_retorna_somente_a_regiao (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_consulta_regional_retorna_somente_a_regiao) ... ok
+test_email_duplicado_entre_regioes_rejeitado (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_email_duplicado_entre_regioes_rejeitado) ... ok
+test_health_com_tres_sgbds (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_health_com_tres_sgbds) ... ok
+test_pedido_item_e_avaliacao_com_integridade (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_pedido_item_e_avaliacao_com_integridade) ... ok
+test_produto_fragmentado_verticalmente (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_produto_fragmentado_verticalmente) ... ok
+test_stats_acompanha_insercao_e_exclusao (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_stats_acompanha_insercao_e_exclusao) ... ok
+test_stats_completo_e_consistente (tests.test_e2e_fluxo.TestFluxoEndToEnd.test_stats_completo_e_consistente) ... ok
+test_consultar_estatisticas (tests.test_stats_http.TestStatsHTTP.test_consultar_estatisticas) ... ok
+
+======================================================================
+FAIL: test_avaliacao_mongodb (tests.test_reconstrucao_http.TestReconstrucaoHTTP.test_avaliacao_mongodb)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/app/tests/test_reconstrucao_http.py", line 165, in test_avaliacao_mongodb
+    self.comparar_fragmentos("Avaliacao", "NONE")
+  File "/app/tests/test_reconstrucao_http.py", line 75, in comparar_fragmentos
+    self.assertGreater(
+AssertionError: 0 not greater than 0 : Fragmento vazio: AVALIACAO
+
+----------------------------------------------------------------------
+Ran 20 tests in 8.858s
+
+FAILED (failures=1)
+
+[OK] Cliente: 5 fragmentos, 2000 registros, zero divergencias
+
+[OK] Item_Pedido: 5 fragmentos, 5000 registros, zero divergencias
+
+[OK] Pedido: 5 fragmentos, 3000 registros, zero divergencias
+
+[OK] Produto: 2 fragmentos, 1000 registros, zero divergencias
+
+[OK] 1000 produtos, zero divergencias
+
+[OK] GET /stats -> 200
+Fragmentos consultados: 18
+>>> FALHA no grupo: tests.test_reconstrucao_http tests.test_ranking_http tests.test_e2e_fluxo tests.test_stats_http
+
+==================================================
+2026-12-10 23:53:11 | Resumo de /stats
+==================================================
+resumo: {"total_entidades": 5, "total_fragmentos": 18, "total_falhas": 0, "completo": true}
+Cliente: total_logico=2000 {'CLI_N': 162, 'CLI_NE': 555, 'CLI_CO': 159, 'CLI_SE': 863, 'CLI_S': 261}
+Pedido: total_logico=3000 {'PED_N': 244, 'PED_NE': 836, 'PED_CO': 248, 'PED_SE': 1298, 'PED_S': 374}
+Item_Pedido: total_logico=5000 {'ITEM_N': 399, 'ITEM_NE': 1375, 'ITEM_CO': 422, 'ITEM_SE': 2204, 'ITEM_S': 600}
+Produto: total_logico=1000 {'PROD_COMERCIAL': 1000, 'PROD_OPERACIONAL': 1000}
+Avaliacao: total_logico=0 {'AVALIACAO': 0}
+
+==================================================
+2026-12-10 23:53:11 | Resultado
+==================================================
+E2E REPROVADO: 2 grupo(s) com falha
