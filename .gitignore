@@ -223,3 +223,15 @@ __marimo__/
 .streamlit/secrets.toml
 
 /data/gerados/
+
+# LaTeX (relatorio e slides)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz

@@ -46,6 +46,10 @@ ENDPOINTS = {
     "/stats": {"postgresql", "mysql", "mongodb"}
 }
 
+# Endpoints que degradam em vez de falhar: respondem 200 e informam
+# os fragmentos inacessiveis em data.resumo.total_falhas.
+DEGRADAM = {"/stats"}
+
 SAIDA_PADRAO = Path("docs/evidencias/issue-30-falha-recuperacao.json")
 
 
@@ -80,8 +84,25 @@ def requisicao(base, metodo, rota, dados=None, cabecalhos=None,
         "mensagem": conteudo.get("message"),
         "detalhes": conteudo.get("details"),
         "estado": (conteudo.get("data") or {}).get("estado")
+        if isinstance(conteudo.get("data"), dict) else None,
+        "total_falhas": ((conteudo.get("data") or {}).get("resumo") or {})
+        .get("total_falhas")
         if isinstance(conteudo.get("data"), dict) else None
     }
+
+
+def endpoint_ok(rota, sgbd, antes, durante, depois):
+    afetado = sgbd in ENDPOINTS.get(rota, set())
+
+    if not afetado:
+        ok = durante["status"] == 200
+    elif rota in DEGRADAM:
+        ok = (durante["status"] == 200
+              and (durante.get("total_falhas") or 0) > 0)
+    else:
+        ok = durante["status"] != 200
+
+    return ok and antes == 200 and depois == 200
 
 
 def matriz(base):
@@ -185,9 +206,10 @@ def resumir(resultado):
         durante = resultado["durante"][rota]["status"]
         depois = resultado["depois"][rota]["status"]
         afetado = sgbd in dependencias
-        esperado = "indisponivel" if afetado else "200"
-        ok = (durante != 200) if afetado else (durante == 200)
-        ok = ok and antes == 200 and depois == 200
+        esperado = ("degradado" if rota in DEGRADAM else "indisponivel") \
+            if afetado else "200"
+        ok = endpoint_ok(rota, sgbd, antes,
+                         resultado["durante"][rota], depois)
         divergencias += not ok
         print(f"{rota:45} {antes!s:>6} {durante!s:>8} {depois!s:>7}"
               f"  {esperado}{'' if ok else '  <-- DIVERGENTE'}")

@@ -1,3 +1,6 @@
+import psycopg2
+
+from gateway.adapters.exceptions import ConnectionException
 from gateway.adapters.types import ErrorCode
 from gateway.distribution.registry import AdapterRegistry
 from gateway.services.crud import CRUDGlobalError
@@ -48,6 +51,13 @@ class IdentificadorService:
                 registro = cursor.fetchone()
 
             return registro["identificador"]
+
+        except (ConnectionException, psycopg2.OperationalError) as erro:
+
+            raise CRUDGlobalError(
+                ErrorCode.CONNECTION_ERROR,
+                "PostgreSQL indisponivel para gerar identificador."
+            ) from erro
 
         except Exception as erro:
 

@@ -1,0 +1,9 @@
+% Gerado por scripts/gerar_resultados_relatorio.py
+\newcommand{\resUnitTotal}{400}
+\newcommand{\resCobertura}{81\%}
+\newcommand{\resEtoETotal}{46 de 46}
+\newcommand{\resRegistros}{12.078}
+\newcommand{\resAmostras}{30}
+\newcommand{\resFalhaStatus}{503}
+\newcommand{\resFalhaCompra}{A compra enviada durante a falha recebeu 503 com o PostgreSQL parado e 503 com o MySQL parado, sem efeitos parciais, e foi concluída ao ser repetida com a mesma chave de idempotência; com o MongoDB parado ela seguiu normalmente (200), pois não depende de avaliações.}
+\newcommand{\resDesempenhoTexto}{Com o \emph{pruning}, as consultas regionais acessaram 1 dos 5 fragmentos e tiveram mediana menor que a das globais: clientes: 21,4 ms contra 84,8 ms (74,7\% menor); pedidos: 16,7 ms contra 102,0 ms (83,7\% menor); faturamento: 18,5 ms contra 62,0 ms (70,1\% menor). A compra (Saga) foi o cenário mais caro, por gravar plano, reserva, pedido e itens em dois SGBDs.}

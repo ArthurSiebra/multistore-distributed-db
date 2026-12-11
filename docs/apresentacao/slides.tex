@@ -22,7 +22,7 @@
 \title{MultiStore}
 \subtitle{Banco de dados distribuído heterogêneo para um\\e-commerce multirregional brasileiro}
 \author{Arthur Hugo de Castro Siebra \and Lucas Nauã Maciel Rodrigues}
-\institute{Banco de Dados II}
+\institute{Banco de Dados II -- IFCE}
 \date{}
 
 \begin{document}
@@ -139,9 +139,14 @@ FALHA\_COMPENSACAO, REJEITADA. Retomada e retentativa em deadlock.
 \begin{itemize}
   \item \textbf{Unitários (pytest):} \resUnitTotal{} aprovados, cobertura \resCobertura{};
         validados por mutação (10/10 detectadas).
-  \item \textbf{End-to-end (Docker limpo):} \resEtoETotal{} aprovados em duas fases,
+  \item \textbf{E2E em ambiente limpo:} aprovado (36 + 20 testes, carga sem falhas); \resEtoETotal{} na integração,
         com verificação do fragmento físico em cada SGBD.
-  \item Defeito encontrado: e-mail único só por fragmento $\to$ regra global no gateway.
+  \item Defeitos encontrados e corrigidos:
+  \begin{itemize}
+    \item e-mail único só por fragmento $\to$ regra global no gateway;
+    \item MySQL ignorava caixa/acento (PostgreSQL não) $\to$ comparação binária;
+    \item Saga com PostgreSQL parado: 500 $\to$ 503.
+  \end{itemize}
 \end{itemize}
 \end{frame}
 

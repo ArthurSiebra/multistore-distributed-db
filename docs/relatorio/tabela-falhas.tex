@@ -1,0 +1,15 @@
+\begin{table}[ht]
+\centering
+\caption{Endpoints durante a parada de cada SGBD (13 consultados; Compra = status HTTP de \texttt{POST /compras} durante a falha).}
+\label{tab:falhas}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+SGBD parado & Indisp. & Mantidos & Compra & Recuperação & Diverg. \\
+\midrule
+PostgreSQL & 9 & 4 & 503 & 1,1 s & 0 \\
+MySQL & 8 & 5 & 503 & 2,1 s & 0 \\
+MongoDB & 3 & 10 & 200 & 4,4 s & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

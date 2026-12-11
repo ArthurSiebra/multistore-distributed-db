@@ -11,7 +11,6 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
 
 \sloppy
 
@@ -23,7 +22,7 @@ E-commerce Multirregional Brasileiro}
 
 \author{Arthur Hugo de Castro Siebra\inst{1}, Lucas Nauã Maciel Rodrigues\inst{1}}
 
-\address{Banco de Dados II -- Instituição a confirmar
+\address{Banco de Dados II -- Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)
   \email{arthur.castro.siebra@gmail.com, lucasnaua.rodrigues@gmail.com}
 }
 
@@ -250,11 +249,21 @@ Os testes de ponta a ponta executam contra o ambiente Docker recriado
 do zero, dentro do contêiner do gateway: ciclo CRUD com verificação do
 fragmento físico correto em cada SGBD, fragmentação vertical,
 colocalização de itens, compra verificada, bloqueios de integridade e
-consistência do \texttt{/stats}. Foram \resEtoETotal{} testes aprovados
-em duas fases (base vazia e base carregada com \resRegistros{}
-registros). Esses testes revelaram que a unicidade de e-mail valia
-apenas dentro de cada fragmento; a regra global foi implementada no
-gateway.
+consistência do \texttt{/stats}. Na base carregada com
+\resRegistros{} registros, foram aprovados \resEtoETotal{} testes de
+integração (os nove de ponta a ponta e os demais testes HTTP e de
+adapter). A execução completa a partir de um ambiente limpo
+(\texttt{scripts/executar\_e2e.sh}) foi aprovada: 36 testes com a base
+vazia, carga de 12.000 registros pelo gateway sem falhas e 20 testes
+com a base carregada.
+
+Os testes revelaram três defeitos, todos corrigidos com teste de
+regressão: a unicidade de e-mail valia apenas dentro de cada fragmento
+(passou a ser verificada globalmente no gateway); o MySQL comparava
+texto sem diferenciar maiúsculas e acentos, ao contrário do PostgreSQL,
+de modo que o mesmo filtro devolvia resultados incoerentes entre
+fragmentos (passou a usar comparação binária); e a Saga respondia 500 em
+vez de 503 quando o PostgreSQL estava parado.
 
 \section{Falhas e Recuperação}
 
