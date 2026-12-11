@@ -1,9 +1,14 @@
 import json
+import os
 import unittest
 
 from urllib.request import urlopen
 
 
+@unittest.skipUnless(
+    os.getenv("RUN_STATS_INTEGRATION") == "1",
+    "Teste de integracao desabilitado"
+)
 class TestStatsHTTP(unittest.TestCase):
 
     BASE_URL = "http://127.0.0.1:8000"
