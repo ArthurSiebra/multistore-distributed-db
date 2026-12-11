@@ -263,6 +263,28 @@ class GlobalCRUDService:
             f"{entidade} ja existe: {identificador}"
         )
 
+    def _garantir_email_disponivel(
+        self,
+        email,
+        ignorar_id=None
+    ):
+        # O UNIQUE dos SGBDs vale por fragmento; a regra de
+        # negocio exige email unico entre todas as regioes.
+        plano = self.router.planejar_leitura(
+            "Cliente",
+            filtros={"email": email}
+        )
+
+        for resultado in self._executar_leitura(plano):
+
+            for registro in resultado.dados or []:
+
+                if registro["id_cliente"] != ignorar_id:
+                    raise CRUDGlobalError(
+                        ErrorCode.DUPLICATE_KEY,
+                        "Email ja cadastrado para outro cliente"
+                    )
+
     def _executar_escrita(self, plano):
 
         registrar_plano(plano, self.catalogo)
@@ -351,6 +373,9 @@ class GlobalCRUDService:
             entidade,
             identificador
         )
+
+        if entidade == "Cliente":
+            self._garantir_email_disponivel(dados["email"])
 
         fragmento_pai = None
 
@@ -534,6 +559,12 @@ class GlobalCRUDService:
 
         if not dados:
             return registro
+
+        if entidade == "Cliente" and "email" in dados:
+            self._garantir_email_disponivel(
+                dados["email"],
+                ignorar_id=identificador
+            )
 
         filtros, fragmento_pai = self._contexto_escrita(
             entidade,
