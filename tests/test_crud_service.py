@@ -291,6 +291,43 @@ class TestGlobalCRUDService(unittest.TestCase):
 
         self.assertEqual(len(self.registry.fragmentos["CLI_S"]), 1)
 
+    def test_email_repetido_em_outra_regiao_rejeitado(self):
+        self.service.criar("Cliente", dict(CLIENTE_SUL))
+
+        outro = dict(
+            CLIENTE_SUL, id_cliente=2, regiao="Norte",
+            estado="AM", cidade="Manaus"
+        )
+
+        with self.assertRaises(CRUDGlobalError) as contexto:
+            self.service.criar("Cliente", outro)
+
+        self.assertEqual(contexto.exception.codigo, ErrorCode.DUPLICATE_KEY)
+        self.assertEqual(self.registry.fragmentos["CLI_N"], [])
+
+    def test_atualizar_para_email_de_outro_cliente_rejeitado(self):
+        self.service.criar("Cliente", dict(CLIENTE_SUL))
+        self.service.criar("Cliente", dict(
+            CLIENTE_SUL, id_cliente=2, email="bia@teste.com",
+            regiao="Norte", estado="AM", cidade="Manaus"
+        ))
+
+        with self.assertRaises(CRUDGlobalError) as contexto:
+            self.service.atualizar(
+                "Cliente", 2, {"email": "ana@teste.com"}
+            )
+
+        self.assertEqual(contexto.exception.codigo, ErrorCode.DUPLICATE_KEY)
+
+    def test_atualizar_mantendo_proprio_email_permitido(self):
+        self.service.criar("Cliente", dict(CLIENTE_SUL))
+
+        atualizado = self.service.atualizar(
+            "Cliente", 1, {"email": "ana@teste.com", "nome": "Ana B"}
+        )
+
+        self.assertEqual(atualizado["nome"], "Ana B")
+
     def test_entidade_invalida(self):
         with self.assertRaises(CRUDGlobalError) as contexto:
             self.service.criar("Fornecedor", {})
