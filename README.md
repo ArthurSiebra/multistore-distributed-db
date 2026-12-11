@@ -161,6 +161,7 @@ docs/                       requisitos, modelagem, evidências, relatório, slid
 
 - Arthur Hugo de Castro Siebra
 - Lucas Nauã Maciel Rodrigues
+- Joao Mateus de Sousa Castro
 
 ## Uso de IA
 
