@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from gateway.core.config import settings
 from gateway.core.exceptions import register_exception_handlers
+from gateway.monitoring.metrics import MetricsMiddleware
 
 from gateway.routers.health import router as health_router
 from gateway.routers.clientes import router as clientes_router
@@ -15,6 +16,7 @@ from gateway.routers.agregacao import router as agregacao_router
 from gateway.routers.ranking import router as ranking_router
 from gateway.routers.sagas import router as sagas_router
 from gateway.routers.compras import router as compras_router
+from gateway.routers.metrics import router as metrics_router
 
 
 app = FastAPI(
@@ -32,6 +34,8 @@ app = FastAPI(
 
 register_exception_handlers(app)
 
+app.add_middleware(MetricsMiddleware)
+
 app.include_router(health_router)
 app.include_router(clientes_router)
 app.include_router(produtos_router)
@@ -44,3 +48,4 @@ app.include_router(agregacao_router)
 app.include_router(ranking_router)
 app.include_router(compras_router)
 app.include_router(sagas_router)
+app.include_router(metrics_router)

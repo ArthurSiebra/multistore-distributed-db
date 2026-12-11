@@ -1,5 +1,7 @@
 import logging
 
+from gateway.monitoring.metrics import registrar_acesso_fragmento
+
 logger = logging.getLogger("multistore.distribution")
 
 logger.setLevel(logging.INFO)
@@ -33,6 +35,10 @@ def registrar_acesso(
         rota.sgbd,
         status,
         duracao_ms
+    )
+
+    registrar_acesso_fragmento(
+        rota, operacao, status, duracao_ms
     )
 
 
