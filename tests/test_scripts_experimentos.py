@@ -92,5 +92,21 @@ class TestSimularFalha(unittest.TestCase):
                 ))
 
 
+class TestAvaliacaoFalha(unittest.TestCase):
+
+    def test_stats_degrada_com_falhas_reportadas(self):
+        durante = {"status": 200, "total_falhas": 3}
+        self.assertTrue(falha.endpoint_ok("/stats", "mysql", 200, durante, 200))
+
+    def test_stats_sem_falhas_reportadas_diverge(self):
+        durante = {"status": 200, "total_falhas": 0}
+        self.assertFalse(falha.endpoint_ok("/stats", "mysql", 200, durante, 200))
+
+    def test_endpoint_afetado_precisa_falhar(self):
+        durante = {"status": 503}
+        self.assertTrue(falha.endpoint_ok("/clientes", "mysql", 200, durante, 200))
+        self.assertFalse(falha.endpoint_ok("/clientes", "mysql", 200, {"status": 200}, 200))
+
+
 if __name__ == "__main__":
     unittest.main()
