@@ -1,0 +1,188 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\usetheme{default}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\definecolor{destaque}{RGB}{31,94,160}
+\setbeamercolor{frametitle}{fg=destaque}
+\setbeamercolor{title}{fg=destaque}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+% Mesmos numeros do relatorio (docs/relatorio/resultados.tex)
+\input{../relatorio/resultados}
+
+\title{MultiStore}
+\subtitle{Banco de dados distribuído heterogêneo para um\\e-commerce multirregional brasileiro}
+\author{Arthur Hugo de Castro Siebra \and Lucas Nauã Maciel Rodrigues}
+\institute{Banco de Dados II}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Problema}
+\begin{itemize}
+  \item E-commerce nas cinco regiões: acessos concentrados por região.
+  \item Dados de naturezas diferentes: cadastro, pedidos, estoque, avaliações.
+  \item Objetivo: distribuir entre \textbf{PostgreSQL}, \textbf{MySQL} e
+        \textbf{MongoDB} com uma interface REST única.
+  \item Requisitos: CRUD global, reconstrução, agregações, SQL + documento,
+        tolerância a falhas, $\geq$ 10.000 registros, Docker.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Fragmentação e alocação}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Entidade & Fragmentação & Alocação \\
+\midrule
+Cliente & horizontal (região) & N, NE, CO $\to$ PostgreSQL; SE, S $\to$ MySQL \\
+Pedido & horizontal (região) & idem Cliente \\
+Item\_Pedido & horizontal derivada & junto do pedido \\
+Produto & vertical & comercial $\to$ PostgreSQL; operacional $\to$ MySQL \\
+Avaliacao & não fragmentada & MongoDB \\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}
+18 fragmentos descritos no catálogo global \texttt{config/catalogo.json}.
+\end{frame}
+
+\begin{frame}{Propriedades formais}
+\begin{itemize}
+  \item $P_r = \sigma_{regiao=r}(P)$, \; $r \in \{N, NE, CO, SE, S\}$
+  \item \textbf{Completude:} toda tupla tem região válida $\Rightarrow$ está em algum $P_r$.
+  \item \textbf{Disjunção:} $r_1 \neq r_2 \Rightarrow P_{r_1} \cap P_{r_2} = \emptyset$.
+  \item \textbf{Reconstrução:} $P = \bigcup_r P_r$.
+  \item Itens: $I_r = I \ltimes_{id\_pedido} P_r$ herda as três propriedades.
+  \item Produto: $PR = \pi_{id,nome,cat,preco}(PR) \bowtie_{id} \pi_{id,desc,estoque}(PR)$
+        (junção sem perdas pela chave).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Arquitetura}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, font=\footnotesize,
+              minimum height=8mm, inner sep=3pt},
+  db/.style={box, fill=gray!15},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (cli) {Cliente\\HTTP};
+\node[box, right=7mm of cli] (api) {Routers\\FastAPI};
+\node[box, right=7mm of api] (svc) {CRUD / Saga\\Agregação};
+\node[box, right=7mm of svc] (rot) {Roteador +\\Catálogo};
+\node[box, right=7mm of rot] (reg) {Registry\\Adapters};
+\node[db, below=12mm of svc] (pg) {PostgreSQL};
+\node[db, right=6mm of pg] (my) {MySQL};
+\node[db, right=6mm of my] (mo) {MongoDB};
+\node[box, above=6mm of rot] (mon) {Prometheus $\to$ Grafana};
+\draw[arr] (cli)--(api); \draw[arr] (api)--(svc);
+\draw[arr] (svc)--(rot); \draw[arr] (rot)--(reg);
+\draw[arr] (reg.south) -- (pg.north);
+\draw[arr] (reg.south) -- (my.north);
+\draw[arr] (reg.south) -- (mo.north);
+\draw[arr, dashed] (mon) -- (rot);
+\end{tikzpicture}
+
+\vspace{3mm}
+\small Contrato comum dos adapters, erros padronizados (404/409/422/503),
+log com plano e fragmentos acessados.
+\end{frame}
+
+\begin{frame}{Consultas distribuídas}
+\begin{itemize}
+  \item \textbf{Reconstrução:} UNION nos horizontais, JOIN no Produto.
+  \item \textbf{Agregação:} parcial em cada fragmento, consolidada no gateway.
+  \item \textbf{SQL + MongoDB:} ranking (notas no MongoDB + vendas nos itens).
+  \item \textbf{Compra verificada:} avaliação só para quem comprou.
+  \item \textbf{Pruning:} consulta regional acessa 1 de 5 fragmentos;
+        compra verificada: 10 $\to$ 2 acessos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Saga para escrita multinó}
+\begin{enumerate}
+  \item Idempotência por chave + hash da requisição
+  \item Plano persistido no PostgreSQL
+  \item Reserva atômica de estoque no MySQL (\texttt{UPDATE ... WHERE estoque >= q})
+  \item Pedido e itens no fragmento regional
+  \item Conclusão --- ou compensações em ordem inversa
+\end{enumerate}
+\vspace{2mm}
+Estados: INICIADA, EM\_EXECUCAO, CONCLUIDA, COMPENSANDO, COMPENSADA,
+FALHA\_COMPENSACAO, REJEITADA. Retomada e retentativa em deadlock.
+\end{frame}
+
+\begin{frame}{Demonstração}
+\begin{enumerate}
+  \item \texttt{docker compose ps} e \texttt{GET /stats}
+  \item Consultas diretas nos SGBDs $\times$ consultas pelo gateway
+  \item Reconstrução, agregação e ranking
+  \item Compra com Saga, repetição idempotente e compensação
+  \item \texttt{docker stop multistore-mysql} $\to$ Grafana $\to$ recuperação
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Testes}
+\begin{itemize}
+  \item \textbf{Unitários (pytest):} \resUnitTotal{} aprovados, cobertura \resCobertura{};
+        validados por mutação (10/10 detectadas).
+  \item \textbf{End-to-end (Docker limpo):} \resEtoETotal{} aprovados em duas fases,
+        com verificação do fragmento físico em cada SGBD.
+  \item Defeito encontrado: e-mail único só por fragmento $\to$ regra global no gateway.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Falha e recuperação}
+\centering
+\small
+\input{../relatorio/tabela-falhas-slide}
+\end{frame}
+
+\begin{frame}{Desempenho}
+\centering
+\small
+\input{../relatorio/tabela-desempenho-slide}
+\vspace{2mm}
+
+\footnotesize \resAmostras{} amostras por cenário, base com \resRegistros{} registros, uma máquina.
+\end{frame}
+
+\begin{frame}{Monitoramento}
+\centering
+\includegraphics[height=0.78\textheight]{../relatorio/figuras/grafana.png}
+\end{frame}
+
+\begin{frame}{Limitações e conclusão}
+\begin{itemize}
+  \item Sem replicação: SGBD parado $\Rightarrow$ seus fragmentos indisponíveis.
+  \item Saga: consistência eventual, estados intermediários visíveis.
+  \item Unicidade global de e-mail verificada no gateway (janela de corrida).
+  \item Medições em uma única máquina.
+\end{itemize}
+\vspace{3mm}
+\textbf{Conclusão:} fragmentação, roteamento otimizado, transações compensáveis
+e observabilidade sobre três SGBDs heterogêneos, com evidências reproduzíveis.
+\end{frame}
+
+\begin{frame}
+\centering
+\Large Perguntas?
+
+\vspace{5mm}
+\normalsize \texttt{github.com/ArthurSiebra/multistore-distributed-db}
+\end{frame}
+
+\end{document}
