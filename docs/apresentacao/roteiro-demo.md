@@ -134,7 +134,7 @@ Alternativa automatizada: `python3 scripts/simular_falha.py --sgbd mysql`.
 | Por que Produto vertical e nao horizontal? | Atributos comerciais (consulta) e operacionais (estoque, concorrencia) tem padroes de acesso distintos; o estoque fica junto da reserva da Saga no MySQL. |
 | O pruning sempre reduz latencia? | Reduz fragmentos acessados; a latencia cai quando o custo esta nos fragmentos descartados (ver tabela de desempenho). |
 | Por que o MongoDB so para avaliacoes? | Avaliacoes sao semiestruturadas, nao participam da Saga e mostram integracao SQL + documento. |
-| Como foi usada IA? | Ver declaracao no relatorio: assistente de codigo e redacao, revisado pela equipe; numeros vem das evidencias. |
+| Como foi usada IA? | Apoio no planejamento, na documentacao e em duvidas tecnicas, e auxilio em testes e scripts; as decisoes e a revisao sao da equipe (declaracao completa no relatorio). |
 
 ## 4. Plano B
 
