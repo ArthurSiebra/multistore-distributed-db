@@ -1,0 +1,29 @@
+# docker compose config -q
+OK - configuracao valida
+
+# docker compose ps
+NAME                    IMAGE                               STATUS                    PORTS
+multistore-gateway      multistore-distributed-db-gateway   Up 57 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+multistore-grafana      grafana/grafana:11.4.0              Up 3 minutes (healthy)    0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+multistore-mongodb      mongo:8.0                           Up 9 minutes (healthy)    27017/tcp
+multistore-mysql        mysql:8.4                           Up 9 minutes (healthy)    3306/tcp, 33060/tcp
+multistore-postgres     postgres:17                         Up 9 minutes (healthy)    5432/tcp
+multistore-prometheus   prom/prometheus:v3.0.1              Up 7 minutes (healthy)    0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+
+# Grafana /api/datasources
+Prometheus multistore-prometheus prometheus http://prometheus:9090
+
+# Grafana /api/dashboards/uid/multistore-overview (anonimo, somente leitura)
+pasta: MultiStore
+provisionado: True
+pode editar: False
+- Saude dos SGBDs
+- Requisicoes com erro 5xx (janela)
+- Requisicoes atendidas (janela)
+- Requisicoes por segundo por rota
+- Latencia p95 por rota
+- Distribuicao de acessos por SGBD
+- Acessos por fragmento
+- Latencia p95 de acesso aos fragmentos por SGBD
+- Transacoes Saga por estado (janela)
+- Falhas de acesso a fragmentos
