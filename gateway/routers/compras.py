@@ -10,6 +10,7 @@ from gateway.schemas.response import (
     ErrorResponse
 )
 from gateway.services.saga import SagaService
+from gateway.monitoring.metrics import registrar_saga
 
 
 router = APIRouter(
@@ -47,6 +48,8 @@ def realizar_compra(
     )
 
     estado = resultado["estado"]
+
+    registrar_saga(estado)
 
     if estado == "CONCLUIDA":
 
